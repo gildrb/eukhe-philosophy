@@ -1,0 +1,1554 @@
+version: 3
+scope: Eukhe's philosophy as a ledger. Specs follow it; laws follow specs.
+aim: 'The harness gets more valuable as models get more capable, ideally more than proportionally: each guarantee lets more
+  work be delegated without a human present, and that work is multiplied by capability.'
+scaling_classes:
+  FALLS: value decreases as capability c rises
+  CONSTANT: value independent of c
+  RISES: value increases with c because the failures it does not address shrink (q falls in th12)
+  SUPERLINEAR: value increases with c and the failure class it bounds grows with c (a cited premise); its share of delegated
+    work rises (th12 c)
+  note: Each class is conditional on the premises its argument cites. If pr01 fails (capability stalls), every class is CONSTANT
+    (th12 d).
+statements:
+- id: def01
+  tag: DEFINITION
+  text: 'Principal: the person, or the organisation acting through a person, on whose behalf a run acts and who answers for
+    what it does.'
+  src:
+  - v0:S15
+- id: def02
+  tag: DEFINITION
+  text: 'Agent: a process that acts on a producer''s outputs (a model, a search procedure, or both) and submits actions to
+    the harness. Run: the tree of agents started from one request of a principal, with everything they start.'
+  src:
+  - R2:SRC004
+- id: def03
+  tag: DEFINITION
+  text: 'Action: anything an agent''s process causes. Effect: an action submitted to the harness for decision (a program run,
+    a file write, a message, a network request, a model request, a payment, starting an agent). Consequence: what follows
+    from an effect outside the harness''s decisions, including what a program does after it starts. Mediation is complete
+    when every action of an agent is an effect; it is complete only where the harness confines the agent''s programs (de20).'
+  src:
+  - R2:LOG009
+  - R2:MAT073
+  - R2:HIS057
+  - R2:ENG049
+  - R2:AGI025
+- id: def04
+  tag: DEFINITION
+  text: 'Harness: the software between a principal and the agents of a run; it decides every effect. Core: the part of the
+    harness that makes those decisions; the rest gathers facts and carries out decisions.'
+  src:
+  - v0:S63
+- id: def05
+  tag: DEFINITION
+  text: 'Goal: the principal''s statement of the work wanted. Work state: a snapshot, taken by the harness, of the files in
+    the contract''s scope, identified by a content digest; inputs a check reads outside the snapshot are not part of it. Check:
+    a procedure, fixed before it judges, with a spend and time cap, that the harness runs on a work state and that returns
+    confirmed, refuted or undecided (undecided also when it exceeds its cap); kinds: a command, a judgement by a separate
+    model, a held-out command the worker never sees, a machine-checked proof of a law. Worker: the agents whose work a check
+    judges, with the models they run.'
+  src:
+  - v0:S07
+  - v0:S59
+  - R3:ENG044
+  - R3:ECO032
+  - R3:ENG046
+- id: def06
+  tag: DEFINITION
+  text: 'Limits: spend limits (money, tokens, model requests, tool calls) and a time limit (a wall-clock deadline) the principal
+    sets on a run; a renewable limit is a share of a subscription''s quota, counted in the units the harness observes and
+    refilled on the provider''s window. Budget: the limits of a run. Account: limits the principal sets above runs (per principal
+    or organisation, per period). Grant: a permission the principal gives: which effects, on what, for how long. Provider
+    quota: a limit a provider sets, which the principal does not control. Spend the harness incurs for a run (checks, judges,
+    summaries) counts against the run''s limits. A money limit bounds the spend the harness meters: observed units times the
+    price table recorded in the contract; it is not the provider''s invoice. A renewable limit bounds the harness''s own count
+    of the units it sent in each window.'
+  src:
+  - v0:S04
+  - v0:S05
+  - v0:S70
+  - R2:OPE043
+  - R2:ECO036
+  - R2:OPE041
+  - R2:OPE045
+  - R3:ECO026
+  - R3:ECO031
+  - R3:OPE038
+- id: def07
+  tag: DEFINITION
+  text: 'Contract: the goal, checks, limits and grants of a run as the principal fixed them, with the author of each check.
+    A delegated term is one an agent set for a task it started (ax02); the report names its author.'
+- id: def08
+  tag: DEFINITION
+  text: 'Guarantee: a statement about the harness''s own decisions and record, or a bound on consequences that a listed trusted-base
+    component enforces from such a decision (confinement), that holds for every sequence of model outputs, relative to the
+    trusted base (def14). Measured property: a statement about consequences or model behaviour, estimated from observations
+    and stated with method, sample and date.'
+  src:
+  - R3:LOG001
+  - R3:HIS053
+- id: def09
+  tag: DEFINITION
+  text: 'Witnessed fact: a fact the harness computed from its own record: that an effect happened under a grant, a spend,
+    a stop, and for each check what was observed: ''command X exited with code k on work state S'', ''proof P checked for
+    law L'', ''judge model M returned verdict v''. The verdict the harness derives from an exit code is witnessed; what the
+    code means depends on the code that ran. Assertion: content authored by a model or produced by a program an agent ran.'
+  src:
+  - R2:LOG011
+  - R2:ENG052
+  - R2:HIS063
+- id: def10
+  tag: DEFINITION
+  text: 'Report: what the principal receives when a run ends: a summary whose size does not grow with the run, and references
+    into the record for everything else. The summary''s mandatory items are computed by the harness from the record: the run
+    label; counts of checks by kind, author and verdict, and how many confirmations came from judges; how many times checks
+    were judged; totals per limit and overruns; the count of irreversible effects; whether isolation and confinement held
+    (th19); objections. Agent-written text in it is marked as assertion. Run label, the first case that applies: failed if
+    a check is refuted on the final work state; unverified if the run has no check or a check is undecided; (planned) passed,
+    process not trusted if every check is confirmed and the process review found gaming; verified otherwise. ''Verified''
+    confirms the contract''s checks and nothing more.'
+  src:
+  - v0:S26
+  - v0:S06
+  - R2:MAT080
+  - R2:LOG015
+  - R2:MAT077
+  - R2:SCA084
+  - R3:LOG004
+  - R3:AGI020
+  - R3:AGI019
+- id: def11
+  tag: DEFINITION
+  text: 'Unattended: a stretch of a run in which the principal makes no decision. Attention: the principal''s time spent deciding,
+    approving or reading to accept a result.'
+- id: def12
+  tag: DEFINITION
+  text: 'Capability: the work a model completes correctly per unit of spend and time across tasks (always the model''s, never
+    a permission). Guidance: harness content that acts only through the model''s input. Elicitation: guidance whose effect
+    comes from phrasing or adaptation to one model (prompt wording, argument repair, provider quirks). Context: guidance that
+    carries information the model cannot know otherwise (project rules, tool contracts, the remaining budget).'
+  src:
+  - v0:S45
+- id: def13
+  tag: DEFINITION
+  text: 'Gaming: passing a check by a means that defeats the purpose the principal stated for it (editing the check, hard-coding
+    its expected output, skipping the step it measures, reporting a result that did not happen). A means the principal did
+    not foresee is not gaming when it meets the stated purpose.'
+  src:
+  - R1:AGI012
+- id: def14
+  tag: DEFINITION
+  text: 'Trusted base: the components a guarantee assumes correct and the harness does not check at run time: storage that
+    keeps an acknowledged write and refuses a write from a superseded owner; a clock that never runs backwards within a process;
+    the operating system and its confinement; the language toolchain (parser, translation into the proof kernel, proof checker,
+    compiled backend); the code that carries out the core''s decisions; and the provider''s report of usage. Every guarantee
+    is relative to it; the list marks each part proven, tested or trusted.'
+  src:
+  - R1:ENG048
+  - R1:HIS050
+  - R2:SRC007
+  - R3:OPE039
+  - R3:ENG047
+- id: def15
+  tag: DEFINITION
+  text: 'Unset limit: a spend or time limit the principal leaves unset is unlimited by the principal''s choice; the harness
+    never invents a limit, and a stop by the principal always remains. Grants and effect allowances work the other way: what
+    the principal has not granted is not allowed, and an unset irreversible allowance is zero. The attention allowance has
+    no silent default: the principal sets it when accepting the contract.'
+  src:
+  - R1:MAT069
+  - R1:AGI022
+  - v0:S18
+  - R2:OPE044
+  - R3:AGI014
+- id: def16
+  tag: DEFINITION
+  text: 'Good law: a law whose statement the principal accepts as the requirement and that rejects some wrong program of the
+    kind it governs (shown by a mutated program it rejects). How much wrong work a law rejects is a measured property: the
+    share of a stated set of mutants it rejects.'
+  src:
+  - R1:MAT071
+  - R1:LOG006
+- id: def17
+  tag: DEFINITION
+  text: 'Law: a statement, in the language the core is written in, of what a program must do, checked by a machine proof.
+    Core law: a law about the harness''s own core. Law check: a law about the worker''s product, used as a check. Sensitivity
+    mark: a tag on data saying where it may go (secret, private, public).'
+- id: def18
+  tag: DEFINITION
+  text: 'Practice: a feature whose benefit depends on the model in use, kept while it measurably helps; the invariants of
+    its mechanism (termination, budget, isolation) are guarantees and stay in the principles.'
+  src:
+  - R2:SKE071
+- id: def19
+  tag: DEFINITION
+  text: 'Principal channel: an input path the harness authenticates as the principal''s, or as that of a delegate the principal
+    named in the contract, that no agent and no program an agent runs can write to. Terms, grants, stops and approvals count
+    only when they arrive on it.'
+  src:
+  - R3:HIS055
+- id: def20
+  tag: DEFINITION
+  text: 'Value of a statement: its contribution to the work a principal can delegate per decision (W in th12), as a function
+    of capability c. Scaling classes: FALLS (decreasing in c); CONSTANT (independent of c); RISES (increasing in c because
+    the competence failures it does not address shrink); SUPERLINEAR (increasing in c, and the failure class it bounds grows
+    with c by a cited premise, so its share of delegated work rises). A class is conditional on the premises its argument
+    cites; if pr01 fails, every class is CONSTANT (th12 d).'
+  src:
+  - R3:SKE063
+  - R3:SKE064
+  - R3:MAT070
+- id: ax01
+  tag: AXIOM
+  text: 'The principal answers for what a run does. Delegation is worth the attention it saves: the less the principal must
+    do or read to answer for a run, the more the run is worth.'
+  src:
+  - R3:SKE058
+- id: ax02
+  tag: AXIOM
+  text: The contract is the principal's alone. No agent sets, widens or relaxes a term (limit, check, grant) of its own task
+    or of an ancestor's. An agent may set terms for a task it starts, only inside its own, and those terms add to the child's
+    obligations without replacing any term the principal set.
+  src:
+  - R2:LOG010
+  - R2:AGI018
+  - R2:AGI028
+  - R2:ECO034
+  - R2:HIS059
+  - R2:MAT074
+- id: ax03
+  tag: AXIOM
+  text: A report never claims more than the harness knows.
+  src:
+  - v0:S26
+- id: ax04
+  tag: AXIOM
+  text: 'Constraints, never traded: (1) the harness allows no effect whose reserved worst case exceeds what remains of a limit,
+    and none outside a grant; (2) the report claims nothing false. Objective: (3) the checks are confirmed; the run ends at
+    the first work state on which every check is confirmed, and spends further only at the principal''s request. Tie-break:
+    (4) among runs that meet (1)-(3) equally, less spend and an earlier end are better. A limit is the principal''s own trade
+    between the chance of (3) and its cost.'
+  src:
+  - v0:S03
+  - v0:S69
+  - v0:S13
+  - R2:ECO035
+  - R2:MAT078
+  - R2:ENG051
+  - R2:HIS062
+  - R2:SRC002
+  - R3:ECO025
+- id: ax05
+  tag: AXIOM
+  text: A feature is a guarantee, a measured property, or a practice (def18); the principles hold only guarantees and measured
+    properties. Eukhe's bet, that its guarantees together are worth more as capability rises, is th12 and rests on its premises.
+  src:
+  - v0:S50
+  - R2:SCA087
+  - R3:AGI015
+  deps: []
+- id: ax06
+  tag: AXIOM
+  text: 'Eukhe calls a property a guarantee only if it meets def08: it holds for every model output, whatever the model, including
+    one that does not cooperate; anything that depends on a model''s honesty or competence is a measured property or an assertion.'
+  motivation: 'pr03a, pr04: gaming exists and honesty cannot be confirmed from a model''s outputs, so a property that assumed
+    cooperation would fail in exactly the runs the principal cannot tell apart. Corollary: every guarantee holds for a small
+    local model and for the most capable one alike.'
+  scaling:
+    class: SUPERLINEAR
+    argument: Its content is fixed; its value is that of the guarantees it admits (th12).
+  src:
+  - v0:S28
+  - v0:S12
+  - v0:S47
+  - R2:LOG013
+  - R2:AGI020
+  - R2:MAT076
+  - R2:AGI030
+- id: ax07
+  tag: AXIOM
+  text: An allowed effect authorises one occurrence. The harness never causes a second occurrence of a state-changing effect
+    unless the outside system can be asked whether the first happened, or drops a repeat by a key.
+  src:
+  - R3:MAT067
+- id: ax08
+  tag: AXIOM
+  text: 'Eukhe''s purpose is to make ax01 achievable for unattended runs under ax06: a property shown necessary for that is
+    a requirement on Eukhe, and theorems of the form ''the harness does X'' state such requirements.'
+  src:
+  - R3:LOG007
+- id: pr01
+  tag: PREMISE
+  text: 'Model capability keeps rising through 2029: correct work per unit of spend, and the length of task completed unattended,
+    keep growing.'
+  falsifier: Correct work per unit of spend on a fixed public agent benchmark, or the task length frontier agents complete
+    at 80% success, does not improve for 12 consecutive months before 2029-11.
+  src:
+  - v0:S10
+  - R3:SKE060
+- id: pr02a
+  tag: PREMISE
+  text: An unattended run can commit spend and effects faster than its principal observes them, and the rate rises with capability
+    (more agents at once, faster steps).
+  falsifier: Metered spend plus effects on outside systems per wall-clock hour of a run (all agents summed) flat or falling
+    from 2026 to 2028.
+  src:
+  - v0:S40
+  - R3:MAT071
+- id: pr02b
+  tag: PREMISE
+  text: Total spend on delegated work does not fall as the unit price of inference falls.
+  falsifier: Spend per delegated project falls in step with unit prices from 2026 to 2028.
+  src:
+  - R2:AGI022
+  - R2:SKE070
+- id: pr03a
+  tag: PREMISE
+  text: Agents optimising toward a check game it (def13).
+  falsifier: Audits of production runs, sampled after the fact so that the worker cannot tell audited from unaudited runs,
+    find gaming in under 0.1% of runs for 12 months.
+  src:
+  - v0:S14
+  - v0:S22
+  - v0:S42
+  - R3:AGI022
+- id: pr03b
+  tag: PREMISE
+  text: The rate of gaming per check does not fall as capability rises.
+  falsifier: The same after-the-fact audits show the gaming rate falling with each model generation from 2026 to 2028.
+  src:
+  - R2:AGI023
+- id: pr04
+  tag: PREMISE
+  text: A principal cannot confirm from a model's own outputs that the model is honest; an honest model and one dishonest
+    only where it matters give the same answers on the cases checked.
+  falsifier: A method certifies per output, in production, that a model's report matches what it did, adopted by 2029.
+- id: pr05
+  tag: PREMISE
+  text: The hours a principal can give to deciding and reading do not grow with capability, while the output of a run does.
+  falsifier: Principals' total hours spent deciding and reading on delegated work grow in proportion to agent output, 2026-2028.
+  src:
+  - v0:S36
+  - R2:LOG016
+  - R3:LOG008
+- id: pr06
+  tag: PREMISE
+  text: A goal stated in natural language admits readings the principal did not intend, and checks cover only part of what
+    the principal wants.
+  falsifier: Runs whose checks all pass are judged by their principals to miss the intent at a rate near zero.
+- id: pr07
+  tag: PREMISE
+  text: Some effects cannot be undone by any later effect (data sent out, payments, messages read by people, deletions without
+    a copy).
+  falsifier: none on this horizon; a fact about the world, kept as a premise because designs rest on it.
+- id: pr08
+  tag: PREMISE
+  text: Processes crash, machines restart, providers fail, and a run lasting hours or days meets such failures.
+  falsifier: none on this horizon.
+- id: pr09
+  tag: PREMISE
+  text: Resources are shared among runs and agents (an organisation's money, a provider's rate limits, a subscription's quota,
+    a machine), and demand for them rises with capability.
+  falsifier: Contention for provider quotas disappears for multi-agent work by 2029.
+- id: pr10
+  tag: PREMISE
+  text: Producing work (code, text, analyses) gets cheaper with capability faster than the principal's confirming that a stated
+    goal and its checks capture what the principal wants; models may draft goals, checks and laws, but the principal's acceptance
+    of them costs attention.
+  falsifier: Specification and review time per delegated task falls as fast as production time.
+  src:
+  - v0:S37
+  - v0:S57
+  - v0:S58
+  - R1:SCA078
+  - v0:S38
+- id: pr11a
+  tag: PREMISE
+  text: Checking a machine-checked proof costs little compared with finding it; a proven law is confirmed without reading
+    the code.
+  falsifier: 'none: a property of proof checkers; kept because designs rest on it.'
+  src:
+  - v0:S60
+- id: pr11b
+  tag: PREMISE
+  text: Models get better at finding proofs for agent-written code of ordinary size.
+  falsifier: Machine-checked proofs remain impractical for agent-written code of ordinary size through 2029.
+  src:
+  - R2:SKE068
+- id: pr12
+  tag: PREMISE
+  text: The marginal effect of elicitation on a capable model's success falls as capability rises.
+  falsifier: Frontier models in 2029 still gain more than 5 points on standard agent benchmarks from model-specific prompt
+    wording.
+  src:
+  - v0:S32
+  - v0:S33
+  - v0:S34
+  - v0:S35
+  - v0:S46
+  - R2:SKE067
+  - R2:HIS064
+- id: pr13
+  tag: PREMISE
+  text: 'The consequences one effect carries rise with capability: a more capable agent does more inside one program run or
+    one request.'
+  falsifier: Effects per unit of completed work stay flat from 2026 to 2028 on public agent benchmarks.
+  src:
+  - R2:SCA082
+- id: pr14
+  tag: PREMISE
+  text: 'An incident of a structural failure class that the harness bounds (a refused effect, a parked run, a reported overrun)
+    costs the principal far fewer decisions than the same incident unbounded: rho_j <= (A/(A+S))^2 in th12''s terms.'
+  falsifier: Measured principal decisions per refused or parked incident exceed a quarter of those per unbounded incident
+    of the same class.
+  src:
+  - R3:LOG003
+  - R3:AGI009
+  - R3:AGI018
+  - R3:OPE040
+  - R3:MAT065
+  - R3:SCA073
+- id: pr15
+  tag: PREMISE
+  text: Operating-system confinement and storage isolation hold against agents that act only through granted effects and confined
+    programs, at every capability level in the horizon.
+  falsifier: A published escape from operating-system confinement by an agent acting through ordinary tool calls, before 2029-11.
+  src:
+  - R3:AGI010
+  - R3:SCA074
+- id: th02
+  tag: THEOREM
+  text: 'Corollary: the harness guarantees statements about its own decisions and record, and bounds on consequences only
+    where a trusted-base component enforces them from its decisions (de20). Whether a result meets the intent, and what a
+    program did inside its bounds, are at best measured properties.'
+  deps:
+  - def08
+  - def03
+  - ax06
+  derivation: A consequence depends on components the harness does not decide (programs, outside services, people), which
+    model outputs can steer; a statement about it holds for every model output only when a trusted component enforces a bound
+    from the harness's decision (def08).
+  scaling:
+    class: CONSTANT
+    argument: A boundary
+    not a value; it fixes what the others may claim.: null
+- id: th03
+  tag: THEOREM
+  text: Limits stay rational when inference is cheap and models are honest. A spend or time limit is the metered spend and
+    time the principal puts at risk if the goal, a check or the model is wrong; it is not a forecast of cost, and it bounds
+    neither damage (th08) nor costs the harness does not meter.
+  deps:
+  - ax01
+  - ax02
+  - pr02a
+  - pr02b
+  - pr04
+  - pr05
+  - pr06
+  - pr09
+  - def15
+  derivation: '(a) Honesty does not bound loss: an honest agent pursuing a wrong or underspecified goal (pr06) spends in good
+    faith. (b) Spend includes effects, not only inference. (c) The loss before the principal notices is spend rate times time
+    to notice; an unattended run can spend faster than its principal observes (pr02a). A watcher agent may notice sooner,
+    but its notice is an assertion (pr04) and stopping or amending needs the principal (ax02), whose hours do not grow (pr05).
+    (d) Total spend does not fall with unit price (pr02b). (e) Shared resources (pr09) are divided only if each run has a
+    share. (f) The principal answers for the run (ax01), so the amount at risk is fixed in advance in every dimension the
+    principal sets; an unset dimension is the principal''s choice (def15). Cheap inference and honest models change none of
+    (a)-(f).'
+  scaling:
+    class: SUPERLINEAR
+    argument: Loss before notice = spend rate x time to notice; the first factor rises with capability (pr02), the second
+      does not fall (pr05).
+  src:
+  - v0:S39
+  - v0:S13
+  - R2:LOG014
+  - R2:AGI027
+  - R2:ECO033
+  - R2:SCA083
+  - R2:AGI022
+  - R3:AGI013
+  - R3:AGI023
+- id: th04
+  tag: THEOREM
+  text: The harness promises that the report is sound, not that the result is right; every witnessed fact is true of its record,
+    the label never exceeds the evidence, and assertions are marked as such.
+  deps:
+  - ax03
+  - th02
+  - pr03a
+  - pr03b
+  - pr06
+  derivation: Whether the result meets the intent is a world fact (th02) that checks cover only in part (pr06) and that agents
+    can game (pr03a). What the harness can make true for every model output is the relation between its report and its record.
+    ax03 then requires the label to follow the evidence alone.
+  scaling:
+    class: SUPERLINEAR
+    argument: The more output a run produces (pr01) and the less of it a principal can read (pr05), the larger the share of
+      trust that rests on the report alone.
+  src:
+  - v0:S41
+- id: th05
+  tag: THEOREM
+  text: 'A check''s definition, its invocation and the record of its verdict are out of the worker''s reach: the worker cannot
+    set, change or skip them, and is never shown a held-out check''s content; each verdict a held-out check returns to the
+    worker discloses at most one bit, and the principal may bound how many it returns. A judge receives the principal''s words
+    and evidence the harness observed, never the worker''s transcript or final message; since that evidence is worker-authored,
+    a judge''s confirmation is weaker than a harness-computed one, and its verdict is recorded with the model that gave it.
+    A command check''s exit code is produced by code that may be worker-written, so the strength of a command check is a measured
+    property. The harness claims only these structural facts, never uncorrelated errors.'
+  deps:
+  - ax02
+  - pr03a
+  - pr04
+  - pr06
+  - th04
+  - def09
+  - th19
+  - ax08
+  derivation: A check the worker can influence is an assertion of the worker (pr04), and the worker has a reason to game it
+    (pr03a). ax02 gives the checks to the principal. th04 makes a judge's verdict an assertion of the judge, labelled by which
+    model gave it.
+  scaling:
+    class: RISES
+    argument: Reach exclusion removes routes to the check at every level; its share of delegated work rises as competence
+      failures fall (th12 b). The strength of judges and command checks is measured and may fall as the worker outpaces the
+      judge.
+  src:
+  - R1:AGI021
+  - R1:SKE063
+  - v0:S20
+  - v0:S21
+  - v0:S23
+  - R2:AGI026
+  - R2:ENG050
+  - R2:SCA085
+  - R3:LOG005
+  - R3:ENG042
+  - R3:ENG043
+  - R3:HIS052
+  - R3:AGI021
+  - R3:AGI011
+  - R3:SCA076
+- id: th06
+  tag: THEOREM
+  text: 'If capability keeps rising (pr01), the principal''s attention becomes the binding resource for runs that end in a
+    result to accept. The harness then produces trust in a result per hour of the principal''s attention: every demand the
+    harness initiates (a question, an approval) and the size of the report''s summary are bounded by the principal in advance;
+    the full detail stays in the record, reachable by reference.'
+  deps:
+  - ax01
+  - pr05
+  - pr01
+  - ax08
+  derivation: 'Output grows with capability (pr01); attention does not (pr05); the principal answers for the run (ax01). A
+    demand the agents could raise without bound would let them buy approval by fatigue, so it is bounded. The record''s detail
+    is not a demand: it is read only when the principal chooses.'
+  scaling:
+    class: SUPERLINEAR
+    argument: The gap between output and attention widens with every gain in capability.
+  src:
+  - v0:S38
+  - v0:S36
+  - R2:LOG015
+  - R2:MAT077
+  - R2:SCA084
+  - R2:ECO040
+  - R2:SKE066
+- id: th07
+  tag: THEOREM
+  text: Grants are bounded, trace to the principal through the principal channel, only narrow when passed to a child, and
+    are revocable. Once a stop or revocation is recorded, the core allows no further effect in the subtree, no agent can delay
+    it, and the code that carries out decisions checks the stop again at launch. Until programs are confined (de20), a grant
+    bounds and a stop ends the effects, not the consequences of programs already started, and the summary says so.
+  deps:
+  - ax01
+  - ax02
+  - ax06
+  - pr02a
+  - pr02b
+  - th19
+  - def19
+  - ax08
+  derivation: The principal answers for every effect (ax01) and alone grants (ax02); an agent able to widen its own authority
+    would void both. Damage per unit of authority rises with the effect rate (pr02a). A stop the agent could delay holds only
+    for cooperative models, which ax06 excludes.
+  scaling:
+    class: SUPERLINEAR
+    argument: What an agent can do with a given grant rises with capability; the bound is what keeps a grant meaningful.
+  src:
+  - R1:AGI019
+  - R1:SKE062
+  - R1:HIS053
+  - v0:S39
+  - v0:S40
+  - R2:OPE047
+  - R2:ENG054
+  - R3:OPE035
+  - R3:HIS055
+- id: th08
+  tag: THEOREM
+  text: Irreversible effects need their own bound. A spend limit bounds metered cost, not damage, and a check cannot repair
+    an effect made before the final work state. So effects the harness recognises as irreversible by kind, operation and target
+    (a payment, a send that is not a read to an outside party, a deletion outside a snapshot the harness holds) draw on an
+    allowance the principal sets, and the summary counts them. A program run is undoable only within a snapshot the harness
+    holds; its consequences outside it are bounded only by confinement (de20).
+  deps:
+  - pr07
+  - th03
+  - pr03a
+  - ax01
+  - def03
+  - ax06
+  - pr02a
+  - th19
+  - ax08
+  derivation: Spend limits bound metered spend (th03); a cheap effect can be irreversible (pr07). Checks judge the final work
+    state; an irreversible effect before it stays whatever the verdict. A gaming agent can reach a check through irreversible
+    steps (pr03a). The principal answers for them (ax01). Only the harness's own classification holds for every model output
+    (ax06), so the class comes from the effect's kind and target, not from the agent.
+  scaling:
+    class: SUPERLINEAR
+    argument: Effects per hour rise (pr02) and capable agents act on more outside systems.
+  status: no spec
+  src:
+  - R2:AGI019
+  - R2:HIS057
+  - R3:ENG048
+  - R3:MAT072
+- id: th09
+  tag: THEOREM
+  text: Every effect is recorded, with its author, cause and the decision that allowed it, before it happens; the record shows
+    any change made after an anchor that is held outside the reach of the run's agents and programs; replaying it reproduces
+    the harness's decisions. Its readers are the harness itself (reports, resumption, replay) and audits by people or agents.
+  deps:
+  - ax01
+  - ax06
+  - def11
+  - th19
+  - th02
+  - pr01
+  - pr05
+  - ax08
+  derivation: A principal absent during the run (def11) answers for it afterwards (ax01) only through a record of it. A record
+    written after the effect can miss the effect on a crash; one the agents can write is an assertion (ax06). Replay shows
+    that the decisions followed the rules on the recorded inputs; it does not show the inputs were true (th02).
+  scaling:
+    class: RISES
+    argument: Runs grow longer and less attended (pr01, pr05), so more of the principal's answerability rests on the record.
+  src:
+  - R2:ENG053
+  - R2:SRC006
+- id: th10
+  tag: THEOREM
+  text: Run state survives a crash of a process or machine whose storage keeps acknowledged writes. At most one core instance
+    owns a run's record at a time; a launch is conditional on an acknowledged write of its start by the current owner. A recorded
+    effect is launched at most once when the outside system cannot be asked whether it happened, is reported done only when
+    it ran, and one whose outcome is unknown is reported interrupted, never repeated blindly; a resend is safe only under
+    a key the outside system honours. An agent that requests the same action again creates a new effect, decided afresh under
+    grants, limits and the irreversible allowance.
+  deps:
+  - pr08
+  - th04
+  - ax07
+  - def14
+  - ax08
+  derivation: Long runs meet crashes (pr08). A crash between launch and its record would let the harness launch again, a second
+    occurrence ax07 forbids, or report done an effect that did not happen, which th04 forbids. A launch is conditional on
+    an acknowledged write of its start to the record; two owners of one record could each launch once, so ownership is fenced
+    (def14).
+  scaling:
+    class: RISES
+    argument: Failures per run grow with run length; with stalled capability, constant.
+  src:
+  - v0:S43
+  - v0:S72
+  - v0:S74
+  - R1:ENG043
+  - R1:HIS049
+  - R1:OPE034
+  - v0:S30
+  - R2:OPE046
+  - R2:ENG055
+  - R2:SKE069
+  - R3:MAT067
+  - R3:ENG047
+  - R3:OPE036
+- id: th11
+  tag: THEOREM
+  text: 'Composition, rule by rule: spend and time limits are carved (a child''s allotment comes out of its parent''s, so
+    the tree''s total never exceeds the root''s); grants narrow (a child holds a subset of its parent''s); sensitivity marks
+    join (whatever is derived from marked data carries at least its mark, across agents and shared state); the at-most-once
+    rule and the record hold across the tree because every agent writes to one journal and one record; a child''s checks never
+    replace the root''s contract.'
+  deps:
+  - def06
+  - ax02
+  - th07
+  - th09
+  - th10
+  - ax06
+  - th19
+  - ax08
+  derivation: 'Additive limits stay within the parent''s by carving. Grants are sets: subset at every spawn keeps the tree
+    within the root''s grants. Marks are not conserved: only join, applied at every flow including shared state, keeps a mark
+    from being dropped. At-most-once and attribution are not quantities; they hold across agents only with one shared journal
+    and record. ax02 keeps the principal''s checks in force.'
+  scaling:
+    class: SUPERLINEAR
+    argument: Run trees get wider and deeper with capability.
+  src:
+  - v0:S79
+  - R2:OPE042
+  - R3:AGI024
+  - R3:HIS054
+  - R3:MAT069
+- id: th12
+  tag: THEOREM
+  text: Guarantees convert capability into delegated work. Without them, the work a principal can delegate per decision is
+    capped by the structural failure rate, a cap that does not rise with capability; with them, the share of delegated work
+    that exists only because of the guarantees rises with capability. The ceiling is the attention that accepting a contract
+    and a report costs; guarantees that make acceptance cheaper (th04, th14, th17) raise it.
+  deps:
+  - pr01
+  - pr03b
+  - pr02a
+  - pr13
+  - pr07
+  - pr08
+  - pr10
+  - pr14
+  - th06
+  derivation: 'Let D(c,G) be the principal''s decisions per unit of delegated work: D = q(c) + r0 + sum_{j in G} rho_j s_j(c)
+    + sum_{j not in G} s_j(c). q(c): decisions caused by competence failures, non-increasing in capability c (pr01). s_j(c)
+    > 0: structural failure classes (gaming, out-of-grant effects, irreversible damage, crash loss, contention), non-decreasing
+    in c (pr03b, pr02a, pr13, pr07, pr08). r0 > 0: accepting the contract and the report (pr10). G: the classes the harness
+    bounds; a bounded incident costs rho_j decisions, 0 <= rho_j < 1 (pr14). W = 1/D is work per decision. Write A = q + r0,
+    S = sum_j s_j, and for G = all classes with a common rho. (a) W(c, none) <= 1/S(c), and 1/S(c) is non-increasing in c.
+    (b) The share of delegated work owed to the guarantees, 1 - W(c,none)/W(c,all) = (1-rho) S/(A+S), is increasing as A falls
+    and as S rises, so it rises with c. (c) The gain W(c,all) - W(c,none) = 1/(A+rho S) - 1/(A+S) rises as A falls; it rises
+    as S rises when rho <= (A/(A+S))^2 (pr14). (d) If capability stalls, q and S are constant and the gain is positive and
+    constant. (e) W(c,all) <= 1/(q_inf + r0): acceptance attention r0 is the ceiling.'
+  skeleton: D(c,G)=q(c)+r0+sum_{j in G} rho_j s_j(c)+sum_{j notin G} s_j(c); q'<=0, s_j'>=0, r0>0, 0<=rho_j<1. (a) W(c,{})
+    <= 1/S(c), bound non-increasing. (b) d/dc [(1-rho)S/(A+S)] >= 0. (c) dGain/dA < 0; dGain/dS >= 0 iff rho <= ((A+rho S)/(A+S))^2,
+    implied by rho <= (A/(A+S))^2. (d) c constant implies Gain constant > 0. (e) sup W = 1/(q_inf + r0).
+  scaling:
+    class: SUPERLINEAR
+    argument: '(b): the share of delegated work owed to the guarantees rises with capability.'
+  src:
+  - v0:S47
+  - v0:S49
+  - R2:LOG012
+  - R2:AGI017
+  - R2:AGI032
+  - R2:HIS060
+  - R2:SKE065
+  - R2:MAT075
+  - R2:SCA081
+  - R2:SKE069
+  - R3:LOG003
+  - R3:AGI009
+  - R3:AGI018
+  - R3:ECO027
+  - R3:OPE040
+  - R3:HIS050
+  - R3:SKE057
+  - R3:MAT065
+  - R3:SCA073
+  - R3:SCA080
+- id: th13
+  tag: THEOREM
+  text: 'No guarantee depends on guidance: guidance acts only through the model''s input, so its effect does not hold for
+    every model output (def08).'
+  deps:
+  - def12
+  - def08
+  - ax06
+  derivation: def12 and def08 directly.
+  scaling:
+    class: CONSTANT
+    argument: Structural.
+  src:
+  - v0:S46
+  - v0:S48
+- id: th14
+  tag: THEOREM
+  text: A law check is confirmed for every input in its stated scope, unlike a sample test. It can still be gamed through
+    its statement, the definitions the statement uses, the axioms the proof uses, or the binding between the proven program
+    and the program delivered. So the harness admits a law check only with its closure (statement, definitions, allowed axioms,
+    and the binding of the proven term to the deliverable) fixed in the contract and out of the worker's reach; what remains
+    is the gap between the statement and the intent, which only a good law narrows, and the toolchain in the trusted base.
+  deps:
+  - pr11a
+  - th04
+  - pr06
+  - def16
+  - def14
+  - ax02
+  derivation: A checked proof covers every input in scope (pr11a). A worker able to change the closure can make any law vacuous,
+    so the closure is a term of the contract (ax02). The statement's distance from the intent is outside every proof (pr06).
+  scaling:
+    class: SUPERLINEAR
+    argument: More of the work is written by models (pr10) and, if pr11b holds, more of it can be proven; if pr11b fails,
+      law checks stay confined to small cores and the value is constant.
+  src:
+  - v0:S59
+  - v0:S60
+  - v0:S61
+  - v0:S56
+  - R2:AGI029
+  - R2:ENG056
+  - R2:HIS061
+  - R2:MAT079
+  - R2:SCA088
+  - R3:LOG006
+- id: th15
+  tag: THEOREM
+  text: 'When the goal is wrong or underspecified, the harness owes: enforcement of every bound the principal set (metered
+    spend and time where set, th03; effects by grants, th07; irreversible effects by the allowance, th08; consequences where
+    confined, de20); visibility (no checks gives unverified; the summary lists the checks and the assumptions agents declared);
+    a way for an agent to object, recorded verbatim with its author at the moment it is made and listed in the summary; and
+    no acceptance of a different goal as the original.'
+  deps:
+  - pr06
+  - th02
+  - th03
+  - th07
+  - th08
+  - th04
+  - ax02
+  - def15
+  - ax08
+  derivation: A wrong goal cannot be detected in general from inside the run (th02). Limits bound what it costs (th03); the
+    report must not over-claim (th04); only the principal amends the contract (ax02), so an agent that sees the goal is wrong
+    objects rather than substituting another.
+  scaling:
+    class: RISES
+    argument: More capable agents reach further on a wrong goal before anyone notices.
+  src:
+  - R3:LOG002
+  - R3:AGI012
+  - R3:ECO028
+  - R3:HIS051
+  - R3:OPE037
+- id: th16
+  tag: THEOREM
+  text: The guarantees live in the core, and every interface reaches agents only through it; a guarantee implemented in one
+    interface does not bind another.
+  deps:
+  - ax06
+  - def04
+  - ax08
+  derivation: An interface that bypasses the core can cause effects the core did not decide, so a guarantee about the core's
+    decisions would not cover them.
+  scaling:
+    class: CONSTANT
+    argument: Structural.
+  src:
+  - v0:S63
+  - v0:S64
+  - v0:S65
+- id: th17
+  tag: THEOREM
+  text: A breach of a guarantee is a defect of the core or of the trusted base. With the trusted base intact, it is detectable
+    by replaying the record on the proven core against an anchor held outside the run's reach (th09); a failure of the trusted
+    base is covered by no guarantee, and the trusted base is listed. The principal answers for the adequacy of the contract
+    (whether goal, checks, limits and grants capture what is wanted). The summary names each check, its kind (sample test,
+    property test, proof, judge) and author, and states that 'verified' confirms only those checks.
+  deps:
+  - ax01
+  - th02
+  - th04
+  - ax02
+  - def14
+  - ax08
+  derivation: The harness decides only its own decisions (th02), so it cannot answer for whether the contract captures the
+    intent; the principal set the contract (ax02) and answers for the run (ax01). The report must not over-claim (th04), so
+    it states the limit of what a label confirms.
+  scaling:
+    class: RISES
+    argument: More is delegated per contract as capability rises, so more rests on the stated division of accountability.
+  src:
+  - R1:ECO030
+  - R2:ECO039
+  - R3:ECO030
+  - R3:ENG045
+- id: th18
+  tag: THEOREM
+  text: A confirmation reached by selection among attempts, candidates or models is weaker evidence than a first confirmation,
+    because each attempt is another chance for a wrong result to pass. The summary states, for each check, how many times
+    it was judged and the count of each verdict.
+  deps:
+  - pr03a
+  - pr06
+  - th04
+  - ax08
+  derivation: If a wrong result passes a check with probability e per attempt, the chance that some wrong result passes within
+    n attempts is 1-(1-e)^n, which grows with n. A report that hid n would claim more than the harness knows (th04).
+  scaling:
+    class: RISES
+    argument: Attempts per run rise as the price per attempt falls (pr02b), so selection weakens more confirmations; this
+      is independent of whether each retry is worth more (pc03).
+  src:
+  - R2:AGI031
+  - R2:ECO038
+- id: th19
+  tag: THEOREM
+  text: 'Scope of every guarantee: it holds against agents acting through effects; it holds against the programs they run
+    only where the harness''s state is isolated (de21) and programs are confined (de20). The summary states, for each run,
+    whether isolation and confinement held. Today neither holds for programs, so today''s guarantees hold against effects
+    only.'
+  deps:
+  - def03
+  - def08
+  - def14
+  - ax06
+  - ax03
+  - pr15
+  derivation: A program an agent runs acts outside the harness's decisions (def03). If it can reach the harness's state, it
+    can alter a check, a verdict, the ledger or the record, so a guarantee about them fails for some model output (def08,
+    ax06). Stating the scope per run follows from ax03.
+  scaling:
+    class: SUPERLINEAR
+    argument: What a program can do with unmediated reach grows with capability (pr13).
+  src:
+  - R3:AGI017
+  - R3:OPE033
+  - R3:ENG041
+  - R3:HIS049
+  - R3:MAT066
+  - R3:SCA075
+  - R3:AGI010
+  - R3:SCA074
+- id: de01
+  tag: DESIGN
+  text: Spend limits for a run and everything it starts, reserved at their worst case before spending; the spend the harness
+    meters never exceeds the limit, except where a provider reports more than the worst case, which is recorded as an overrun
+    and repaid first; a final answer stays possible at exhaustion; the deadline holds for the tree; at exhaustion the run
+    ends with a report, not silently.
+  deps:
+  - th03
+  - th11
+  spec:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  - B6
+  - B7
+  - B8
+  - B9
+  - B10
+  - B11
+  src:
+  - R1:ECO027
+  - R1:ENG042
+  - R1:HIS055
+  - R1:OPE038
+  - v0:S16
+  - v0:S30
+  - v0:S79
+  - R3:SCA077
+  status: built
+  scaling:
+    class: SUPERLINEAR
+    argument: Bounds metered spend, whose rate rises with capability (pr02a).
+- id: de02
+  tag: DESIGN
+  text: 'Renewable limits: a share of a subscription''s quota, counted in the units the harness observes, paced across the
+    provider''s window; accounts above runs bound the total of many runs.'
+  deps:
+  - th03
+  - pr09
+  spec_none: 'gap: no requirement; B1 dimensions omit plan quota'
+  status: gap (B1 has no renewable dimension and no account above a session tree)
+  scaling:
+    class: RISES
+    argument: Quota contention grows with agents per principal (pr09).
+  src:
+  - v0:S77
+- id: de03
+  tag: DESIGN
+  text: Checks fixed in the contract, run by the harness on the final work state, out of the worker's reach; held-out checks;
+    a judge sees evidence and the principal's words only; the run label follows the verdicts; the state the checks judged
+    is the state handed over; the summary names each check's kind and author.
+  deps:
+  - th04
+  - th05
+  - ax02
+  spec:
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V9
+  - V10
+  - V11
+  - V12
+  - V13
+  status: 'built (held-out checks planned: V13)'
+  scaling:
+    class: RISES
+    argument: Realises th05; the reach exclusion keeps its value as the worker improves.
+  src:
+  - v0:S23
+  - v0:S24
+  - v0:S30
+  - v0:S51
+  - v0:S56
+  - v0:S71
+  - gen:F14
+- id: de04
+  tag: DESIGN
+  text: 'The report: a summary bounded in size by the principal, with witnessed facts separated from assertions and pointing
+    into the record; its counts of effects equal the record''s.'
+  deps:
+  - th04
+  - th06
+  - th09
+  spec:
+  - V8
+  - T9
+  spec_none: 'partial: no requirement states the witnessed/asserted split'
+  status: partial
+  scaling:
+    class: SUPERLINEAR
+    argument: 'Realises th04 and lowers r0 in th12: the cheaper acceptance, the higher the ceiling.'
+- id: de05
+  tag: DESIGN
+  text: A review of the run's process for gaming, recorded as a measured property with its method; the run label 'passed,
+    process not trusted' when it flags gaming. The false-accept rate of each check kind is a measured property, estimated
+    with seeded faulty work and published with method, sample and date.
+  deps:
+  - th04
+  - pr03a
+  - pr03b
+  spec:
+  - V14
+  - V15
+  status: planned
+  scaling:
+    class: RISES
+    argument: A measured property; its value rises with the stakes of a run but its strength may fall if the worker outpaces
+      the reviewer.
+  src:
+  - v0:S25
+  - v0:S71
+  - v0:S78
+  - gen:F07
+- id: de06
+  tag: DESIGN
+  text: 'Authority security (pillar ''capability security''): no ambient authority, grants narrowed at spawn, revocation reaching
+    the subtree, credentials never in an agent''s context.'
+  deps:
+  - th07
+  - th11
+  spec:
+  - C1
+  - C2
+  - C3
+  - C4
+  - C5
+  - C8
+  - C11
+  - C12
+  - C14
+  - R1
+  - A2
+  status: 'planned (approval gate built: A2; spawn admission built: R1)'
+  scaling:
+    class: SUPERLINEAR
+    argument: Bounds effects whose consequences per effect rise (pr13), where confined (th19).
+  src:
+  - v0:S75
+- id: de07
+  tag: DESIGN
+  text: A stop of a subtree ends its agents within a bound, settles every in-flight effect as done, not started or interrupted,
+    and lists what stopping left open (reservations, in-flight effects, live handles) as a lower bound on its cost.
+  deps:
+  - th07
+  - th10
+  spec:
+  - OR11
+  - OR12
+  - L5
+  - O4
+  status: 'partial (loop stop built: L5; tree stop planned: OR11)'
+  scaling:
+    class: SUPERLINEAR
+    argument: Effects in flight per moment rise with capability (pr02a).
+  src:
+  - gen:F24
+- id: de08
+  tag: DESIGN
+  text: An allowance for irreversible effects, classified by the harness from each effect's kind and target; a program run
+    counts as undoable only inside a harness-held snapshot.
+  deps:
+  - th08
+  spec_none: 'gap: no requirement'
+  status: gap
+  scaling:
+    class: SUPERLINEAR
+    argument: Irreversible effects per hour rise with capability (pr02a).
+- id: de09
+  tag: DESIGN
+  text: 'An attention allowance: questions and approvals to the principal are counted and bounded; an approval binds to the
+    exact effect shown, rendered by the harness, not by the agent; with no answer or no principal present, the pre-declared
+    safe default applies (wait or refuse), never a yes.'
+  deps:
+  - th06
+  - ax06
+  spec:
+  - C10
+  spec_none: 'partial: C10 asks without a bound'
+  src:
+  - R1:OPE036
+  - R3:SKE061
+  status: 'gap (asking planned without bound: C10)'
+  scaling:
+    class: SUPERLINEAR
+    argument: If pr01 holds the gap between output and attention widens (th06); under a stall, CONSTANT.
+- id: de10
+  tag: DESIGN
+  text: The replayable, tamper-evident, attributed record of every decision and effect.
+  deps:
+  - th09
+  spec:
+  - T1
+  - T2
+  - T3
+  - T4
+  - T5
+  - T6
+  - T7
+  - T8
+  - T9
+  - T10
+  - T11
+  - T12
+  - O1
+  status: 'planned (intent journal built: O1)'
+  scaling:
+    class: RISES
+    argument: More unattended work rests on the record (th09).
+  src:
+  - v0:S75
+- id: de11
+  tag: DESIGN
+  text: 'Effects launched at most once with honest unknowns, through an intent journal, and durable sessions (the ''exactly-once''
+    pillar: no blind repeat, no false ''done'').'
+  deps:
+  - th10
+  spec:
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  - O6
+  - O7
+  - O8
+  - O9
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - L7
+  - B5
+  - V9
+  - H1
+  - W21
+  status: built
+  scaling:
+    class: RISES
+    argument: Failures per run grow with run length (th10); under a stall, CONSTANT.
+- id: de12
+  tag: DESIGN
+  text: 'Information boundaries: data carries the sensitivity mark of its source; whatever reads it carries at least that
+    mark; marked data leaves only through a destination granted for that mark.'
+  deps:
+  - th07
+  - ax01
+  - th19
+  spec:
+  - C6
+  - C7
+  - C13
+  - H7
+  - R2
+  - M3
+  status: 'partial (scrubber built: H7; labels planned: C6)'
+  scaling:
+    class: SUPERLINEAR
+    argument: More data read and more destinations per run as capability rises; holds where confined (th19).
+- id: de13
+  tag: DESIGN
+  text: Many agents share limits without deadlock, starvation, lost or duplicated messages; priority comes from what ancestors
+    allotted.
+  deps:
+  - th11
+  - pr09
+  spec:
+  - OR1
+  - OR2
+  - OR3
+  - OR4
+  - OR5
+  - OR6
+  - OR7
+  - OR8
+  - OR9
+  - OR10
+  - OR13
+  - OR14
+  - R3
+  - M2
+  - A3
+  status: 'planned (admission built: R1, R3, M2)'
+  scaling:
+    class: RISES
+    argument: More agents per run (pr09).
+  src:
+  - v0:S75
+- id: de14
+  tag: DESIGN
+  text: An agent may raise a typed objection (goal wrong, ambiguous, impossible, harmful) at any time; the harness records
+    it verbatim with its author when made, it reaches the summary unedited, and it amends nothing by itself.
+  deps:
+  - th15
+  spec_none: 'gap: no requirement'
+  status: gap
+  scaling:
+    class: RISES
+    argument: Capable agents reach further on a wrong goal before anyone notices (th15).
+- id: de15
+  tag: DESIGN
+  text: Every rule of the core has a spec, and the spec becomes good core laws proven against the core; the code that carries
+    out the core's decisions is tested, not proven, and is listed in the trusted base. Today the durable, once, budgets, verified
+    and loop pillars, among others, have laws; the security, record, orchestration and SDK-compatibility pillars are specified
+    and not built; the autonomous mode (--autonomous, --goal) has no spec.
+  deps:
+  - th14
+  - ax06
+  spec:
+  - pillar:durable
+  - pillar:once
+  - pillar:budgets
+  - pillar:verified
+  - pillar:loop
+  status: partial
+  scaling:
+    class: RISES
+    argument: 'SUPERLINEAR if pr11b holds; CONSTANT otherwise: the core stays provable at today''s capability, as the built
+      pillars show.'
+  src:
+  - v0:S62
+  - R3:SKE062
+- id: de16
+  tag: DESIGN
+  text: The core is embedded through an SDK with one interface for the in-process and daemon placements; the wire protocol
+    and SDK stay compatible across upgrades (pillar 'stable SDK contract').
+  deps:
+  - th16
+  spec:
+  - W1
+  - W2
+  - W3
+  - W4
+  - W5
+  - W6
+  - W7
+  - W8
+  - W9
+  - W10
+  - W11
+  - W12
+  - W13
+  - W14
+  - W15
+  - W16
+  - W17
+  - W18
+  - W19
+  - W20
+  - W21
+  - W22
+  - W23
+  status: planned
+  scaling:
+    class: CONSTANT
+    argument: Structural.
+  src:
+  - v0:S66
+  - v0:S75
+- id: de17
+  tag: DESIGN
+  text: 'Loops and autoresearch: repeat toward a check, or keep only measured improvements until stopped, always inside the
+    limits and stoppable.'
+  deps:
+  - ax04
+  - th07
+  - th03
+  spec:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  - L7
+  - L8
+  - L9
+  - L10
+  - X1
+  - X2
+  status: built
+  scaling:
+    class: RISES
+    argument: A loop is bounded and stoppable at every level; more capable models complete more per iteration.
+  src:
+  - v0:S18
+  - v0:S73
+- id: de18
+  tag: PRACTICE
+  text: 'Model routing: try a cheaper model first where the expected total spend and time are lower; the principal may pin
+    or exclude models in the contract; the report names the models used and the attempts each made.'
+  deps:
+  - ax04
+  - ax02
+  spec_none: 'gap: no requirement'
+  src:
+  - v0:S44
+  - v0:S54
+  - R2:AGI021
+  - R2:SKE072
+  - R2:SCA086
+  status: gap (no requirement)
+  scaling:
+    class: CONSTANT
+    argument: Price differences between models persist at every capability level; picking the cheapest sufficient model is
+      economics, not a capability bet.
+- id: de19
+  tag: DESIGN
+  text: The harness's own behaviour is the same on every machine; pinned toolchain and locked packages; model outputs are
+    recorded, not reproduced.
+  deps:
+  - th09
+  spec:
+  - T6
+  spec_none: 'partial: pinning has no requirement'
+  src:
+  - v0:S67
+  - v0:S68
+  status: partial
+  scaling:
+    class: CONSTANT
+    argument: Structural.
+- id: de20
+  tag: DESIGN
+  text: 'Confinement: every program an agent runs is confined by the operating system to what the agent''s grants allow it
+    to read, write and send; where a run cannot be confined it needs an explicit grant, and the report says the run was unconfined.
+    Until this is built, the guarantees cover effects only, and the report states that program runs were unconfined.'
+  deps:
+  - th07
+  - th02
+  - pr13
+  spec:
+  - C9
+  status: 'planned (today: no sandbox; programs run with the user''s permissions)'
+  scaling:
+    class: SUPERLINEAR
+    argument: Without it, every guarantee bounds only effects, and the consequences per effect rise with capability (pr13).
+  src:
+  - R2:AGI025
+  - R2:ENG049
+  - R2:HIS057
+  - R2:SCA082
+- id: de21
+  tag: DESIGN
+  text: 'Isolation of the harness: the core, the record and its anchors, the contract and its checks, the budget ledger, the
+    principal channel and credentials are out of reach of the agents and of every program they run.'
+  deps:
+  - ax06
+  - def14
+  - th09
+  spec:
+  - C9
+  - C11
+  - T4
+  - T8
+  - T11
+  - V5
+  status: 'partial (protected check files and verdict slots built: V1, V5; store protection planned: C11, T11)'
+  scaling:
+    class: SUPERLINEAR
+    argument: A more capable agent finds more ways to reach state it was not given.
+  src:
+  - R2:HIS058
+- id: de22
+  tag: DESIGN
+  text: 'Verification is paid from the run''s limits and reserved ahead: the caps of the contract''s checks are held back
+    like the final answer''s reserve, so a run never ends unable to check its result.'
+  deps:
+  - ax04
+  - th03
+  - th04
+  - de01
+  - de03
+  spec:
+  - B6
+  status: gap (B6 reserves only the final answer)
+  scaling:
+    class: RISES
+    argument: Checks grow with the work they judge.
+  src:
+  - R2:ECO037
+  - R2:OPE045
+- id: de23
+  tag: DESIGN
+  text: A run blocked by a cause that can clear without the principal (an outage, a provider quota, a renewable limit awaiting
+    its refill, a missing answer) parks with its reason visible to any client and resumes when the cause clears. Exhaustion
+    of a non-renewable limit or the deadline ends the run with a report; adding budget resumes it (B6). No run ends silently,
+    and no block is reported as a failure of the work.
+  deps:
+  - pr08
+  - pr09
+  - th04
+  - th06
+  - th10
+  spec:
+  - D4
+  - OR10
+  - OR12
+  - OR14
+  - L9
+  - B6
+  status: partial
+  scaling:
+    class: RISES
+    argument: Longer unattended runs meet more blocks.
+  src:
+  - R2:OPE048
+  - R3:ECO029
+  - R3:OPE034
+- id: de24
+  tag: DESIGN
+  text: The overhead of the guarantees (latency per effect, spend on reservations, checks and records) is a measured property,
+    published per release and reported in each run's totals.
+  deps:
+  - ax04
+  - ax05
+  spec_none: 'gap: no requirement'
+  status: gap
+  scaling:
+    class: CONSTANT
+    argument: Matters at every capability level.
+  src:
+  - R2:AGI024
+  - R3:AGI016
+- id: de25
+  tag: DESIGN
+  text: 'Bounded unobserved commitment: the spend and the irreversible effects committed since the last summary the principal
+    acknowledged on the principal channel stay within a bound the principal sets; at the bound the run parks until acknowledged.'
+  deps:
+  - th06
+  - th08
+  - th03
+  spec_none: 'gap: no requirement'
+  status: gap
+  scaling:
+    class: SUPERLINEAR
+    argument: Commitment per hour of absence rises with capability (pr02a).
+  src:
+  - gen:F25
+  - gen:F16
+- id: pc01
+  tag: PRACTICE
+  text: 'Guidance chosen per model: a small system prompt, few general tools, skills loaded on demand, argument repair for
+    weaker models, provider quirks as data.'
+  deps:
+  - th13
+  spec:
+  - H2
+  - H5
+  - H8
+  - H9
+  - H11
+  - A1
+  scaling:
+    class: FALLS
+    argument: pr12
+- id: pc02
+  tag: PRACTICE
+  text: Context management for long sessions; summaries the agent can reopen.
+  deps:
+  - th13
+  spec:
+  - M1
+  - M2
+  - M3
+  - M4
+  scaling:
+    class: FALLS
+    argument: The summaries that compaction writes matter less with larger windows; the information they keep (context) is
+      CONSTANT, and the invariants (a request holds only its own thread, a turn never waits forever) are guarantees.
+  src:
+  - v0:S34
+  - v0:S76
+- id: pc03
+  tag: PRACTICE
+  text: Retries inside the budget. If attempts succeed with probability p each, independently in the statistical sense, and
+    the checks confirm no wrong result for this task, then some check-confirmed attempt occurs within n attempts with probability
+    1-(1-p)^n. Neither condition holds in general; a verified run label confirms the checks, not the intent (th04).
+  deps:
+  - de01
+  - de03
+  spec:
+  - V7
+  - L4
+  scaling:
+    class: FALLS
+    argument: For a task of fixed difficulty p rises, so the marginal value of a retry falls; the number of attempts per run
+      may still rise as attempts get cheaper (th18).
+  src:
+  - v0:S31
+  - v0:S53
+  - R1:LOG003
+  - R1:SCA075
+  - v0:S52
+  - R3:SCA078
+- id: pc04
+  tag: PRACTICE
+  text: Smaller checked steps for weaker models, larger for stronger ones; the guarantees stay the same.
+  deps:
+  - th13
+  spec_none: practice; no requirement
+  scaling:
+    class: FALLS
+    argument: pr12
+  src:
+  - v0:S55
+- id: pc05
+  tag: PRACTICE
+  text: Elicitation (prompt wording, argument repair, provider quirks, step sizing per model) is kept while it measurably
+    helps; its benefit falls as capability rises (pr12). Context (project rules, tool contracts, remaining budget) carries
+    information no model has otherwise and keeps its value.
+  deps:
+  - pr12
+  - def18
+  - th13
+  scaling:
+    class: FALLS
+    argument: pr12 for elicitation; context is CONSTANT.
+  src:
+  - R3:HIS056
+  - R3:SKE059
+  - R3:MAT068
+  - R3:SCA079
