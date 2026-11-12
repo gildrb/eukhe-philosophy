@@ -30,8 +30,22 @@ Stop rule: two consecutive rounds with no landed objection above low severity, o
 
 ## Another round
 
-`METHOD.md` lists the prompts and the order of calls. Every round writes `rounds/NN-attack-vK/` and a new `ledger/ledger.yaml`.
+`METHOD.md` lists the prompts and the order of calls. Every round writes `rounds/NN-attack-vK/` and a new `ledger/ledger.yaml`:
+
+```sh
+python3 scripts/rounds.py ~/work/eukhe 7   # needs scripts/model.py with complete(prompt, schema)
+scripts/check_names.sh
+```
 
 ## Metric curve
 
-See `rounds/*/metrics.json`; the table is in `ledger/ledger.md`.
+|round|ledger|objections|LANDS|PARTLY|FAILS|landed high|ambiguous terms (two audits)|
+|---|---|---|---|---|---|---|---|
+|1|v0|80|55|25|0|59|17, 17|
+|2|v1|88|31|51|6|31|17, 7|
+|3|v2|80|31|49|0|31|13, 18|
+|4|v3|80|42|38|0|36|15, 17|
+|5|v4|80|33|47|0|25|13, 14|
+|6|v5|80|31|49|0|25|17, 19|
+
+The stop rule was not met: every round landed objections of medium or high severity, and the loop ended at six rounds. High-severity landings fell from 59 to 25. Judges ruled FAILS on 6 of 488 objections, so the landed count measures attack effort as much as the ledger; a calibrated judge (seeded with known-bad objections) is the first change for round 7. Per-round detail: `rounds/attack-log.md` and `rounds/*/metrics.json`.
