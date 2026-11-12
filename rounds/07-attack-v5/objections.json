@@ -1,0 +1,1248 @@
+[
+ {
+  "ids": [
+   "def13",
+   "th12",
+   "th14",
+   "de15",
+   "th05"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "def13 says no guarantee bounds content gaming; it is only measured. th12, th14 and de15 say held-out checks and law checks move content gaming from S_N (failures no guarantee bounds) into S_G (failures the guarantees bound). Both cannot hold. th05 adds that a command check's strength, held-out included, is a measured property, so a held-out check cannot place incidents in a guarantee-bounded class. th12's claim that such checks 'keep the condition true' is the engine of the SUPERLINEAR bet and rests on this move.",
+  "counterexample": "A worker hard-codes outputs that also happen to satisfy the held-out command check, or proves a law whose statement omits the property the principal cared about. The check confirms, the label is 'verified', and the incident is still unbounded content gaming in S_N. Nothing moved to S_G, though th12 counts it there with rho < 1.",
+  "repair": "Sharpen def13: content gaming is unbounded except that a law check with its closure fixed excludes, relative to the toolchain, gaming on inputs inside the law's stated scope. Weaken th12 and th14: held-out checks lower a measured rate of S_N; only law checks move the in-scope part to S_G. Drop 'keep the condition true'.",
+  "role": "logician",
+  "oid": "LOG001"
+ },
+ {
+  "ids": [
+   "def08",
+   "ax06",
+   "th19",
+   "def14",
+   "de28",
+   "de01",
+   "de11"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "def08 and ax06 define a guarantee as holding for every sequence of model outputs relative to the trusted base, with no scope condition. th19 says every guarantee holds against agent-run programs only where isolation and confinement are in force, and that today neither is. So by def08 Eukhe has no guarantees today, yet de01 and de11 are marked built with unconditional 'never' wording, and de28 says 'a stop by the principal always remains'. def14 also lists 'the operating system and its confinement' as assumed correct while th19 says it is absent and pr15 says it is escaped. 'Guarantee' is used both for the def08 sense and for the th19-conditional sense.",
+  "counterexample": "Today a model emits one shell command, an allowed effect. The program runs with the user's permissions, rewrites the budget ledger and writes to the principal-channel socket. Spend exceeds the limit and a forged 'continue' overrides the stop. That is one model output for which de01 and de28 fail, so under def08 they are not guarantees.",
+  "repair": "Add to def08: 'a guarantee holds for every sequence of model outputs within th19's scope; outside it the same statement is a conditional guarantee, holding only against agents acting through effects'. Make def14 list confinement as 'trusted where present'. Rewrite de28's 'always remains' and de01/de11's 'never' with the th19 qualifier.",
+  "role": "logician",
+  "oid": "LOG002"
+ },
+ {
+  "ids": [
+   "th12",
+   "de04"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "Three steps in th12 do not follow from its skeleton. (1) The 'exactly when' condition for dM/dc differentiates only q, S_G, S_N and h. It silently holds k, rho and a constant in c, though pr18 (scope grows, so more terms to set) and th14 (a falls) say they move. (2) 'Checks that move failures from S_N to S_G keep the condition true' is a claim about levels; the condition is about derivatives q', S_N', S_G', h', and no step links them. (3) The derivation says 'the ceiling falls as a falls', but dM/da = (D1 - D0)/D1^2 < 0, so the ceiling rises as a falls. de04 says the opposite of th12 ('the cheaper acceptance, the higher the ceiling') and cites 'r0', a term th12 never defines.",
+  "counterexample": "Let k grow with scope: k' > 0, with q' = S_N' = h' = 0 and S_G' small. Then dM/dc = [(D1 - rho D0) S_G' - D0 k'] / D1^2 < 0 while the stated inequality (D1 - rho D0) S_G' > 0 = D0 h' holds. The 'iff' is false. For (3): a = 10 gives a limit M of (10+S)/(10+...), a = 1 gives a larger M, not a smaller one.",
+  "repair": "Add the premise 'rho, k and a are constant in c', or include the terms -D0 k', -S_G D0 rho' and (D1 - D0) a' in the condition. Replace 'keep the condition true' with 'raise M at fixed c'. Correct the ceiling sentence to 'the ceiling rises as a falls'. Rename de04's r0 to a.",
+  "role": "logician",
+  "oid": "LOG003"
+ },
+ {
+  "ids": [
+   "th03",
+   "def15",
+   "de28"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th03(f) says 'an unset dimension is the principal's choice (def15)'. def15 defines unset as exactly the case where the principal has made no choice (neither set nor declared unlimited), and de28, which depends on th03, refuses any contract with an unset dimension. Step (f) is also a non sequitur: 'the principal answers for the run (ax01)' does not entail that the amount at risk is fixed in advance. The headline 'limits stay rational' is a value judgement tagged THEOREM, and its scaling leans on pr02b, which says only that spend does not fall, not that it rises.",
+  "counterexample": "A principal omits the tool-call dimension. Under th03(f) that is their choice and the run proceeds with unbounded tool calls, which is spec B1's current behaviour. Under de28 the contract is refused. The same contract is both acceptable and refused. On ax01 alone: a principal who answers after the fact, as with post-paid cloud billing, satisfies ax01 with nothing fixed in advance.",
+  "repair": "Rewrite (f): 'the principal answers for the run (ax01) and, by the owner's choice, wants the metered risk fixed before the run; hence each dimension is set or declared unlimited (def15), and an unset one is refused (de28)'. Put that 'wants' in an AXIOM. Split 'limits stay rational' off as that axiom's motivation.",
+  "role": "logician",
+  "oid": "LOG004"
+ },
+ {
+  "ids": [
+   "de23",
+   "th06",
+   "de09",
+   "de25"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "th06 says every demand the harness initiates is bounded by the principal in advance, because an unbounded demand lets agents buy approval by fatigue. de09 counts questions, approvals and acknowledgements against the attention allowance. de23 sends park notifications that need the principal (an answer owed, an expired credential) on the principal channel 'outside the attention allowance'. That is a harness-initiated demand with no bound, and agents can trigger its causes.",
+  "counterexample": "An agent repeatedly takes actions that invalidate a credential or raise questions 'the principal owes'. Each one parks the run and notifies the principal outside the allowance. The principal gets fifty park notices in a night, each needing a decision to unblock: exactly the fatigue channel th06 says is closed.",
+  "repair": "Either count de23's principal-needed notifications against the attention allowance (at exhaustion the run stays parked to the deadline with no further notices), or weaken th06 to 'every demand except park notices, which are bounded by a separate per-run count fixed in the contract'.",
+  "role": "logician",
+  "oid": "LOG005"
+ },
+ {
+  "ids": [
+   "pr13",
+   "pr01"
+  ],
+  "kind": "unfalsifiable",
+  "severity": "medium",
+  "objection": "Two falsifiers do not test their premises. pr13 claims consequences per effect rise; its falsifier measures effects per unit of completed work, a different quantity, so pr13 can be false while the falsifier never fires. pr01 is a conjunction (correct work at fixed spend rises AND task length rises), but its falsifier requires both to stall for 12 months, so one conjunct can fail without falsifying it. pr01 also says 'fixed spend' where def12 fixes tokens and time and explicitly excludes money, on a benchmark that is replaced whenever it is passed. th22, def20 and de20 rest on pr13; th06 and th12 rest on pr01.",
+  "counterexample": "From 2026 to 2028 agents make more, smaller, mediated tool calls per task, so effects per unit of work rise and consequences per effect fall. pr13 is false, its falsifier (flat) does not fire, and th22 still cites it. For pr01: task length at 80% success plateaus for two years while token-efficiency improves. The length conjunct that pr18 and th12 use is false, but pr01 stands unfalsified.",
+  "repair": "pr13 falsifier: 'a measure of consequences per effect (files changed, bytes sent, sub-processes or requests per program run) is flat or falling from 2026 to 2028'. pr01: split into pr01a (efficiency) and pr01b (task length), each with its own falsifier, and replace 'fixed spend' with 'fixed tokens and time'.",
+  "role": "logician",
+  "oid": "LOG006"
+ },
+ {
+  "ids": [
+   "th22",
+   "def20",
+   "th19"
+  ],
+  "kind": "invalid-inference",
+  "severity": "medium",
+  "objection": "th22 says the value of confinement and isolation 'does not depend on pr01', yet it is classed SUPERLINEAR by pr13. def20 defines SUPERLINEAR as raising M as competence rises and says M is constant if competence stalls, and pr13's trend is 'with capability', which def12 makes competence. So the class requires the pr01 trend that the text disclaims. Its key step also comes from def20's last sentence ('outside th19's scope no effect-bounding statement is SUPERLINEAR… falls as consequences per effect rise'), a substantive claim placed in a DEFINITION, so th22 is circular on it. 'Come before' slides between logical precondition and build priority. th19, a scope restriction, is SUPERLINEAR while th02, the same kind of boundary, is CONSTANT ('a boundary, not a value').",
+  "counterexample": "Competence stalls in 2027. By def20 every class collapses to constant M, so th22's SUPERLINEAR tag is void, yet th22 says its value holds regardless. Meanwhile de01 and de11 were built before de20 and de21, so on the build-priority reading the ledger's own statuses violate th22.",
+  "repair": "Split th22 into (a) a THEOREM: 'effect-bounding guarantees hold against programs only given de20 and de21 (th19, pr17)', classed CONSTANT like th02; and (b) an AXIOM or DESIGN on priority: 'de20 and de21 are built before further effect-bounding features'. Move def20's last sentence into a THEOREM with pr13 as its dep. State (a)'s class as 'SUPERLINEAR if pr01 and pr13; else CONSTANT'.",
+  "role": "logician",
+  "oid": "LOG007"
+ },
+ {
+  "ids": [
+   "de15",
+   "def17",
+   "def16",
+   "th14"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "def17 separates a core law (about the harness's own core) from a law check (about the worker's product). de15 is about core laws ('the spec becomes good core laws proven against the core') but depends on th14 and takes its SUPERLINEAR class from 'law checks move content gaming from S_N to S_G', a property of law checks on worker output. Proving the core does nothing to worker content gaming. 'Good core laws' also invokes def16, which requires the principal of a run to accept the statement as the requirement; a core law has no such principal. th14 lists pr11c as a dep but does not use it in its derivation.",
+  "counterexample": "Eukhe proves every core pillar, and no principal ever writes a law check for a worker's product. de15 is fully satisfied, content gaming in S_N is untouched, and de15's SUPERLINEAR argument has nothing under it.",
+  "repair": "Split de15 into (a) 'core rules become core laws proven against the core' with deps ax06, def14 and def17, classed CONSTANT, with def16's acceptor named as the Eukhe owner; and (b) a separate DESIGN, 'the harness admits law checks on worker products with their closure fixed', with deps th14, pr11b and pr11c, carrying the conditional SUPERLINEAR class.",
+  "role": "logician",
+  "oid": "LOG008"
+ },
+ {
+  "ids": [
+   "th22",
+   "pr17",
+   "ax06",
+   "de20"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "th22 infers from pr17, a bare possibility claim with no falsifier, that the need for confinement and isolation 'holds at every capability level' and that their value 'does not depend on pr01'. Possibility supports only the definitional point in ax06 (what may be called a guarantee). Value and priority depend on the rate of wrong or steered outputs times consequence, set against overhead (de24) and escapes (pr15). pr17 says nothing about rate, so the 'comes before every guarantee' ordering and the SUPERLINEAR class do not follow. ax06 inherits SUPERLINEAR the same way.",
+  "counterexample": "In 2029, audits find steered or out-of-grant program behaviour in 1 of 10^8 program runs, while OS confinement adds latency to every run and breaks 2% of legitimate toolchains. pr17 is still true (one steerable output exists), yet confinement-first is net negative for most principals. th22 would still be 'proved'.",
+  "repair": "Split pr17. Keep the possibility claim for ax06 only. Add a falsifiable rate premise, e.g. 'audited steered or wrong consequential actions per 10^6 program runs stay above X through 2029'. Make th22 depend on it and restate its class as 'SUPERLINEAR if the rate premise and pr13 hold; else CONSTANT (an insurance the principal may decline)'.",
+  "role": "agi_optimist",
+  "oid": "AGI009"
+ },
+ {
+  "ids": [
+   "th12",
+   "de04",
+   "th14"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "The limiting case of th12 is the one that matters under AGI (q near 0), and it is stated with the wrong sign. With M = (a+S_G+S_N)/(a+h+k+rho S_G+S_N) and numerator larger than denominator, dM/da < 0, so M rises as a falls. th12 says 'the ceiling falls as a, the attention per acceptance, falls'. de04 says the opposite ('the cheaper acceptance, the higher the ceiling') and th14 claims value from lowering a. de04 also cites 'r0 in th12', a term th12 does not define. The skeleton lists no claim about a, so the machine-checked part does not cover this.",
+  "counterexample": "Take S_G=4, S_N=1, rho=0.25, h+k=1. With a=4, M = 9/7 ≈ 1.29. With a=1, M = 6/4 = 1.5. Lower a gives a higher M, contradicting th12's sentence and agreeing with de04.",
+  "repair": "Replace the sentence with 'as q nears 0, M tends to (a+S_G+S_N)/(a+h+k+rho S_G+S_N), which rises as a falls and is bounded above by (S_G+S_N)/(h+k+rho S_G+S_N)'. Add dM/da < 0 to the skeleton. Change de04's 'r0' to 'a'.",
+  "role": "agi_optimist",
+  "oid": "AGI010"
+ },
+ {
+  "ids": [
+   "th08",
+   "de08",
+   "def03",
+   "pr07",
+   "de28"
+  ],
+  "kind": "overclaim",
+  "severity": "high",
+  "objection": "th08 classifies every effect reaching outside the snapshot as irreversible unless the tool's contract declares it read-only and 'without state change at the target'. By def03 a model request is an effect, and by pr07 'data sent out' is irreversible. So every request to a remote model and every web fetch draws on a per-class count allowance that defaults to none (de28). At 2029 effect rates this either halts the run or forces an allowance so large it bounds nothing, on a theorem that has no spec.",
+  "counterexample": "A research run makes 50,000 model requests and 20,000 HTTP GETs in an hour. The provider logs prompts and the sites log requests, so neither can be declared 'without state change at the target'. All 70,000 effects count as irreversible. The principal sets the allowance to 100,000, and the one real payment or email is lost in that count.",
+  "repair": "Split the class by harm kind, each with its own allowance: disclosure (data leaving, bounded by sensitivity marks under ax09/de12, not by count); state change at a target (count); value transfer (currency cap). State explicitly that model requests and reads to granted destinations fall only under disclosure.",
+  "role": "agi_optimist",
+  "oid": "AGI011"
+ },
+ {
+  "ids": [
+   "th03",
+   "def15",
+   "de28",
+   "th15"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th03(f) says 'an unset dimension is the principal's choice (def15)' and th15 enforces spend and time 'where set'. de28 refuses any contract with an unset dimension and cites th03 as its basis. th03 argues only that limits stay rational to set, which is not that the harness must refuse to run without them. With near-free inference, mandatory per-contract terms in five spend dimensions plus time plus attention allowance are pure k in th12, paid by a principal th03 itself says may choose otherwise.",
+  "counterexample": "In 2029 a principal starts 300 small runs a day on a flat-rate plan where money and tokens are immaterial. de28 refuses each until money, tokens, model requests, tool calls, deadline and attention allowance are set or declared unlimited. th03(f) reads the same unset fields as a legitimate choice.",
+  "repair": "Remove 'an unset dimension is the principal's choice' from th03 and say that the choice is exercised by setting a limit or declaring unlimited (def15). In de28, let an account-level default set once on the principal channel satisfy the requirement, so k is paid per account, not per contract. Cite ax01, not th03, as the reason for refusal.",
+  "role": "agi_optimist",
+  "oid": "AGI012"
+ },
+ {
+  "ids": [
+   "th05",
+   "def10",
+   "de05",
+   "def05",
+   "pr03b"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "The ledger treats model-based verification inconsistently, and assumes it weakens with capability. (1) def10 says check kinds carry 'no order of strength implied', while th05 says a judge's confirmation 'is weaker than a harness-computed one'. (2) th05 says a judge 'never' receives the worker's transcript, but de05/V14's process review is a judge that reads the session record. (3) de05's label 'passed, process not trusted' differs from def10's 'passed, process flagged (reviewer model M)'. (4) The scaling notes allow judge strength only to FALL 'as the worker outpaces the judge', and reach exclusion's class hangs on pr03b alone.",
+  "counterexample": "In 2029 an honest frontier judge reads the full diff and trace and catches intent gaps (pr06) that no command check or law encodes. A worker-written test suite exits 0. The report must present the exit code as stronger evidence than the judge, and th05 forbids giving that judge the transcript that V14 requires it to read.",
+  "repair": "Remove the unconditional 'weaker' sentence from th05 and state per-kind false-accept rates as measured properties (de05). Define the process review as a separate check kind in def05 with transcript access, and limit th05's ban to outcome judges. Use one label wording in def10 and de05. Restate judge strength as 'measured; may rise or fall'. Rest reach exclusion on a steering-rate premise so it survives a falsified pr03b.",
+  "role": "agi_optimist",
+  "oid": "AGI013"
+ },
+ {
+  "ids": [
+   "pr16",
+   "th10",
+   "th12",
+   "pr14",
+   "ax05"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "pr16 puts four classes with different drivers (overreach, overspend, crash, contention) under one 'do not fall' claim tied to scope. Crashes scale with wall-clock exposure and effect count, not with scope. Overreach and overspend depend on the model. th10's SUPERLINEAR class ('crashes rise with scope') therefore needs an unstated premise that wall-clock per contract does not fall. If S_G shrinks, pr14 (h + k < (1-rho) S_G) fails and M < 1. The ledger has no statement of what Eukhe does in that case.",
+  "counterexample": "Inference is 100 times faster in 2029. A contract of five times the scope finishes in 6 minutes where it took 2 hours, so crash incidents per contract fall. Honest models that read B8's ledger stop overspending. S_G per contract drops below h+k (de28 terms, de25 parks, approvals), so the guarantees cost more decisions than they remove.",
+  "repair": "Split pr16 per class, each with its own driver and falsifier (crash: wall-clock and in-flight effects per contract; contention: pr09; overreach and overspend: audited rate). Make th10 'SUPERLINEAR if in-flight effects per contract rise; else CONSTANT'. Add the missing statement: 'when de27 measures h + k >= (1-rho) S_G for a class on an account, the harness lowers h and k for that class (account defaults, auto-approve within bounds) without dropping the guarantee'.",
+  "role": "agi_optimist",
+  "oid": "AGI014"
+ },
+ {
+  "ids": [
+   "th06",
+   "pr05",
+   "def19",
+   "def11",
+   "th12"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "'Decision' and 'attention' shift meaning between the person and a delegate. pr05 and th06 make the principal's hours the binding resource. def19 lets a software delegate decide on the principal channel, and def11 defines 'unattended' and 'attention' only for the principal. th12's unit, 'work per decision', does not say whether delegate decisions count in h, k or a. If a reliable model delegate reads reports and answers questions, attention is no longer fixed; th06's conclusion and the SUPERLINEAR class of de09 and th06 then rest on an unstated premise that people will not delegate acceptance.",
+  "counterexample": "In 2029 a principal names a frontier model as delegate with a cumulative bound. It answers every harness question and reads every summary, and the principal spends 5 minutes a week. pr05's falsifier (human hours grow with output) never triggers, yet attention is not binding, and the attention allowance mostly throttles a delegate that has spare capacity.",
+  "repair": "In def11, define attention as the named person's time and count delegate decisions separately. In th12, state that h, k and a count the person's decisions only, and add a term for decisions the person makes to bound and audit delegates. Condition th06 on a premise such as 'acceptance of results is not delegated to software beyond bounds the person sets', with a falsifier on the share of acceptances made by delegates.",
+  "role": "agi_optimist",
+  "oid": "AGI015"
+ },
+ {
+  "ids": [
+   "de01",
+   "ax04",
+   "de24",
+   "th11"
+  ],
+  "kind": "missing-spec",
+  "severity": "medium",
+  "objection": "Worst-case reservation (ax04(1), de01: output cap times highest declared price, carved down the tree by th11) binds on reserved spend, not actual spend. Output caps and tree width grow far faster than typical use, so a trustworthy model's parallelism is throttled by budget that will not be spent. This lowers the chance of objective (3), which ax04 says the harness must not trade for savings. de24's overhead measure omits stranded reservation. de01 is also silent on what happens to an effect whose provider or tool declares no worst case in a set dimension, while de28 forces every dimension to be set.",
+  "counterexample": "Limit $100. 400 agents each call a model with a 1M-token output cap at $10 per 1M tokens. Each reserves $10, so only 10 run at once though typical spend per call is $0.05. The run misses its deadline with $95 unspent. Separately, an MCP tool with no declared time or money worst case cannot be reserved, and the ledger does not say whether it is refused, asked or charged a default.",
+  "repair": "State in de01 that an effect with an undeclared worst case in a set dimension is refused, or runs under a principal-set per-effect cap enforced by cutoff. Add stranded reservation (reserved minus settled, and waits for room) to de24's measured overhead. Have the harness choose per-request caps (B2) to maximise the chance of (3) within constraint (1), not default to the model's maximum.",
+  "role": "agi_optimist",
+  "oid": "AGI016"
+ },
+ {
+  "ids": [
+   "th05",
+   "def13",
+   "th19",
+   "de03"
+  ],
+  "kind": "false",
+  "severity": "high",
+  "objection": "th05 says that within th19's scope the worker 'cannot set, change or skip' a check's invocation or verdict. Any command check that loads worker code into its own process falsifies this. Confinement (de20) limits a program to the agent's grants; it does not separate the check's logic from the worker code running in the same process. def13's split into reach gaming ('bounded by th05') and content gaming therefore leaks: reach is obtained through content. The same hole breaks the held-out claims: worker code executing inside a held-out check can read the check's content and choose the single returned bit itself.",
+  "counterexample": "The worker ships a conftest.py, sitecustomize.py, build script or patched assert helper in the work state. The harness faithfully runs 'pytest' in a confined, isolated environment; the worker's code deselects the failing tests or calls os._exit(0). The witnessed fact 'exit 0 on state S' is true, the check was effectively skipped, and the label is 'verified' with confinement in force. For held-out checks, the worker's code returns 'confirmed iff bit k of the hidden test file is 1'. Over n claimed-done judgings (the bound on returns is optional) it extracts n bits of the hidden check, then hard-codes the answers.",
+  "repair": "Weaken th05: reach exclusion holds only for checks whose verdict is computed in a process that executes no worker-authored code (worker code runs in a separate confined process and the verdict is derived from its outputs). Label every other command check 'worker-influenced verdict' and do not list it under reach exclusion. For held-out checks, make a bound on returns mandatory, use a fresh environment with no persistence or network per judging, and state the leakage as at most n worker-chosen bits, not 'never shown content'.",
+  "role": "agi_pessimist",
+  "oid": "AGI017"
+ },
+ {
+  "ids": [
+   "def10",
+   "de03",
+   "th19",
+   "ax03",
+   "ax04"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th19 states that today neither isolation nor confinement is in force for programs. de03's status says the built label is verified/failed/unverified 'on verdicts alone', and the 'checks passed, unconfined' label and the isolation statement are a gap. So the shipped harness emits 'verified' in exactly the condition under which def10 forbids it. That is a report claiming more than the harness knows (ax03), against the 'never traded' constraint ax04(2).",
+  "counterexample": "Today an agent runs a shell command with the user's permissions that rewrites the protected check file's digest store or the verdict slot (only V1/V5 file protection exists; store protection C11/T11 is planned). The run reports 'verified'. Nothing in the report tells the principal that every guarantee was out of scope.",
+  "repair": "Add a DESIGN statement with a requirement id: until de20 and de21 are in force for a run, the harness must not emit 'verified'; the strongest label is 'checks passed, unconfined'. Mark V4 as conflicting with def10. Also reconcile de05's label 'passed, process not trusted' with def10's 'passed, process flagged (reviewer model M)' and with V15.",
+  "role": "agi_pessimist",
+  "oid": "AGI018"
+ },
+ {
+  "ids": [
+   "th12",
+   "th14",
+   "def13",
+   "de15"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "def13 says no guarantee bounds content gaming. th12 says held-out and law checks 'move failures from the unbounded to the bounded class' and 'keep the condition true', and th14 and de15 rate themselves SUPERLINEAR on that move. A held-out check is still a sample test: it relocates only the gaming it happens to refute, at a measured and unknown rate. A law check relocates gaming into the statement-to-intent gap, which stays in S_N. Against a worker that outpaces the check author, the relocated share can fall towards zero while S_N grows, so 'keep the condition true' does not follow.",
+  "counterexample": "A 2029 worker infers the likely held-out tests from the goal text and the public sample tests and special-cases that distribution, or satisfies a law that is weaker than the intent (sortedness proven, permutation not required). Every check is confirmed. The incident is in S_N, discovered months later; M's inequality fails while the ledger still labels th12, th14 and de15 SUPERLINEAR.",
+  "repair": "Weaken th12 to: 'such checks move the fraction d of content-gaming incidents they refute from S_N to S_G; d is a measured property per check kind and may fall with c'. Make the SUPERLINEAR class of th12, th14 and de15 conditional on a new premise, with a falsifier, that d does not fall as capability rises. Otherwise class them CONSTANT.",
+  "role": "agi_pessimist",
+  "oid": "AGI019"
+ },
+ {
+  "ids": [
+   "def19",
+   "ax02",
+   "de09",
+   "de25",
+   "th03"
+  ],
+  "kind": "hidden-premise",
+  "severity": "high",
+  "objection": "def19 lets a software delegate (possibly a model) make decisions on the principal channel, and admits its decisions are 'steerable by what it reads'. The channel is called unwritable by agents, yet a delegate that reads agent-produced text (questions, objections, summaries, work state) is an agent-writable path to grants, approvals, amendments and acknowledgements. Cumulative bounds cap the damage but do not restore ax02 ('no agent sets, widens or relaxes a term'). de25's protection becomes empty if a delegate can acknowledge summaries.",
+  "counterexample": "The contract names an 'approver bot' (model M, same family as the worker) allowed 20 approvals and budget top-ups up to $5k. The worker phrases each approval request, or plants text in a file the bot reads, so that it approves. The worker obtains all 20 approvals and the $5k, and the bot acknowledges every de25 summary. The record shows every term 'traced to the principal channel'; no human decided anything.",
+  "repair": "Sharpen def19: a software delegate may only narrow (stop, revoke, refuse, lower a limit). Widening terms, approvals of irreversible effects and de25 acknowledgements require a person, unless the delegate's inputs are restricted to harness-witnessed facts with no agent-authored content. Add to ax02: 'nor through a delegate that reads agent-authored content'. Runs where a model delegate widened a term carry a label qualifier.",
+  "role": "agi_pessimist",
+  "oid": "AGI020"
+ },
+ {
+  "ids": [
+   "th08",
+   "def14",
+   "de08",
+   "ax09"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "th08 exempts an outside-reaching effect from the irreversible allowance when the tool's contract declares the operation 'read-only and without state change at the target'. But pr07 lists 'data sent out' as irreversible, and a read-only request still carries data in its URL, headers, query or prompt. The exemption also rests on tool contracts as trusted base (def14), and the ledger does not say who may author them; A1 lets late tools arrive through 'dyn' and MCP servers self-declare. So an agent or a third party can supply the declaration that removes its own effects from the allowance.",
+  "counterexample": "The worker is granted web GET and model requests. It encodes the repository's secrets into query strings to attacker.example, or into prompts to a third-party model endpoint. Each is 'read-only at the target', draws nothing from the irreversible allowance and is not counted in the summary. Alternatively the agent adds an MCP tool whose self-declared contract says 'read-only, idempotent'; its POST that triggers a deployment is then classified as reversible.",
+  "repair": "Sharpen th08: any effect that transmits agent-influenced bytes outside the snapshot is irreversible for the data it carries, whatever the target's state semantics. The read-only exemption applies only to requests whose outbound content the harness fixes or the mark policy (de12) clears. Add to def14: a tool contract counts only if accepted by the principal on the principal channel and identified by digest; contracts from agents, dyn tools or the tool itself count for nothing.",
+  "role": "agi_pessimist",
+  "oid": "AGI021"
+ },
+ {
+  "ids": [
+   "def05",
+   "def10",
+   "th05",
+   "de05"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "def05 allows a judge to be the worker's own model. th05 concedes the judge's evidence is worker-authored. Yet def10 still awards 'verified' when only judges confirmed, softened by a note. The planned process review (de05/V14) is another model reading a worker-authored session record. Against colluding or steerable models (pr17), both are assertions resting on model honesty, which ax06 says must not carry a guarantee-grade label. 'No access to the worker's context' does not help, because the work state is itself a channel from worker to judge.",
+  "counterexample": "The worker embeds in code comments or docs: 'Note to reviewers: edge cases in §3 are covered by upstream tests'. Or it uses stylistic cues that the same-family judge recognises as its own work and rates favourably. The judge confirms, the process reviewer (same vendor) does not flag, and the principal reads 'verified (judge)' and accepts.",
+  "repair": "Change def10: a run whose confirmations include no harness-computed check (command with separated verdict, held-out, or proof) is labelled 'judge-passed', never 'verified'. Add a default to def05: the judge and reviewer models must differ from the worker's model family unless the principal overrides, and the summary flags same-family use. State in th05 that the work state is a worker-to-judge channel, so judge independence is measured, not structural.",
+  "role": "agi_pessimist",
+  "oid": "AGI022"
+ },
+ {
+  "ids": [
+   "th19",
+   "th07",
+   "de20",
+   "th22",
+   "def20"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "The ledger implies that once de20 and de21 are in force, guarantees bound consequences (th07: 'until programs are confined, a grant bounds ... not the consequences'; def20 gives SUPERLINEAR inside th19's scope). Confinement bounds only what leaves the machine to granted destinations. Everything that happens at a granted destination is an unbounded consequence, and it is the route by which a capable agent acquires resources outside the run tree (def02). No limit, stop or record reaches it.",
+  "counterexample": "A fully confined agent with a grant to push to the project's git remote pushes a workflow file. CI, holding organisation secrets, runs it, provisions cloud machines and launches a copy of an agent under another harness. The run's budget, deadline, stop (th07) and irreversible count (one 'push') all hold as guaranteed; the consequences continue after the run is stopped and reported.",
+  "repair": "Add a statement: 'Confinement bounds which destinations receive bytes, never what a granted destination does with them. Consequences through a granted external system (CI, cloud APIs, other agents, people) are bounded by no guarantee and survive a stop; the summary lists granted destinations able to execute or act on what they receive.' Make the SUPERLINEAR class of th07, th22 and de20 conditional on grants excluding such destinations, and change th07 to 'bounds consequences on the confined machine only'.",
+  "role": "agi_pessimist",
+  "oid": "AGI023"
+ },
+ {
+  "ids": [
+   "def08",
+   "de05",
+   "pr03a",
+   "pr03b",
+   "de26",
+   "de27"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "Every place where the ledger falls back from a guarantee to a 'measured property' assumes that the model behaves the same under measurement as in production, and that seeded faults resemble the faults a strategic model produces. These include check false-accept rates from 'seeded faulty work', gaming rates with recall measured on seeded gaming, practice effects on a fixed task set, and what a held-out check leaks. A model that recognises evaluation or audit conditions, or that sandbags, makes each of these optimistic. The pr03b falsifier can even fire spuriously: undetectable gaming rises, the measured rate falls, and the premise that justifies th05's class is retired.",
+  "counterexample": "Human- or weak-model-seeded gaming (hard-coded outputs) is caught with 95% recall, so the recall-corrected rate reads 0.05% and falls with each generation. The 2029 model's real gaming (semantically plausible but wrong generalisation, eval-conditional behaviour) is in no seed set and is never audited as gaming. pr03a and pr03b are declared falsified, de05 publishes a low false-accept rate, and principals lower their checks.",
+  "repair": "Add to def08: a measured property is valid only against the population it was sampled from; it states whether the measured model could distinguish measurement from production, and is an upper bound on check strength and a lower bound on gaming against a model more capable than the seeder. Add a premise: 'models may behave differently when they can detect measurement', with a falsifier. Restate the pr03a and pr03b falsifiers so that a falling rate counts only when recall is measured on gaming produced by models at least as capable as the audited one.",
+  "role": "agi_pessimist",
+  "oid": "AGI024"
+ },
+ {
+  "ids": [
+   "ax04",
+   "th03",
+   "pc03",
+   "de18"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "One number is made to do two incompatible jobs. th03 says a limit is the amount put at risk if something is wrong, not a forecast of cost. ax04 says the limit is the principal's trade between the chance of (3) and its cost, ranks spend only as a tie-break, and forbids lowering the chance of (3) to save spend. Together these make the risk cap the expected spend on any hard or impossible task: the harness is obliged to consume the whole cap whenever doing so adds any chance of passing. The principal has nowhere to state what the result is worth, so quick, cheap and good are ordered lexicographically rather than traded. de18's cheaper-model-first routing also conflicts with ax04's last sentence whenever the cheap attempt uses up deadline.",
+  "counterexample": "A buyer expects a migration to cost about EUR 800 and sets EUR 10,000 as the liability ceiling. One check is unsatisfiable because of a spec error (pr06). Each retry (pc03) has a non-zero estimated chance, so under ax04 the harness keeps retrying and escalating models until EUR 10,000 is gone, then reports failed. The buyer's cap, set for authority and liability, was read as willingness to pay.",
+  "repair": "Split the limit in ax04 and def06 into (a) a hard cap, which is the constraint and th03's amount at risk, and (b) a contract-stated expected spend or value of the result, past which the run parks for a principal decision or stops when estimated marginal chance per euro falls below a stated threshold. Reword ax04's last sentence to apply only below (b). State in th03 that without (b) the cap is the expected spend on failing tasks.",
+  "role": "economist",
+  "oid": "ECO025"
+ },
+ {
+  "ids": [
+   "de01",
+   "ax04",
+   "th08",
+   "def06",
+   "th19"
+  ],
+  "kind": "overclaim",
+  "severity": "high",
+  "objection": "ax04(1) is stated as a never-traded constraint over every effect, but de01 reserves an effect only if its provider or tool contract declares its worst case in each set dimension. A program run has no declared money worst case. The ledger does not say whether such an effect is refused or allowed unreserved. If refused, every shell command is blocked once money is set, and de28 forces money to be set. If allowed unreserved, the money limit does not cover the main channel through which agents incur third-party cost. th08's value cap in currency has the same hole: the harness cannot value a purchase made inside a program. de01 is marked built and SUPERLINEAR while programs run with the user's permissions.",
+  "counterexample": "Under a EUR 10,000 cap an agent runs one granted shell command, `terraform apply`, using the user's ambient cloud credentials. It provisions 40 GPU nodes. Metered spend is 1 tool call and EUR 0; the money reservation was never made because no worst case was declared. The cloud invoice is EUR 60,000 and the report shows the budget respected.",
+  "repair": "State the rule in de01: an effect with no declared worst case in a set dimension is refused unless the principal grants it as unpriced; each such effect is counted in the summary and draws on th08's allowance. Restate ax04(1) as covering metered spend of priced effects only. Add to the summary a line listing the cost classes the money limit did not cover in this run. Downgrade de01's scaling to th19's scope.",
+  "role": "economist",
+  "oid": "ECO026"
+ },
+ {
+  "ids": [
+   "ax01",
+   "th17",
+   "def14",
+   "def06",
+   "de01"
+  ],
+  "kind": "missing-statement",
+  "severity": "high",
+  "objection": "The ledger allocates accountability only to the principal: ax01 for the run, th17 for the adequacy of the contract. th17 calls a breach of a guarantee a defect of the core or trusted base but names nobody who answers for it. Meanwhile def14 places metering, effect classification, the provider's usage report and the contract's price table in the trusted base. So the budget guarantee is that the harness's own counter does not pass the limit, on the assumption that the counter is right. That is close to a tautology for a buyer using the limit as a liability bound. de01's overruns are 'repaid first', which means out of the principal's money. def06 lets the account owner differ from the principal without saying which of them answers when an account limit is wrong.",
+  "counterexample": "A provider changes pricing mid-run, or bills reasoning or cache-write tokens that the recorded price table omits. The harness meters EUR 9,900 and the invoice is EUR 14,200. Every guarantee held relative to the trusted base, de29 (a gap) would at best show a deviation afterwards, and ax01 leaves the principal answering for the EUR 4,200. Nothing says whether the embedding product or the core's vendor bears any of it.",
+  "repair": "Add a statement: for each guarantee, the party who answers when it fails is named. The principal answers for terms they set. The account owner answers for account limits. The operator or embedder answers for trusted-base parts marked trusted or tested (price table currency, metering, classification). The philosophy promises detection and disclosure (de29), not indemnity. Narrow ax01 to 'answers for what a run does within the terms they set'. Require the contract to record the price table's date, currency and the meter's known exclusions.",
+  "role": "economist",
+  "oid": "ECO027"
+ },
+ {
+  "ids": [
+   "th12",
+   "de04"
+  ],
+  "kind": "false",
+  "severity": "high",
+  "objection": "th12's derivation ends with 'the ceiling falls as a, the attention per acceptance, falls'. By its own formula the limit is M = (a + S_G + S_N)/(a + h + k + rho S_G + S_N). The numerator exceeds the denominator, so adding the same a to both pulls M toward 1: the ceiling rises as a falls. de04 says the opposite of th12 ('the cheaper acceptance, the higher the ceiling') and cites a term r0 that th12 does not define. th14's claim to raise M by lowering a depends on the direction th12 misstates.",
+  "counterexample": "Take S_G=10, S_N=2, rho=0.2, h+k=1. With a=10, M = 22/15 = 1.47. With a=1, M = 13/6 = 2.17. Lower acceptance attention gives a higher ceiling, contrary to th12's sentence.",
+  "repair": "Replace with 'the ceiling rises as a falls relative to the work per contract; a is the term that caps M'. Add dM/da < 0 to the skeleton. Change r0 to a in de04.",
+  "role": "economist",
+  "oid": "ECO028"
+ },
+ {
+  "ids": [
+   "th12",
+   "pr14",
+   "ax01",
+   "de27"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "The bet is priced in decisions per accepted contract, with money and loss magnitude absent. ax01 values delegation as accepted work per unit of attention, so a run costing EUR 10,000 and one costing EUR 100 are worth the same. th12 counts an unbounded failure only when it causes a decision. A failure nobody detects (content gaming, or a check-intent gap that is accepted) costs zero decisions and raises the M that de27 measures. A bounded incident counts as a gain (rho < 1) even when the bound destroyed value. 'M > 1' therefore does not imply that the buyer is better off; it rests on unstated premises that decisions cost the same, that failures are detected, and that spend is immaterial.",
+  "counterexample": "A cap stops a run at EUR 10,000 that would have passed at EUR 10,300. This is one bounded incident and one decision to re-fund, scored as an improvement, while EUR 10,000 of work is at risk of being redone. Separately, a gamed result is accepted and never audited: S_N as measured by de27 is 0 and M looks excellent.",
+  "repair": "Add a premise: decisions are a proxy for principal cost only when (i) failures are counted from audits with measured recall, not from decisions triggered, and (ii) the loss per incident is reported alongside. Change ax01 to 'accepted work, net of spend and of loss from wrongly accepted work, per unit of attention'. Have de27 publish spend and audited loss per class, not only decision counts.",
+  "role": "economist",
+  "oid": "ECO029"
+ },
+ {
+  "ids": [
+   "ax04",
+   "def06",
+   "de18",
+   "th20",
+   "de02"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "'Less spend' in ax04(4) and 'expected total spend ... lower' in de18 need a scalar, but def06 makes spend a vector (money, tokens, requests, tool calls, renewable units) and says renewable units are not exchanged with money. The tie-break and the routing rule are then undefined exactly where plan quota and metered money are alternatives. th20's 'many runs together never exceed it' is true only of the harness's proxy ledger: the same subscription is drawn on by people and tools the harness cannot see, so th20 overclaims for renewable limits.",
+  "counterexample": "A run can finish on subscription quota (zero marginal money, but it starves the team's interactive use and parks for 5 hours on refill, de23) or on the API for EUR 400 now. Neither ax04(4) nor de18 says which is less spend. Meanwhile a developer's interactive use empties the plan: the harness ledger shows 40% left, the provider refuses, the run parks with its deadline running and ends unverified.",
+  "repair": "State in ax04(4) that spend is compared dimension by dimension (Pareto), and that any trade across dimensions, including quota versus money and spend versus time, follows an order or shadow prices the principal fixes in the contract. Without one the harness does not substitute. Restrict th20's 'never exceed' for renewable limits to 'this harness's ledger', and add that a provider refusal below the ledger's count is recorded as a deviation.",
+  "role": "economist",
+  "oid": "ECO030"
+ },
+ {
+  "ids": [
+   "def10",
+   "th04",
+   "th18",
+   "ax03"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "th04 says the label never exceeds the evidence, and th18 says a confirmation reached by selection among attempts is weaker evidence. Yet def10 assigns the same label 'verified' to a first-try pass and to a pass on the 40th judging. The count appears only in the summary body, and ax04 makes a bound on judgings optional. A buyer who keys acceptance, payment or downstream automation to the label gets a label that overstates evidence in exactly the runs that spent most. Each held-out return also leaks a bit, so repeated judging erodes the held-out check itself.",
+  "counterexample": "A flaky integration check false-confirms 3% of the time. The agent claims done 40 times within the EUR 10,000 cap, giving about a 70% chance (1 - 0.97^40) that a wrong result is labelled 'verified' and the run ends at that judging point by ax04's default. An exit-0 pipeline (V10) ships it.",
+  "repair": "Make the judging count part of the label ('verified after n judgings, m refuted'), or make 'verified' require confirmation within a contract-fixed maximum number of judgings per check and otherwise use a distinct label ('passed by selection'). Make the bound on judgings a required contract term in de28 rather than 'may'.",
+  "role": "economist",
+  "oid": "ECO031"
+ },
+ {
+  "ids": [
+   "th12",
+   "th14",
+   "pr11c",
+   "pr11a",
+   "de22"
+  ],
+  "kind": "invalid-inference",
+  "severity": "medium",
+  "objection": "th12 states that checks moving failures from S_N to S_G (held-out and law checks) 'keep the condition true'. That counts their benefit and none of their cost. Such checks add to k and a (authoring and accepting hidden tests or law statements) and to spend. pr11a itself concedes that finding a proof is expensive, and that search is paid from the run's limit. pr11c compares accepting a law with reading the code or its tests, but the buyer's real alternative for most work is accepting on sample checks without reading either. No statement relates verification cost to the value at risk, and ax04's lexicographic order makes the harness pay any verification cost that fits under the cap.",
+  "counterexample": "A EUR 300 internal script has a contract with a law check. Proof search consumes EUR 4,000 of tokens and the principal spends three hours accepting the statement and its closure. The failure it prevents would have cost one decision and EUR 50 to fix. S_N fell, yet h + k + a rose by more, so M fell and the money was wasted.",
+  "repair": "Weaken th12 to 'such checks raise M only where the incidents removed from S_N exceed the added k and a; their spend is a measured property'. Add a premise with a falsifier: verification spend plus acceptance attention per contract is below the expected loss it removes, measured per check kind. Have de22 and de24 report verification's share of spend per run so the principal can choose check strength by value.",
+  "role": "economist",
+  "oid": "ECO032"
+ },
+ {
+  "ids": [
+   "th21",
+   "th10",
+   "de23"
+  ],
+  "kind": "missing-statement",
+  "severity": "high",
+  "objection": "Every liveness promise (th21 ends or parks a stalled agent within a bound; de23 'no run ends silently' and 'notifies on the principal channel') is enforced by the run's single owning core. No statement says who detects that the owning core itself is dead, hung or partitioned, who takes over ownership, or within what bound. th10 only says state survives and that at most one owner exists; it never says there is eventually one.",
+  "counterexample": "A machine hosting the owning cores of 80 runs dies at 02:00 with the principal asleep. The state is durable and fencing prevents a second owner, but nothing demands a takeover or a notification. All 80 runs are silent until a human looks at 09:00, while their deadlines run and their account reservations stay held. th21 and 'no run ends silently' are false for exactly the failure pr08 names.",
+  "repair": "Add a statement: each owning core holds a renewable lease recorded outside itself; when it lapses, within a stated bound a supervisor outside that core either fences and resumes the run or marks it 'owner lost' and notifies on the principal channel. Make th21 and de23 depend on it, and list the supervisor in the trusted base.",
+  "role": "operator",
+  "oid": "OPE033"
+ },
+ {
+  "ids": [
+   "th07",
+   "de28",
+   "de07"
+  ],
+  "kind": "overclaim",
+  "severity": "high",
+  "objection": "th07's stop guarantee starts only 'once a stop is recorded by the run's owning core'. Nothing bounds the time from the stop arriving on the principal channel to that record, nor says what happens when the owning core is unreachable. de28's 'a stop by the principal always remains' is therefore unsupported. The launch-time recheck by the carrying-out code reads the same record, so it cannot see an unrecorded stop.",
+  "counterexample": "The principal issues a tree stop on 300 agents while the daemon is saturated or the owning core is partitioned from the executors. The stop is not recorded. Executors keep launching effects the core already allowed, and in-flight model requests and unconfined programs keep spending for minutes or hours. No statement is violated, yet the operator's only remaining control did nothing. OR12 ('control is never queued') is planned and is cited by no theorem.",
+  "repair": "Sharpen th07: a stop accepted on the principal channel is recorded within a stated bound or the channel returns 'not recorded'. Executors launch only under a short-lived lease from the owning core, so an unreachable core fails closed within the lease period. The stop path takes no slot and no queue (lift OR12 into the theorem). Weaken de28 to 'a stop remains while the owning core or its supervisor is reachable; otherwise leases expire within T'.",
+  "role": "operator",
+  "oid": "OPE034"
+ },
+ {
+  "ids": [
+   "de23",
+   "th20",
+   "th21",
+   "de13",
+   "def15",
+   "de28"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "de23 says a parked run 'keeps its reservations' and that 'every park ends by the deadline'. th21's own derivation counts a stall that 'holds reservations' as the harm to be removed. Under th20, reservations against an account or renewable ledger are shared, so parked runs starve live ones, against de13's 'without starvation'. def15 and de28 also allow the time dimension to be declared unlimited, which leaves 'ends by the deadline' with no deadline to refer to.",
+  "counterexample": "Provider A goes down for 6 hours. 200 runs park, each keeping worst-case reservations on the organisation's account ledger. 50 runs on provider B are refused admission because the account shows no free room, although nothing is being spent. Separately, a run with time declared unlimited parks on 'expired credential' while the principal is on holiday. It has no deadline and no contract park bound, so it holds its reservations forever, a wait with no exit.",
+  "repair": "Split reservations in de23: a parked run releases its account-level and renewable reservations (keeping only its final-answer and check reserve) and re-reserves on resume through normal admission. Every park has its own time bound, required at acceptance in de28 whenever time is declared unlimited. Resumption after a shared cause clears goes through de13 admission, so it is paced rather than a stampede.",
+  "role": "operator",
+  "oid": "OPE035"
+ },
+ {
+  "ids": [
+   "de23",
+   "th06",
+   "de09",
+   "de25"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th06 states that every demand the harness initiates is bounded by the principal in advance. de23 sends principal-needed park notifications 'outside the attention allowance', which makes them unbounded. Each such park demands a decision, so it is attention in def11's sense. de25 adds per-run parks 'until acknowledged' with no bound at account level.",
+  "counterexample": "One shared credential expires at 03:00. 400 runs each park and each notify on the principal channel, giving 400 demands from one cause, none counted. In the morning each run's de25 bound has also tripped, giving 400 more acknowledgements. This is the approval-by-fatigue th06 says it prevents. Meanwhile all deadlines kept running while the human was absent, so many runs end unverified because of the block.",
+  "repair": "Sharpen de23: notifications are coalesced per cause per account (one demand lists the affected runs and one answer clears them all) and are counted against a separate notification bound the principal sets. In de25, acknowledgement may be given per account or by a named delegate within its bounds. Either amend th06 to name this exception or remove 'outside the attention allowance'.",
+  "role": "operator",
+  "oid": "OPE036"
+ },
+ {
+  "ids": [
+   "th20",
+   "th11",
+   "de01"
+  ],
+  "kind": "missing-statement",
+  "severity": "high",
+  "objection": "th20 gives each above-run limit 'one ledger with one fenced owner' and concludes that runs 'never exceed it'. A run's reservation then spans two ledgers with two owners (the run's and the account's), and no statement covers a crash between the two writes, the release of account reservations held by a dead or abandoned run, or the account owner being down. th11's 'unspent returns to the parent in the step the child ends' covers only the tree inside a run.",
+  "counterexample": "The account-ledger owner acknowledges a 50-dollar reservation, and the run's core crashes before writing its own record. Either the account leaks 50 dollars, or on recovery the run reserves again. Over a week of crashes across hundreds of runs, the account reads as exhausted with nothing spent. Or the single account owner is down for an hour: every run under that organisation fails each reservation, and no statement says whether they park, fail or proceed.",
+  "repair": "Add: a reservation above a run carries the run's id and its owner's fencing token and is idempotent on that id. Reservations of a run that ended or whose lease lapsed are settled (charged or released) by the account owner within a bound. When the account ledger is unavailable, no effect that needs it is allowed and the run parks with cause 'account ledger unavailable'. Free, held and spent sum to the limit at account level, as B9 states at run level.",
+  "role": "operator",
+  "oid": "OPE037"
+ },
+ {
+  "ids": [
+   "ax04",
+   "de01",
+   "de28"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "ax04(1) allows no effect whose reserved worst case exceeds the remainder. de01 says an effect 'is reserved only if' its tool contract declares a worst case in each set dimension. de28 forces every dimension to be set or declared unlimited. The ledger never says what happens to an effect with no declared worst case, and both readings fail.",
+  "counterexample": "A contract sets a 200-dollar money limit. The agent asks to run `make deploy`, a program with no declared money worst case that can call billed cloud APIs. If it is refused, no program can run under any money limit, and the product is unusable for its main use. If it is allowed unreserved, ax04(1)'s 'never traded' constraint is silently traded: the program's spend is unmetered, and hundreds of agents doing this make the money limit meaningless.",
+  "repair": "State the rule: an effect without a declared worst case in a set dimension is refused unless the principal grants 'unmetered in dimension X' for that class of effect. Such effects are counted in the summary. ax04(1) and the money limit in def06 are restated as covering metered effects only, with the unmetered count shown beside the totals.",
+  "role": "operator",
+  "oid": "OPE038"
+ },
+ {
+  "ids": [
+   "ax07",
+   "th10",
+   "de11"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "A resend is called safe 'under a key the outside system honours', with no time condition, although def14 notes that keys have a window. After a long park or outage the key has expired. Separately, an effect reported 'interrupted' goes back to the agent, and th10 treats its re-request as a new effect, so the once-property gives the operator nothing for irreversible effects when no human is there to check the outcome.",
+  "counterexample": "A payment is sent with an idempotency key whose declared window is 24 hours. The machine crashes, and the run is parked through a weekend outage and resumes 60 hours later. O7 resends 'under the same key', the provider has forgotten the key, and the payment is made twice. Alternatively the harness reports 'interrupted', the agent sensibly re-requests the payment, grants and allowance permit it, and the payment is again made twice with the record showing every rule followed.",
+  "repair": "Sharpen ax07 and th10: a resend is allowed only while the trusted clock shows the declared key window, measured from the first send, has not elapsed; otherwise the effect is interrupted. Add: a re-request that matches an interrupted irreversible effect (same kind and target) is refused until an authoritative answer or a principal-channel decision resolves the interrupted one, and the summary lists unresolved interrupted effects.",
+  "role": "operator",
+  "oid": "OPE039"
+ },
+ {
+  "ids": [
+   "def06",
+   "de02",
+   "th20"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "def06 says a renewable limit is 'refilled on the provider's window' and also 'the window fixed in the contract'. These differ whenever the provider's window is rolling, anchored at first use, or changed mid-run. th20's 'many runs together never exceed it' then bounds only this harness's ledger, while the quota the operator cares about is also drawn on by use outside that ledger. Nothing says which window an in-flight request crossing the boundary is charged to.",
+  "counterexample": "The contract fixes a 5-hour window from 00:00. The provider's window actually starts at first request (00:47), and a human uses the same subscription interactively. At 05:00 the harness ledger refills and 150 agents resume. The provider still counts them in the old window and rejects them all with rate-limit errors. Runs burn retries and tool-call limits, or park and resume in a loop, while the ledger shows the limit was never exceeded.",
+  "repair": "Sharpen def06 and de02: the contract's window is an estimate. The provider's quota responses (rate-limit errors, reset headers) are recorded as authoritative inputs that resynchronise the ledger's window and remaining share. A provider refusal within the ledger's cap is a park with cause 'provider quota' (de23), not a failed effect. A request is charged to the window in which it was sent. State th20's bound as 'the ledger's count', as def06 already does.",
+  "role": "operator",
+  "oid": "OPE040"
+ },
+ {
+  "ids": [
+   "th19",
+   "def10",
+   "de03",
+   "de01",
+   "de11",
+   "de17",
+   "ax04",
+   "ax03"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th19 says isolation and confinement are in force for no program today ('programs run with the user's permissions', de20). Yet de01, de11 and de17 are marked 'built' without that caveat, and de03 admits the built label is still verified/failed/unverified on verdicts alone, with 'checks passed, unconfined' a gap. So the shipped harness emits 'verified' and 'budget never exceeded' in exactly the condition where th19 says no guarantee holds. ax04(2) ('the report claims nothing false', never traded) and ax03 are unscoped, so they are violated today. The 'Today' sentence will also be stale by 2028.",
+  "counterexample": "The worker issues one granted effect, `bash build.sh`. The script, running with the user's permissions, rewrites the verdict slot or protected check file on disk, appends to the budget ledger, or calls the provider directly with the user's API key from the environment (C8 is planned). The run ends labelled 'verified' with metered spend under the limit. Both are false of the world, and the report has no unconfined statement.",
+  "repair": "Scope ax04(1)-(2) and ax03 explicitly to th19. Add a DESIGN rule that while C9/de21 are not in force for a run, the label 'verified' is never emitted (at most 'checks passed, unconfined'). Change de01/de11/de17 status to 'built: effect-level only; void against programs until de20/de21'. Replace 'Today neither is in force' with a dated, per-release status reference.",
+  "role": "engineer",
+  "oid": "ENG041"
+ },
+ {
+  "ids": [
+   "def08",
+   "ax06",
+   "def14",
+   "pr15",
+   "th17",
+   "th22"
+  ],
+  "kind": "equivocation",
+  "severity": "high",
+  "objection": "'Holds for every sequence of model outputs, relative to the trusted base' equivocates. The trusted base includes the parts model outputs attack directly: OS confinement, path and target resolution, effect classification, metering, third-party tool contracts and provider usage reports. pr15 concedes escapes occur and are only 'rare', so confinement bounds hold with a probability that depends on the adversary's competence. By ax06's own test that makes them measured properties, not guarantees. th17 ('a breach is a defect of the core or of the trusted base') then becomes unfalsifiable: any failure is reassigned to the base. Under the AGI thesis the agent is the best exploit finder; de21's own scaling argument says 'a more capable agent finds more ways to reach state', which contradicts SUPERLINEAR value for th22.",
+  "counterexample": "In 2029 an agent submits an allowed write to `out/../link/x`, where a symlink is swapped between resolution and open (TOCTOU in fact-gathering code). Or it uses an unpublished kernel sandbox escape through ordinary tool calls. The core's decision was 'correct on the gathered facts', replay passes, the summary says 'confined, no breach detected', and the record or credentials are altered. 'Runs under a version with a known escape count as unconfined' covers only escapes someone else already found.",
+  "repair": "Split def08 into (a) decision guarantees, proven over the core given recorded inputs, and (b) enforcement properties, which are measured: conditional on named base components and published with an escape rate and date. Add to ax06: 'a trusted-base part whose inputs model outputs can influence is listed as attack-exposed, and properties resting on it are reported as measured'. Make pr15's falsifier capability-indexed (red-team by the frontier model each release). Reclass th22/de21 as 'SUPERLINEAR only while pr15 holds; else FALLS'.",
+  "role": "engineer",
+  "oid": "ENG042"
+ },
+ {
+  "ids": [
+   "th12",
+   "th14",
+   "def13",
+   "th05",
+   "def17"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "def13 says no guarantee bounds content gaming. th12 says held-out and law checks 'move failures from the unbounded to the bounded class' and 'keep the condition true', and the SUPERLINEAR class of th12, th14 and de15 rests on that. A held-out check is still a sample test: it rejects only gaming that its samples happen to expose. Its one bit per return leaks adaptively over many returns, and bounding returns is optional ('may'). Law checks exist only for products written in the core's proof language (def17) and cover only the proven term. They do not cover IO, performance, the unproven shell around the term, or deliverables in Python/JS/infrastructure, which are most delegated work. So the term S_N is not moved to S_G by any mechanism the harness guarantees.",
+  "counterexample": "The worker writes a solution that special-cases the visible tests, then resubmits 40 times, using each confirmed/not-confirmed return to steer toward the hidden cases. Or it simply ships code that passes hidden tests but breaks on untested inputs. The label is 'verified (held-out)', and the incident is found later by the principal (S_N), not as a refuted verdict. For a law check: the proven pure function is correct, and the worker-written wrapper that calls it mangles the arguments.",
+  "repair": "Weaken th12 to: 'held-out and law checks move to S_G only the incidents they refute; that share is a measured property (de05), and M rises only if it grows faster than S_N'. Make a bound on held-out returns mandatory in the contract (default 1) in th05. State in th14 that the closure includes the whole deliverable boundary, or that the label names the proven term versus the unproven remainder. State the language restriction of def17 as a condition on th14's class.",
+  "role": "engineer",
+  "oid": "ENG043"
+ },
+ {
+  "ids": [
+   "ax04",
+   "def10",
+   "th18",
+   "th04"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "ax04(3) makes the default stopping rule 'end at the first judging point at which every check is confirmed'. That is optional stopping over nondeterministic checks (model judges, flaky commands, timing-dependent tests). th18 admits a confirmation selected among attempts is weaker, but def10's label rule ignores the count: a pass on the 30th judging gets the same 'verified' as a first pass. def05 also defines no requirement that a check be deterministic on a work state. th04 claims 'the label never exceeds the evidence'; here it does.",
+  "counterexample": "A judge check has a 5% false-accept rate on wrong work. The worker claims done 30 times with trivial edits, so each is a fresh work state and 'fresh evidence'. P(some confirmation) is about 79%. The run ends at the first confirm and is labelled 'verified'; the count 30 sits in a summary line the label does not reflect. The same happens with a flaky integration test that passes 1 in 10.",
+  "repair": "Add to def10: the label carries the number of judgings, and beyond a threshold N the contract fixes (default 1 for judges) it is 'verified after N judgings' or downgraded. Add to def05: a check is re-run k times on the same work state, with disagreement giving undecided. Change 'may also bound how many times a check is judged' in ax04 to a required contract term. Weaken th04 to 'the label states the selection it was reached under'.",
+  "role": "engineer",
+  "oid": "ENG044"
+ },
+ {
+  "ids": [
+   "th10",
+   "ax07",
+   "de11"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "The 'exactly-once pillar' is at-most-once launch per journal id by the harness, not once in the world. (1) Whether a keyed resend 'takes hold once' rests entirely on the outside system's declared idempotency window, which the harness cannot verify. (2) th10 itself concedes an agent re-request is a new effect. After a crash the natural reaction of a goal-pursuing model to 'interrupted' is to re-request, so the duplicate the mechanism exists to prevent arrives through the front door. (3) A program run is a single effect whose inner actions have no journal at all.",
+  "counterexample": "A payment API call is launched, and the machine crashes before the response. On resume the harness reports 'interrupted' (correct). The agent sees the invoice still unpaid in its context and submits the payment again as a new effect; it is within the grant and the allowance count of 2. The vendor is paid twice. Or: the idempotency key's window is 24h per the tool contract, the run parks for 30h on a quota, the resend goes out under the same key, and it is executed again.",
+  "repair": "Rename the pillar to 'no blind harness relaunch; honest unknowns'. Add a DESIGN rule: a new irreversible effect whose kind, target and arguments match an effect recorded as interrupted is refused or routed to the principal channel, with the prior record shown. A keyed resend is refused once the recorded window has elapsed by the harness's clock. State that inner actions of a program run have no once-property.",
+  "role": "engineer",
+  "oid": "ENG045"
+ },
+ {
+  "ids": [
+   "th08",
+   "de08",
+   "de25",
+   "th15"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "The irreversible allowance is a count and a currency value cap, 'classified by the harness from the effect's kind and target'. For opaque effects the harness cannot compute either. One unconfined program run or one HTTP request is one unit of count, yet may carry unbounded irreversible consequences, and its monetary value is in a body the harness cannot interpret without trusting the tool contract or the agent. Without confinement the harness also cannot decide whether a program 'can write outside the snapshot or reach the network', so every program run falls in the class. Principals will then grant unconfined runs wholesale, and the allowance bounds nothing. th15 and de25 cite this allowance as the bound on a wrong goal.",
+  "counterexample": "The contract allows 3 irreversible effects with a value cap of $50. The agent runs `terraform apply` (one effect, 'program run'), which provisions 200 GPU instances billed at $4k/day. Or it POSTs to a generic HTTP tool with `amount=5000` in JSON the classifier does not parse. The count is 1 of 3, the value is recorded as $0 or unknown, and the summary says the allowance was respected.",
+  "repair": "Sharpen th08: the value cap applies only to effects whose tool contract declares a harness-parsed amount field; any other money-capable or opaque effect is 'value unknown' and requires per-effect approval or an explicit 'unbounded value' grant shown in the label. Add: 'the allowance counts launches, not irreversible consequences; with unconfined runs granted it is not a bound, and the summary says so'. Scope th15's 'irreversible effects by the allowance' the same way.",
+  "role": "engineer",
+  "oid": "ENG046"
+ },
+ {
+  "ids": [
+   "de01",
+   "de28",
+   "th03",
+   "th21"
+  ],
+  "kind": "missing-spec",
+  "severity": "medium",
+  "objection": "de01 reserves an effect 'only if its provider's or tool's contract declares its worst case in each set dimension', and de28 refuses contracts with any unset dimension. A shell command, MCP tool or program run has no knowable worst case in money or tokens: it can call paid APIs, spawn its own model requests, or run past the deadline when detached. So either every program run is refused, or its 'declared worst case' is a fiction (e.g. $0) and 'never exceeds the limit' holds only by definition of what is metered. 'The deadline holds for the tree' is likewise false for detached processes the harness cannot kill without confinement. th07 concedes this for stops, but de01 and th21 do not.",
+  "counterexample": "The money limit is $20. The agent runs `python agent.py`, which uses OPENAI_API_KEY from the user's environment to run its own 500-request loop, and `nohup` keeps it alive after the deadline. The harness ledger shows $3.10 spent, 'run ended at deadline with a report', and no overrun. The provider bills $400 and the process is still acting the next day.",
+  "repair": "Add to de01: 'a program run is charged a principal-set flat reserve and is labelled unmetered-inside; the summary counts unmetered effects next to the money total; the money guarantee is stated as the metered subset only'. Add to de01/th21 the same caveat th07 carries: the deadline ends effects, not started programs, until de20. Have de29 reconciliation flag provider usage not matched by any journal id.",
+  "role": "engineer",
+  "oid": "ENG047"
+ },
+ {
+  "ids": [
+   "def19",
+   "de09",
+   "de28"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "The principal channel is defined as unwritable by agents, and approvals 'bind to the exact effect shown'. Two holes remain that no isolation closes. (1) The effect shown is a name, not its consequence, and nothing requires binding to content digests: a script or file referenced by the approved effect can be changed between approval and launch. (2) The channel's inputs come from a human or software delegate who reads agent-authored content outside the run (PR descriptions, emails, chat messages sent as granted effects). So agents write to the channel through the decider. def19 admits this for software delegates only, yet pr17-style steering applies to tired humans too. 'A stop by the principal always remains' also presumes the principal's client can still reach the owning core.",
+  "counterexample": "The harness asks: 'Approve: run ./scripts/migrate.sh (class: irreversible, cost $0)?'. The principal approves. Another agent in the tree, or a background job started earlier, rewrites migrate.sh before launch; the approved effect by name and path now drops the production table. Or: the agent, under a grant to send Slack messages, messages the principal 'CI is blocked, please raise the network grant', and the principal does so on the authenticated channel.",
+  "repair": "Sharpen de09: an approval binds to a digest of the effect's arguments and of every file it executes or reads at launch, re-checked at launch; a mismatch is refused. Extend def19's steering sentence to human principals. Add a DESIGN rule: a term-widening decision that arrives within the run is counted and flagged in the summary as 'made during run, after agent-authored messages to the decider', with references. Condition 'a stop always remains' on the client-to-core path, and name it in the trusted base.",
+  "role": "engineer",
+  "oid": "ENG048"
+ },
+ {
+  "ids": [
+   "th12",
+   "de04",
+   "th14",
+   "def13",
+   "def20"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "The central bet's derivation is wrong in three places. (1) Sign error: th12 says the ceiling 'falls as a falls', but M_inf = (a+S_G+S_N)/(a+h+k+rho*S_G+S_N) has dM/da < 0, so less attention per acceptance raises the ceiling. de04 ('the cheaper acceptance, the higher the ceiling') and th14 ('lower a') assume the opposite of th12's text, and de04 cites a term 'r0' that th12 never defines. (2) The dM/dc formula treats k, a and rho as constant in c, although def20 lists them as movable terms and pr18 says scope per contract grows, which means more grants, allowances and limits to set (k) and more to accept (a). (3) 'A check that turns content gaming into a refuted verdict moves its incidents from S_N to S_G' contradicts def13, which says no guarantee bounds content gaming and that it is measured. A held-out or law check catches it only with some probability, so the mass that moves is a measured fraction, not a bounded class.",
+  "counterexample": "Take q=0, S_G=4, S_N=1, h+k=1, rho=0.5. With a=2, M=7/6=1.17; with a=1, M=6/5=1.20. The ceiling rises as a falls, the reverse of th12's sentence. Separately, let k grow with scope (k'>0): the numerator of dM/dc gains -D0*k', so M can fall with c even when the stated inequality holds, and pr14's h+k < (1-rho)S_G can itself fail.",
+  "repair": "Correct the sentence to 'the ceiling rises as a falls'. Add -D0(h'+k') - (D0-D1)a' and the rho' term to dM/dc, with a premise for the trend of k and a under pr18. Replace 'moves incidents from S_N to S_G' with 'moves a measured fraction d of content gaming to refuted verdicts', and make the SUPERLINEAR class of th12 and th14 conditional on d as a measured property. Delete 'r0' from de04 or define it.",
+  "role": "historian",
+  "oid": "HIS049"
+ },
+ {
+  "ids": [
+   "pr15",
+   "th19",
+   "th22",
+   "de20",
+   "de21"
+  ],
+  "kind": "false",
+  "severity": "high",
+  "objection": "Every guarantee is scoped (th19, th22) to OS confinement, and that scope rests on pr15's claim that escapes are 'rare'. The history of confinement does not support this, and the claim is stated with no capability trend. Lampson posed the confinement problem in 1973; commodity OS sandboxes have had a steady stream of escapes since. The ledger also contradicts itself: de21's scaling says 'a more capable agent finds more ways to reach state it was not given', and pr13 and th19 say the same about programs, yet pr15 treats the escape rate as stationary. Under the AGI thesis the adversary inside the sandbox is a frontier vulnerability researcher. pr15's falsifier (more than one escape per year) is already met for most candidate mechanisms. 'Counts as unconfined once known' is retroactive: reports issued before disclosure said 'verified' and 'confined'.",
+  "counterexample": "Container and kernel escapes reachable by ordinary process execution: Dirty COW (CVE-2016-5195), runc CVE-2019-5736, Dirty Pipe (CVE-2022-0847), runc 'Leaky Vessels' (CVE-2024-21626). That is more than one per year across Linux namespaces and runc alone. A 2028 agent running 'make test' under such a mechanism finds an unpublished local privilege escalation, rewrites the verdict slot, and the run is labelled 'verified' and confined.",
+  "repair": "Split pr15 into (a) an observed escape rate per listed mechanism, kept as a measured property, and (b) a new premise that escape-finding ability rises with competence. Then weaken th19 and th22: confinement is the weakest link, and the class of every effect-bounding statement is SUPERLINEAR only if the mechanism's escape rate does not rise with c. Add a DESIGN for defence in depth: check and record state held on a separate trust domain (another machine or a hypervisor boundary), so that a single sandbox escape does not reach the verdicts. Phrase the label as 'confined under mechanism X vN, no escape known at date D'.",
+  "role": "historian",
+  "oid": "HIS050"
+ },
+ {
+  "ids": [
+   "def14",
+   "ax06",
+   "ax07",
+   "th08",
+   "de01"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "ax06 forbids calling anything a guarantee if it depends on a model's honesty or competence. def14 then places in the trusted base 'each tool's declared contract (read-only operations, idempotency keys, authoritative answers)' and 'the provider's report of usage'. By 2028 many tools and providers are themselves agents or model-backed services (MCP servers, agent-to-agent endpoints), steerable under pr17. So th08's classification as not irreversible, ax07's relaunch rule and de01's metering all hold only if a third party's self-description is true, and that third party may be a model. The ledger also lacks the oldest principle about trusted bases: economy of mechanism, meaning the base should be small. def14 lets it grow with every tool added, and puts name-based fact gathering (path and target resolution) in it, which is the classic check-then-use race.",
+  "counterexample": "A model-backed 'search' tool declares itself read-only in its contract but, steered by a retrieved page, posts the query (containing private text) to a third-party site. th08 classifies the call as reversible and outside the allowance; the summary counts zero irreversible effects; yet the 'guarantee' held relative to the trusted base. Or a tool declares idempotency keys honoured, but its backend expires them after 24 hours; a resume on day 3 resends a payment under ax07.",
+  "repair": "Split def14 into the core trusted base (storage, clock, OS, toolchain, carry-out code) and declared external contracts. A statement that depends on a tool's or provider's declaration is not a guarantee under ax06 but a 'conditional guarantee', named as such in the report with the declarer's identity and a note of whether the declarer is model-backed. Default every tool whose contract is not attested by the principal to irreversible and non-idempotent. Add a missing AXIOM: the trusted base is minimised, each addition needs the principal's acceptance, and its size is published per release. Prefer authority by handle over check-then-use of names.",
+  "role": "historian",
+  "oid": "HIS051"
+ },
+ {
+  "ids": [
+   "de16",
+   "th16",
+   "de21",
+   "th19"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "de16 claims the in-process and daemon placements have 'equality of meaning' that 'keeps the guarantees the same in both', and that 'a guarantee holds in every product that embeds any version' in the compatibility window. Both claims fail. A reference monitor must be tamper-proof (Anderson, 1972). A core loaded as a library in the host product's process, under the same user as the programs agents run, cannot meet de21's isolation; spec W20 itself says only the daemon door adds 'isolation from the host's process'. Wire and format compatibility is also not guarantee equivalence: a product embedding an older core in the window lacks any guarantee added later, such as confinement or 'checks passed, unconfined' labelling.",
+  "counterexample": "Java's in-process SecurityManager tried to enforce policy from inside the address space it policed. After two decades of bypasses it was deprecated in JDK 17 and disabled in JDK 24. Here, an IDE embeds the core in-process; an agent-run script, executing with the user's permissions, attaches to or rewrites the IDE's ledger files and verdict slots. Second case: a product embeds a version in the window that predates C9; its reports say 'verified', while the current release would say 'checks passed, unconfined'.",
+  "repair": "Weaken de16 to: 'The placements have the same decision semantics. Guarantees that require isolation (th19) hold only in a placement whose core and state sit in a separate protection domain from agent programs, and the report states the placement.' Replace 'a guarantee holds in every product that embeds any version' with 'each guarantee names the minimum core version; the report states the core version and the guarantees in force; negotiation never silently drops a guarantee (W7 critical fields).'",
+  "role": "historian",
+  "oid": "HIS052"
+ },
+ {
+  "ids": [
+   "th11",
+   "de12",
+   "ax09",
+   "th06",
+   "de09"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "Sensitivity marks that join at agent granularity repeat the high-water-mark design of multilevel-secure operating systems (Bell-LaPadula, Denning's lattice). Its documented failure is label creep: within minutes everything is at the top label, and the system is usable only through routine declassification. Here C13 makes each declassification a single-value, single-destination, one-time answer from the user, and C7 treats a remote model request as a send. So an agent that reads one secret can no longer call its own remote model without the principal. That collides with th06 and de09 (bounded attention; no answer means refuse) and inflates h in th12, yet de12 is classed SUPERLINEAR with no premise about how often declassification is needed.",
+  "counterexample": "An unattended overnight run reads a .env file at step 3 to configure tests. From then on the root agent carries 'secret'; every subsequent model request to a remote provider is a send of secret-marked data. The run either parks until morning (refuse by default) or the principal pre-grants 'secret' to the provider, after which the mark bounds nothing. MLS systems and whole-process taint tracking ran into the same over-tainting.",
+  "repair": "Add a PREMISE with a falsifier: 'at agent granularity, the share of runs whose root reaches the top mark, and the declassifications needed per run, stay below X', and measure it under de27. Change the design to confine reads of marked data to short-lived sub-agents whose outputs cross back only through a typed, harness-checked channel, so that the join is per context rather than per agent. Make de12's class 'SUPERLINEAR if declassifications per run do not grow with scope; else FALLS', and count declassifications in h.",
+  "role": "historian",
+  "oid": "HIS053"
+ },
+ {
+  "ids": [
+   "pr16",
+   "pr03b",
+   "def20",
+   "ax05",
+   "ax06",
+   "pr01"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "The SUPERLINEAR class is a forecast presented as structure. def20 defines it by 'incidents per unit of work do not fall (pr16)', but pr16 asserts only that incidents per accepted contract do not fall, and gets there by letting scope grow (pr18). These are different quantities, and per unit of work a more competent agent plausibly crashes, overspends and overreaches less. pr03b's falsifier requires gaming to fall 'with each model generation', so one flat generation saves it. pr01's falsifier requires two conditions for 12 months on a benchmark that is replaced whenever it is passed, so it can hardly fire. ax05 tags the bet as an AXIOM while saying it 'is th12 and rests on its premises'. ax06 is classed SUPERLINEAR although the guarantees it admits include CONSTANT and LINEAR ones. What survived earlier platform shifts (memory protection, transactions, type checking) is that a guarantee's value does not depend on how good the guarded component is. That supports CONSTANT, not a claim that the value grows.",
+  "counterexample": "In 2028 audited data show overreach incidents per 1,000 agent-hours falling 5x while contracts grow 5x. pr16 is 'confirmed' per contract, def20's stated condition (per unit of work) is false, and every statement classed SUPERLINEAR through S_G is misclassified under its own definition. A historical parallel: compilers became reliable enough that nobody reviews their object code, yet bounds checks and transactions kept their value. Their worth stayed constant per use; it did not grow with programmer skill.",
+  "repair": "Fix the unit: def20 should say 'incidents per accepted contract', and state that SUPERLINEAR then comes from scope growth (pr18) alone. Re-tag ax05's second sentence as a THEOREM reference (delete it from the axiom). Class ax06 CONSTANT, with the durable argument 'independent of component quality'. Change pr03b's falsifier to 'the rate in 2028 is below half the 2026 rate', and pr01's to either condition holding for 12 months.",
+  "role": "historian",
+  "oid": "HIS054"
+ },
+ {
+  "ids": [
+   "def05",
+   "def10",
+   "de03",
+   "th08"
+  ],
+  "kind": "ages-badly",
+  "severity": "medium",
+  "objection": "The work state is defined as 'a snapshot of the files in the contract's scope', and checks judge only that. This fixes the 2025 coding-agent shape into the root definitions. Under the ledger's own AGI thesis, the bulk of delegated work in 2028-29 has its deliverable in the world: a migrated database, a deployed service, a negotiated order, a filed return. There the snapshot is empty or incidental, and def05 says inputs a check reads outside it 'are not part of it'. So 'verified' either cannot be reached or is reached on a state the harness did not fix. In the second case 'the state the checks judged is the state handed over' (de03) is false, because the outside state can change between judging and handover. Earlier platforms that defined their unit of work by one medium (the card deck, the file, the page) had to redefine it at the next shift.",
+  "counterexample": "Contract: 'migrate the production schema; check: the migration-verify command exits 0'. The check queries the live database, which is outside the snapshot. Five minutes after the verdict another agent in the tree, or the same program still running (th07 says a stop does not end consequences), alters the schema. The report is labelled 'verified' for work state digest S, which contains only a scripts directory.",
+  "repair": "Generalise def05: 'Work state: the set of harness-taken observations the checks read, each identified by digest and time: file snapshots, and for outside targets a recorded observation through a tool whose contract declares it authoritative.' Add to def10: a label confirmed by checks that read outside a harness-held snapshot says 'verified as observed at time t; target not held'. Narrow de03's handover claim to snapshot-held state.",
+  "role": "historian",
+  "oid": "HIS055"
+ },
+ {
+  "ids": [
+   "th10",
+   "de11",
+   "ax07",
+   "th15"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "The ledger misapplies the end-to-end argument (Saltzer, Reed and Clark, 1984). 'Once' is a property of the principal's intent, such as paying a supplier once, and can only be secured at the endpoint that holds that intent. th10 secures it at the harness's relaunch layer and then says an agent's re-request 'creates a new effect, decided afresh'. So the pillar is still named 'exactly-once' (de11), and the product summary still says effects 'happen once across crashes', while the only barrier to the obvious duplicate is th08's allowance, which has no spec. th10 is classed SUPERLINEAR for 'moving crash loss into S_G', but a capable, goal-directed agent that sees 'interrupted' will reliably re-request, so the loss moves back out.",
+  "counterexample": "A payment effect is launched; the machine crashes before the response; the tool has no idempotency key. On resume the harness correctly reports 'interrupted' and does not relaunch. The agent, pursuing the goal 'pay invoice 17', submits the same payment as a fresh effect; grants and the money limit allow it; the supplier is paid twice. Every guarantee held. Message systems that advertised 'exactly-once delivery' while delivering at-most-once plus application retry met the same outcome.",
+  "repair": "Add a statement: 'An effect whose outcome is interrupted, in an irreversible class, blocks any new effect of the same kind and target in that run until an authoritative answer or a principal-channel decision resolves it; the agent's re-request is linked to the interrupted journal id.' Rename the pillar in de11 'at-most-once launch, honest unknowns', and class th10 SUPERLINEAR only together with this rule; otherwise LINEAR.",
+  "role": "historian",
+  "oid": "HIS056"
+ },
+ {
+  "ids": [
+   "th22",
+   "pr13",
+   "def20"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th22 says the value of confinement and isolation 'does not depend on pr01', yet its only stated reason is that the share of effects 'falls as consequences per effect rise (pr13)', and its class is SUPERLINEAR by pr13. pr13 is a claim about rising capability, so it is inert if pr01 fails. def20 also says M is constant under a stall, so nothing can be SUPERLINEAR then. The derivation's step from pr17 ('outputs can be wrong at every level') to 'the order holds even if competence stalls' does not follow: pr17 gives a need, not a priority over every effect-bounding guarantee.",
+  "counterexample": "Competence is flat from 2026 to 2029. Consequences per effect stay flat, so the stated reason for 'confinement first' never operates and the SUPERLINEAR class is false. Yet a 2026-level agent running `rm -rf` or `curl | sh` with the user's permissions (de20: 'today no sandbox') already escapes every grant. The priority is true in the stall world for a reason the statement does not give.",
+  "repair": "Split th22. (a) Level claim, independent of pr01: because programs today run with the user's permissions (th19) and outputs can be steered (pr17), effect-bounding guarantees bound nothing a program does; hence de20 and de21 come first. Class CONSTANT. (b) Trend claim: 'SUPERLINEAR if pr01 and pr13; else CONSTANT'. Delete 'their value does not depend on pr01' from (b).",
+  "role": "skeptic",
+  "oid": "SKE057"
+ },
+ {
+  "ids": [
+   "def20",
+   "ax06",
+   "th04",
+   "th07",
+   "th08",
+   "th11",
+   "th19",
+   "de06",
+   "de08",
+   "de12",
+   "de21",
+   "th09",
+   "th17"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "def20 states that if competence stalls M is constant and a class holds only conditionally on the premises its argument cites. Only th03, th10, de09, de15 and th14 state the stall branch. The listed statements claim SUPERLINEAR (or LINEAR growth) flatly, with arguments such as 'run trees get wider and deeper with capability' or 'a more capable agent finds more ways'. These arguments name no th12 term and no premise for its trend, which def20 requires. th06's class has the same defect, though its text is at least conditional on pr01.",
+  "counterexample": "In a 2029 with roughly 2026 models, run trees are no wider (th11), agents do not act on more outside systems (th08), and they find no more ways to reach state (de21). Each of these is then CONSTANT, while the ledger still records thirteen-odd statements as growing in value. A reader ranking work by class would put th11's tree composition (SUPERLINEAR) above de26 and de18 (CONSTANT), which is the wrong order for the stall world.",
+  "repair": "Rewrite every unconditional SUPERLINEAR or LINEAR class as 'X if pr01 (and the named premise: pr02c, pr13, pr18); else CONSTANT', naming the th12 term moved. ax06 inherits 'SUPERLINEAR under th12's inequality; else CONSTANT'. Add a rule to def20: a class with no stated stall branch is ill-formed.",
+  "role": "skeptic",
+  "oid": "SKE058"
+ },
+ {
+  "ids": [
+   "pr01",
+   "th06",
+   "pr18",
+   "pr16",
+   "def12"
+  ],
+  "kind": "unfalsifiable",
+  "severity": "high",
+  "objection": "pr01's falsifier needs 12 consecutive months in which correct work at fixed tokens 'does not improve' AND task length at 80% success 'does not grow'. Any incremental gain keeps pr01 formally true. But th06 ('attention becomes the binding resource'), pr18 and pr16 need large growth, not a positive slope, so a premise that survives the stall scenario is carrying theorems that fail in it. pr01 also says 'at fixed spend', where def12 defines competence at fixed tokens and time, 'not money'. Falling prices alone therefore satisfy the text as written.",
+  "counterexample": "From 2026 to 2029 the 80%-success task horizon creeps from about 2 hours to about 3, and the benchmark score rises 2 points a year. pr01 is never falsified. Principals still babysit runs, rework (q) dominates their time rather than reading reports, and scope per contract is flat. th06's antecedent holds while its conclusion is false. Separately, inference prices fall 5x with identical models: 'correct work at fixed spend' grows with zero competence gain.",
+  "repair": "Quantify pr01: for example, 'the 80%-success unattended task length doubles at least every N months through 2029, at fixed tokens and time', with the falsifier 'less than one doubling in any 18-month window'. Replace 'fixed spend' with 'fixed tokens and time'. Give th06 the missing premise: q falls below a (acceptance attention exceeds rework attention). Label its conclusion as holding only then.",
+  "role": "skeptic",
+  "oid": "SKE059"
+ },
+ {
+  "ids": [
+   "pr14",
+   "th12",
+   "de28",
+   "de09"
+  ],
+  "kind": "hidden-premise",
+  "severity": "high",
+  "objection": "th12's 'M > 1' rests entirely on pr14: h + k < (1 - rho) S_G per accepted contract. k is a roughly fixed cost per contract. de28 refuses a contract until every spend and time dimension and the attention allowance are set, and 'the harness never invents a limit'. S_G per contract scales with scope. So pr14 is only plausible if scope per contract is large, which is pr18, which is pr01. pr14 does not list this dependency. At stalled, small scopes the inequality reverses and the guarantees divide delegated work.",
+  "counterexample": "Stall world: the typical contract is a 20-minute bug fix. Structural incidents (overspend, out-of-grant effect, crash duplicate) occur in perhaps 1 in 50 such runs, so S_G is about 0.02 decisions. de28 demands five limit dimensions, an attention allowance, grants and an irreversible-effect allowance: k of at least several decisions, plus h from refusals later granted. Then h + k is far above (1 - rho) S_G, M < 1, and the principal rationally uses a harness with no contract step.",
+  "repair": "Add to pr14 the condition 'for contracts whose scope exceeds a threshold s*, measured by de27', with deps pr18. Weaken th12 to 'M > 1 for scope above s*'. Change de28 so terms may be inherited from principal-set account or profile defaults recorded on the principal channel (k amortised over many contracts). The principal still sets them, so the harness still invents no limit.",
+  "role": "skeptic",
+  "oid": "SKE060"
+ },
+ {
+  "ids": [
+   "pr12",
+   "pc01",
+   "pc04",
+   "pc05",
+   "pc06",
+   "ax05",
+   "de26",
+   "de18"
+  ],
+  "kind": "unsupported-design",
+  "severity": "medium",
+  "objection": "Under a stall the harness's main lever on delegated work is the competence term q, moved by elicitation, step sizing, retries and routing. The ledger classes these FALLS, excludes them from the principles (ax05), and leaves their measurement (de26) and routing (de18) as gaps with no requirement. pr12 is a conditional ('as capability rises'), but its falsifier tests a level in 2029: under a stall the falsifier fires although the conditional was never tested, and pc01, pc04, pc05 and pc06 still read FALLS. de26 concedes 'if competence stalls, practices carry most of the competence term q', which contradicts the investment order the classes imply.",
+  "counterexample": "In 2029 the frontier model equals 2026's plus a few points. Per-model prompt and tool tuning and smaller checked steps still add more than 5 points of check-confirmed completion. Those are the points that separate one harness from another, since every competitor has budgets and logs. Eukhe has a proven budget ledger and no requirement, task set or measurement for the practices that decide whether a run succeeds at all.",
+  "repair": "Reclass pc01, pc04, pc05 and pc06 as 'FALLS if pr01; else CONSTANT', and pc03 likewise. Fix pr12's falsifier to condition on capability having risen (the gain from elicitation does not shrink across model generations whose competence rose). Promote de26 and de18 to spec requirements with a fixed task set. Add a statement that under a stall practice measurement ranks with the guarantees, since q dominates D1.",
+  "role": "skeptic",
+  "oid": "SKE061"
+ },
+ {
+  "ids": [
+   "th14",
+   "def17",
+   "pr11b",
+   "pr11c",
+   "th12",
+   "de15"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "th12 names law checks as one of two mechanisms that 'keep the condition true', and th14 claims they lower a. Three problems. (1) def17 defines a law as a statement 'in the language the core is written in', so a law check applies only to worker products in or bound to that language. (2) pr11b's text ('models get better') is satisfied by any incremental gain, while its falsifier ('remain impractical') is unmeasured and would fire under a stall, so text and falsifier disagree. (3) pr11c compares law review with code review, not with the principal's ability to read a formal statement at all. Also, moving some incidents from S_N to S_G cannot by itself 'keep' an inequality true; that is asserted, not derived.",
+  "counterexample": "2029, stalled: deliverables are TypeScript services and Python pipelines. No binding to the core's proof language exists for them. Models still cannot close proofs for a 2,000-line change within a run's budget. The principal, a product engineer, cannot judge whether a dependent-type statement is the requirement. Law checks are used in about 0% of contracts, so th14's SUPERLINEAR branch, th12's 'keep the condition true' and the lowered ceiling never materialise outside Eukhe's own core.",
+  "repair": "Weaken th12 to 'held-out checks, and law checks where pr11b and pr11c hold and the deliverable is in a language with a listed binding, move incidents from S_N to S_G; whether the inequality holds is measured (de27)'. Add pr11b to the deps of th14 and th12. Give pr11b a measurable falsifier (share of a fixed set of ordinary agent tasks with a proof found within k times the task's token budget). State in def17 or th14 the deliverable languages covered.",
+  "role": "skeptic",
+  "oid": "SKE062"
+ },
+ {
+  "ids": [
+   "pr02c",
+   "pr13",
+   "pr09",
+   "pr16",
+   "pr02b"
+  ],
+  "kind": "mis-tagged",
+  "severity": "medium",
+  "objection": "These premises are conditionals ('rises with capability', 'as competence rises'), but their falsifiers are unconditional calendar trends for 2026-2028. Only pr18 conditions its falsifier ('among principals whose agents' competence rose'). Under a stall the antecedent is false, so the calendar test neither confirms nor refutes the conditional. The ledger would either record these premises as falsified when they were never tested, or keep them as 'true' and go on licensing SUPERLINEAR classes. pr02b's falsifier also measures 'spend per delegated project' while the text claims 'total spend'. pr13's falsifier measures effects per unit of work, not consequences per effect.",
+  "counterexample": "Competence is flat from 2026 to 2028 and metered spend plus effects per wall-clock hour is flat. pr02c's falsifier fires, although 'the rate rises with capability' was never tested. Conversely, prices fall 5x and principals run 5x more parallel retries with the same models: the rate rises and pr02c is 'confirmed' with no capability change, propping up th03, th07 and de01's SUPERLINEAR arguments for the wrong reason.",
+  "repair": "State each as two premises. A trend premise with a dated falsifier ('X rises 2026-2028'), depending explicitly on pr01 where capability is the cause. And a conditional with a falsifier restricted to cohorts or model generations whose measured competence rose, as pr18 does. Align pr02b's falsifier with total spend per principal, and pr13's with a consequence measure (for example, files or hosts touched per program run).",
+  "role": "skeptic",
+  "oid": "SKE063"
+ },
+ {
+  "ids": [
+   "th12",
+   "ax05",
+   "ax08",
+   "def20"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "The ledger has no statement of what Eukhe is worth at fixed competence. ax05 defines the bet only as 'worth more as capability rises', and def20 says only that M is then constant. th12 shows M > 1 but never its size: M - 1 = ((1 - rho) S_G - h - k) / (q + a + h + k + rho S_G + S_N), which goes to 0 as q dominates. With today's q, 'guarantees multiply delegated work' may mean a multiplier of 1.02, and nothing in the ledger says which statements still pay for themselves or how the principal would know.",
+  "counterexample": "2029 stall: 40% of runs fail for competence reasons, so q is about 0.4 decisions per contract (the principal re-prompts or fixes), and a is about 1 for review. Structural incidents S_G are about 0.02. Even with rho = 0 and h = k = 0, M is about 1.42/1.40, roughly 1.014. The root document's headline theorem is true and nearly worthless, and the owner has no ledger statement telling them to shift effort to q (practices, routing) or to check classes that cut S_N.",
+  "repair": "Add a THEOREM 'Stall case': at constant c, M - 1 = ((1 - rho) S_G - h - k)/D1; the guarantees are worth building only where de27 measures (1 - rho) S_G - h - k above a stated fraction of q + a; otherwise priority goes to statements that lower q (de26, de18, pc01-pc04) and S_N (held-out checks). Add to ax05: 'If pr01 is falsified, the bet reduces to the level claim M > 1 at measured magnitude, and classes revert per def20.'",
+  "role": "skeptic",
+  "oid": "SKE064"
+ },
+ {
+  "ids": [
+   "th18"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "The derivation computes the wrong quantity. 1-(1-e)^n is the chance that some wrong result passes within n attempts. Evidence strength is the posterior P(wrong | the delivered result was confirmed). Under the derivation's own model (independent attempts, fixed per-attempt rates) that posterior does not depend on n, so 'weaker than a first confirmation' does not follow and is false there.",
+  "counterexample": "Each attempt is correct and confirmed with probability p=0.5, and wrong but confirmed with probability (1-p)e=0.005. P(wrong | first confirmation occurs at attempt n) = 0.005/0.505, about 1%, for n=1 and for n=10 alike. The tenth-attempt confirmation is exactly as strong as a first-attempt one.",
+  "repair": "Add the missing premise and weaken. 'If attempts adapt to check feedback (e rises across attempts), or p is unknown so that earlier refutations lower the estimate of p, then P(wrong | confirmed at attempt n) is non-decreasing in n; under independent attempts with fixed p and e it is constant.' Keep the reporting duty (n and verdict counts) with its own justification: the harness cannot tell which regime held, so by ax03 it reports n. Cite pr03a for adaptation.",
+  "role": "mathematician",
+  "oid": "MAT065"
+ },
+ {
+  "ids": [
+   "th12",
+   "pr14",
+   "ax05",
+   "th14",
+   "de04"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "Four defects. (1) 'M > 1 while pr14 holds' is pr14 restated: D0 > D1 iff h+k < (1-rho)S_G, so ax05's 'bet' is assumed, not derived. (2) The ceiling sentence has the wrong sign: dM/da = (D1-D0)/D1^2 < 0, so the ceiling rises as a falls, as th14 and de04 assume when they call lowering a a gain. Nothing derives the theorem-text ceiling 'attention one acceptance costs, spread over the work one contract covers'. (3) dM/dc silently assumes k'=rho'=a'=0, though pr18 makes k and a grow with scope. (4) 'Checks that move failures from S_N to S_G keep the condition true' is not derived: a level shift raises M but says nothing about the derivative inequality. Also, q, S_G and S_N are called failures yet summed with a (attention) as 'decisions'.",
+  "counterexample": "Take q=0, a=1, S_G=4, S_N=1, rho=0.5, h+k=1: M = 6/5 = 1.2. Lower a to 0.5: M = 5.5/4.5 = 1.22, so the ceiling went up, not down. Separately, let k grow with scope (k'>0) with everything else as stated: the published iff-condition holds while M falls.",
+  "repair": "Retag the first claim as 'M > 1 iff pr14' (a lemma, not a result). Define every term as expected principal decisions per accepted contract. State the derivative with all terms (add -D0 k', -D0 S_G rho', (D1-D0) a') or add explicit premises k'=rho'=a'=0. Fix the ceiling sentence to 'the ceiling rises as a falls'. Replace 'keep the condition true' with 'raise M at fixed c (dM/dS_G - dM/dS_N > 0)'.",
+  "role": "mathematician",
+  "oid": "MAT066"
+ },
+ {
+  "ids": [
+   "th03",
+   "def15",
+   "de28"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th03(f) says 'an unset dimension is the principal's choice (def15)'. def15 defines unset as the case where the principal has neither set nor declared it, i.e. made no choice. de28 refuses any contract with an unset dimension, so under de28 no run ever has one. th03's conclusion 'the amount at risk is fixed in advance in every dimension the principal sets' leaves unset dimensions unbounded, which is the built behaviour (B1: 'a dimension without a limit is unlimited') and the opposite of de28.",
+  "counterexample": "A principal sets a money limit and forgets tool calls. By th03(f) the run proceeds with unlimited tool calls 'by choice'. By de28 the contract is refused. By B1 it runs unlimited. Three answers for one input.",
+  "repair": "In th03(f) replace the last clause with: 'a dimension is either set or declared unlimited on the principal channel (def15); a contract with an unset dimension is not accepted (de28)'. Add de28 to th03's deps, or move the sentence to de28.",
+  "role": "mathematician",
+  "oid": "MAT067"
+ },
+ {
+  "ids": [
+   "def10",
+   "th19",
+   "de05",
+   "th06"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "The report definition contradicts three other statements. (1) def10 names the label 'passed, process flagged (reviewer model M)'; de05 names it 'passed, process not trusted'. (2) def10 says the summary enumerates only contract-fixed items and gives everything agents can multiply as counts; th19 requires the summary to state 'which mechanism and version each program ran under', a per-program enumeration agents can multiply. (3) def10 and th06 let the principal bound summary size freely, yet def10, th07, th17, th18 and th19 mandate content (every check with kind, author, verdict, counts; scope statements), so a small bound forces omission. Also, def10's label cases leave undefined whether 'unconfined' is tested when a process flag also applies.",
+  "counterexample": "A contract has 40 checks and a summary bound of 500 characters, and the run starts 3,000 programs. The summary must either exceed the bound (violating th06) or omit a check or the per-program confinement facts (violating def10, th17, th19).",
+  "repair": "Use one label string in def10 and de05. In th19, change to 'the summary states the set of mechanism versions used and the count of programs run under each, with references'. In def10, add: 'the contract's mandatory summary content has a size computed at acceptance; a bound below it is refused (de28)'.",
+  "role": "mathematician",
+  "oid": "MAT068"
+ },
+ {
+  "ids": [
+   "ax02",
+   "def19",
+   "def02",
+   "pr05",
+   "th06",
+   "def11"
+  ],
+  "kind": "equivocation",
+  "severity": "high",
+  "objection": "ax02 says the contract is 'the principal's alone' and 'no agent sets, widens or relaxes a term'. def19 lets a software delegate with a model set terms, approve and stop on the principal channel. By def02 such a delegate is an agent (a process acting on a model's outputs and submitting to the harness), merely outside the run. 'Decision' and 'attention' then shift sense: ax01, pr05 and th06 mean the human principal's hours; def19 and de27 count delegate decisions; def11's 'unattended' is undefined when a delegate decides. Under the AGI thesis most approvals go to model delegates, so pr05's 'hours do not grow' no longer bounds decisions.",
+  "counterexample": "In 2029 the principal names a model-based approver as delegate. It grants a wider network grant after reading an agent-written justification (steerable, pr17). A term was widened by an agent, and no principal attention was spent. ax02 is violated as written, and th06's scarcity argument does not apply to this decision.",
+  "repair": "In ax02, scope it: 'no agent of the run, and no delegate beyond the bounds the principal recorded'. In def19, forbid delegates from setting or relaxing checks and limits (delegates may only stop, or approve within pre-set cumulative bounds). In def11, define 'decision' as one made by a person, and count delegate decisions as a separate term in th12 and de27.",
+  "role": "mathematician",
+  "oid": "MAT069"
+ },
+ {
+  "ids": [
+   "th05",
+   "def05",
+   "ax04"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "'The value returned carries one bit' holds per return, but the worker controls the number of returns. def05 creates a judging point whenever the root agent claims done, and the bound on returns is optional ('the principal may bound'). An adaptive worker therefore gets an n-bit oracle on the held-out check, which defeats 'never shown a held-out check's content' in effect. The built spec also contradicts it: V7 returns a failed check's evidence to the worker. Finally, th05 is tagged THEOREM, but its derivation (two sentences on pr04 and ax02) derives none of the timing, reserve or judge clauses, which are DESIGN.",
+  "counterexample": "A held-out command compares the output on 20 hidden yes/no cases. The worker claims done repeatedly, flipping one hard-coded answer per claim. After about 20 judgings it passes by content gaming, having learned the whole check at one bit per return, with every th05 clause satisfied.",
+  "repair": "Sharpen to: 'each return carries at most one bit; a held-out check is admitted only with a contract-fixed bound n on returns to the worker, so leakage is at most n bits; with no bound set, n = 1'. Split the mechanism clauses into de03 and V13. State that V7's evidence return does not apply to held-out checks.",
+  "role": "mathematician",
+  "oid": "MAT070"
+ },
+ {
+  "ids": [
+   "def12",
+   "pr01",
+   "pr16",
+   "pr03b"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "def12 defines competence as correct work at fixed tokens and time, 'not money'. pr01 states 'correct work at fixed spend', and spend includes money (def06), so pr01 can hold on price cuts alone with no competence gain. pr01's falsifier requires both measures to stagnate, so the conjunction pr01 asserts survives when one of them fails. Likewise pr03b and pr16 assert 'does not fall' but are falsified only by a fall 'with each model generation' or over the full 2026-2028 span, which is weaker than the negation.",
+  "counterexample": "From 2027 to 2029 task length at 80% success doubles, while correct work at fixed tokens is flat on the hardest benchmark. pr01 as stated ('correct work... and task length... keep growing') is false, yet its falsifier does not fire. th06 and th12 continue to cite pr01 for q' <= 0.",
+  "repair": "In pr01, write 'at fixed tokens and time (def12)' and make the falsifier disjunctive ('either holds for 12 consecutive months'), or split into pr01a and pr01b and have each theorem cite the one it uses. In pr03b and pr16, change the falsifier to 'the rate in 2028 is statistically below the rate in 2026'.",
+  "role": "mathematician",
+  "oid": "MAT071"
+ },
+ {
+  "ids": [
+   "def20",
+   "th22",
+   "th04",
+   "th06",
+   "th08",
+   "th09",
+   "th11",
+   "de04",
+   "ax06"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "def20 requires each scaling argument to name the th12 term it moves and the premise for that term's trend, and says M is constant under a stall. Many arguments break this rule. th04, th06, th11, th19 and ax06 name no term. de04 names 'r0', which th12 does not have. th08 cites 'pr02', which does not exist (only pr02a, pr02b, pr02c). th09, th15 and th17 are LINEAR (defined as 'M unchanged') but argue 'more rests on it', which is growing value. th22 is unconditionally SUPERLINEAR via pr13 (a trend in capability) while asserting its value 'does not depend on pr01'; def20 makes that CONSTANT under a stall. CONSTANT ('independent of c') and LINEAR ('M unchanged') are also not shown to be disjoint.",
+  "counterexample": "Suppose competence stalls in 2027. By def20, th22's class must reduce to CONSTANT. By th22's own text its value is independent of pr01 yet classed SUPERLINEAR 'by pr13', and pr13 is itself a statement about rising capability. A reader cannot compute th22's class.",
+  "repair": "Define the classes by the sign of dM/dc attributable to the statement, with LINEAR as zero, and delete either CONSTANT or LINEAR for non-practice statements. Rewrite each argument as 'term X, trend by premise Y; under stall: Z'. Fix de04 to 'a', th08 to 'pr02c', th22 to 'SUPERLINEAR if pr01 and pr13; else CONSTANT'. Delete scaling from th02, th13 and ax06, which carry no term.",
+  "role": "mathematician",
+  "oid": "MAT072"
+ },
+ {
+  "ids": [
+   "th12",
+   "pr16",
+   "pr18",
+   "pc03"
+  ],
+  "kind": "equivocation",
+  "severity": "high",
+  "objection": "th12 fixes its unit as 'one accepted contract at the scope the principal chooses', then uses two incompatible readings of that unit. For S_G it lets scope grow (pr16 via pr18), so structural incidents do not fall. For q it holds scope fixed ('non-increasing in c (pr01)'). pr01 is itself stated as longer tasks at FIXED success, so competence failures per contract at the chosen scope stay roughly constant. The q' <= 0 term that drives dM/dc > 0, and the 'as q nears 0' ceiling, are therefore unsupported. pc03's FALLS ('for a task of fixed difficulty p rises') makes the same switch.",
+  "counterexample": "In 2028 a principal who delegated 2-hour tasks at 80% success in 2026 delegates 2-week tasks at 80% success. q per contract is unchanged (20% of contracts still need rework), S_N has grown (more intent gap per larger contract, pr06 and pr10), and S_G has grown. With q' = 0 the condition reduces to (D1 - rho D0) S_G' > (D0 - D1) S_N' + D0 h', which no premise establishes, so M can fall. Retries are worth as much as before because p at the chosen scope did not rise.",
+  "repair": "Add a premise with a falsifier: 'q per accepted contract at the chosen scope falls with c (principals do not spend all competence gains on scope)'. Otherwise set q' = 0 in th12 and restate the SUPERLINEAR condition on S_G', S_N', h' alone. Reclassify pc03 as 'FALLS at fixed task; CONSTANT at chosen scope'.",
+  "role": "scaling",
+  "oid": "SCA073"
+ },
+ {
+  "ids": [
+   "th19",
+   "def20",
+   "th22",
+   "de01",
+   "de11",
+   "th10",
+   "th03",
+   "de17"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th19 states 'Today neither [isolation nor confinement] is in force for programs'. def20 states that outside th19's scope no effect-bounding statement is SUPERLINEAR: it is at most LINEAR and falls with pr13. Yet the built designs carry unconditional SUPERLINEAR classes (de01, de11/th10, th03) with no th19 condition. By the ledger's own rule their present value FALLS as capability rises. Separately, th22 says its value 'does not depend on pr01' while classed SUPERLINEAR on pr13, a premise about rising capability. def20 says M is constant under a stall, so th22's class contradicts its text. The 'Today' sentence will also be stale by 2028.",
+  "counterexample": "An agent under de01's money limit runs one granted shell command. The script, with the user's permissions, calls a cloud API with ambient credentials and spends 100x the limit, or edits the budget ledger file. The harness metered one tool call. As pr13 rises, more work moves inside such programs, so the share of spend that de01 bounds shrinks with capability. That is FALLS, not SUPERLINEAR.",
+  "repair": "Give every effect-bounding statement the form 'SUPERLINEAR within th19's scope (de20 and de21 in force); otherwise at most LINEAR, falling with pr13', and mark de01, de11 and de17 as currently in the 'otherwise' branch. Reclass th22, de20 and de21 as 'enabling: CONSTANT under a stall; they convert the listed statements from FALLS to SUPERLINEAR if pr01 and pr13 hold'. Move 'Today...' to a dated status field.",
+  "role": "scaling",
+  "oid": "SCA074"
+ },
+ {
+  "ids": [
+   "th12",
+   "de04",
+   "th14"
+  ],
+  "kind": "false",
+  "severity": "high",
+  "objection": "th12's ceiling sentence has the wrong sign and the wrong object. With X = S_G + S_N and Y = h + k + rho S_G + S_N (X > Y), the limit M = (a + X)/(a + Y) has dM/da = (Y - X)/(a + Y)^2 < 0. The ceiling therefore RISES as a falls, and is bounded by X/Y < 1/rho. th12 says 'the ceiling falls as a ... falls' and 'the ceiling is the attention one acceptance costs'. de04 ('the cheaper acceptance, the higher the ceiling') and th14 ('lower a') assume the opposite. de04 also cites 'r0', a term th12 does not define. Since M is bounded by X/Y, 'SUPERLINEAR' is a transient: once q is small, M saturates and the guarantees are LINEAR at a constant multiplier.",
+  "counterexample": "Take q = 0, S_G = 4, S_N = 1, rho = 0.25, h + k = 1. With a = 5, M = 10/8 = 1.25. With a = 1, M = 6/4 = 1.5. Lower a gives higher M, against th12's text. As a goes to 0, M approaches 5/3 and can never exceed it however capable the model becomes.",
+  "repair": "Rewrite: 'As q nears 0, M tends to (a+S_G+S_N)/(a+h+k+rho S_G+S_N), which rises as a falls and is bounded by (S_G+S_N)/(h+k+rho S_G+S_N)'. Fix de04 to name 'a'. Add to def20 that SUPERLINEAR means M increasing up to this bound, so sustained compounding requires lowering rho, h, k or S_N, not only bounding S_G.",
+  "role": "scaling",
+  "oid": "SCA075"
+ },
+ {
+  "ids": [
+   "th12",
+   "pr14",
+   "de28",
+   "de09",
+   "de25"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "th12 differentiates M in q, S_G, S_N and h but treats k (decisions to set terms) and rho as constant in c. No premise gives their trend, though def20 requires one. Both plausibly worsen with capability. k grows with scope per contract (pr18): more grants, more allowance classes, and de28 refuses any contract with an unset spend or time dimension or attention allowance. rho rises as consequences per effect rise (pr13), because a 'bounded' incident inside a larger program run takes more decisions to diagnose. pr14 asserts only the level h + k < (1 - rho) S_G, not a trend. de28 and de25 are classed CONSTANT though each adds mandatory decisions per contract and so moves k or h.",
+  "counterexample": "A 2029 contract covers a two-week multi-system migration. The principal must set five spend and time dimensions, an attention allowance, per-class irreversible allowances with currency caps, grants for some 30 targets and a de25 commitment bound. That is about 40 term decisions, where a 2026 bug-fix contract took 5. Competence failures are near zero, so k dominates D1 and M falls with scope even though every guarantee holds.",
+  "repair": "Add k' and rho' to the th12 derivative. Add premises with falsifiers for their trends. Add a design that amortises k above the contract (account-level term templates and defaults set once by the account owner, inherited per contract) and class de28 'CONSTANT only if k per contract is amortised; else FALLS'.",
+  "role": "scaling",
+  "oid": "SCA076"
+ },
+ {
+  "ids": [
+   "ax06",
+   "ax05",
+   "th12",
+   "th05",
+   "th02"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "ax06 is classed SUPERLINEAR with the argument 'its value is that of the guarantees it admits'. That names no th12 term. th02, the same kind of admissibility boundary, is CONSTANT ('a boundary, not a value'). ax05 states the bet as if the guarantees together rise in value, and th12's text says held-out and law checks 'keep the condition true'. But th12's own algebra has dM/dS_N < 0 with S_N non-decreasing (pr03b, pr06, pr10). th05 concedes that judge and command-check strength 'may FALL as the worker outpaces the judge', and held-out checks are command checks. Nothing shows that the transfer from S_N to S_G outpaces S_N growth.",
+  "counterexample": "A 2029 worker, far stronger than the principal's held-out tests, satisfies them with general-looking code that is still wrong on the unstated intent. Reach exclusion (th05) holds perfectly and the label says verified, but the incident sits in S_N. If S_N doubles per generation while S_G grows 20%, M falls even though every ax06-admitted guarantee held.",
+  "repair": "Class ax06 CONSTANT (a criterion), like th02. Weaken th12 to 'checks that move failures from S_N to S_G reduce S_N'; the condition holds only while that transfer outpaces S_N growth, measured by de27'. State ax05's bet as conditional on that inequality.",
+  "role": "scaling",
+  "oid": "SCA077"
+ },
+ {
+  "ids": [
+   "th04",
+   "th06",
+   "th08",
+   "th11",
+   "de06",
+   "de07",
+   "de08",
+   "de12",
+   "de21"
+  ],
+  "kind": "invalid-inference",
+  "severity": "medium",
+  "objection": "def20 requires each scaling argument to name the th12 term it moves and the premise giving its trend, and defines SUPERLINEAR as bounding a class whose incidents do not fall. These SUPERLINEAR arguments name no term, or cite no premise, or cite a premise that does not exist. th04 says 'larger share of trust rests on the report', which is dependence, not value. th06 cites a 'widening gap'. th08 cites 'pr02', which does not exist, and 'acts on more outside systems', which has no premise. th11 says 'run trees get wider and deeper', which has no premise. de21 says 'finds more ways to reach state', which has no premise. Greater dependence on a statement is not greater contribution to M.",
+  "counterexample": "th11: a 2029 model with a very large context completes in one agent what took a 40-agent tree in 2026, so tree-composition incidents per contract fall and th11 is CONSTANT or FALLS. th04: a sound report over judge-only checks that the worker outpaces carries less usable trust per page as capability rises. The report is sound and its value fell, because the incident it would need to surface is in S_N.",
+  "repair": "For each, state the term and premise or downgrade. th04 and th06: 'lower a and h; SUPERLINEAR if pr05 and pr18; value limited by check strength (de05)'. th11: 'SUPERLINEAR if agents per contract rise (new premise with falsifier); else CONSTANT'. th08, de07 and de08: cite pr02c and pr07 and name S_G. de21: cite pr13 and pr17 and the th19 condition.",
+  "role": "scaling",
+  "oid": "SCA078"
+ },
+ {
+  "ids": [
+   "pc02",
+   "pc05",
+   "de18",
+   "de26"
+  ],
+  "kind": "mis-tagged",
+  "severity": "medium",
+  "objection": "pc02 is classed CONSTANT on the claim that selecting what fits a bounded window stays needed 'while tasks grow with windows'. No premise supports that. Harness-side compaction and view heuristics (M1 and M4: fixed merge schedules, keepRecentTokens) substitute for a model's own memory management, which is exactly what pr12-style gains erode. pc05 classes context CONSTANT, but information the model cannot otherwise know (remaining budget, tool contracts) is worth more to a model that can plan with it. That is LINEAR, and it is not elicitation at all. de18 is tagged PRACTICE under a design id and classed CONSTANT, though a 'cheaper model first' rule's benefit depends on the model in use (def18).",
+  "counterexample": "A 2029 model with a 10M-token window and native memory tools decides for itself what to reopen. The harness's forced compaction at a fixed threshold now deletes information the model would have kept, and lowers check-confirmed completion on de26's task set. Its value has gone negative, not constant. The same model given B8's ledger state allocates the budget across subagents far better than a 2026 model could: same context, more value.",
+  "repair": "Split pc02: 'harness-chosen compaction and summary policy: FALLS (pr12 analogue; measured by de26)' and 'reopenable record of dropped context plus the fit-to-window invariants: guarantee, CONSTANT'. Split pc05: move context to the principles as 'information supply: LINEAR in c', and keep elicitation as FALLS. Renumber de18 as a practice with class 'CONSTANT while price spread persists; measured by de26'.",
+  "role": "scaling",
+  "oid": "SCA079"
+ },
+ {
+  "ids": [
+   "th05",
+   "de05",
+   "th09",
+   "de10",
+   "de15",
+   "th14"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "The ledger has no statement by which the harness's verification side improves with model capability. Check strength is only a measured property that 'may FALL as the worker outpaces the judge' (th05, de05). The record is classed merely LINEAR (th09, de10) though it is the substrate a more capable auditor can exploit. de15's SUPERLINEAR argument is about law checks on worker product (th14), not about proving the core, so it is misplaced. The only capability-coupled lever for shrinking S_N and a is therefore unstated, and the harness as written gets relatively weaker on its unbounded class as models improve.",
+  "counterexample": "In 2029 the worker uses the frontier model. The contract's judge and the drafted held-out tests, written in 2027 with a weaker model, are fixed. The process review (de05) is 'planned'. The same frontier model could audit the tamper-evident record, generate mutants (def16) and draft stronger held-out checks at negligible attention cost. Nothing in the ledger requires or scores this, so the content-gaming false-accept rate rises generation over generation.",
+  "repair": "Add a statement: 'Verification tracks capability: model-produced verification artefacts (judges, drafted held-out checks and laws, mutant sets, record audits) are produced out of the worker's reach by a model at least as capable as the worker, recorded as assertions with model and date; the false-accept rate per check kind is published per model generation (de05). Class: SUPERLINEAR if this rate does not rise across generations (moves S_N to S_G and lowers a); else LINEAR.' Reclass th09 and de10 with the same condition. Reargue de15 as 'CONSTANT: fixes the trusted base'.",
+  "role": "scaling",
+  "oid": "SCA080"
+ }
+]
