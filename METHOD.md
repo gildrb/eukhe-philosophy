@@ -178,3 +178,33 @@ SCENARIO: {SCENARIO}
 
 Rule KEEP, SHARPEN (give the sharpened statement: precise, one or two sentences, no slogans), MERGE (name the candidate) or REJECT. Always give your sharpened_statement (repeat it if KEEP).
 ```
+
+## Protocol v2 (rounds 7+, and the re-judging of rounds 1-6)
+
+Code: `scripts/v2/` (`lib.py` seeds and judging, `lib2.py` attackers and repairer, `lib3.py` revert review, `lib4.py` round driver, `lib5.py` re-judging, `pool.py` call scheduler). Prompts are in the code verbatim.
+
+### Seeds
+- Per ledger version: fresh calls that see only that ledger write objections with known answers.
+  - VALID: a call plants a specific defect in one statement (equivocation, missing premise, non sequitur, contradiction, falsifier that cannot fail, design that does not follow) and writes the objection that identifies it. The planted text goes into the ledger copy the judge sees.
+  - INVALID: plausible objections that fail (misread definition, answered by a stated statement, demand for what the ledger scopes out, attack on a claim not made, restatement as counterexample, taste); the rationale quotes the defeating text.
+  - BORDERLINE: overclaiming objections whose correct ruling is PARTLY; the rationale states what is real and what is overstated.
+- A fresh auditor sees each seed, its key and rationale (and the planted ledger) and must agree with the key, give the same ruling and judge that it reads like a real objection; otherwise the seed is dropped.
+- Files: `rounds/calibration/seeds-vK.json` (with `kept`, `audit`, and for VALID the `plant`).
+
+### Judging
+- A judge is one fresh call that rules on a batch: 15 real objections plus 9 seeds (2 VALID, 5 INVALID, 2 BORDERLINE), shuffled under neutral ids, 37% seeds. Seeds and real objections share one format; the judge cannot tell them apart. VALID seeds' plants are applied to the batch's ledger, on statements no real objection in the batch attacks.
+- Per objection the judge (i) quotes the attacked statements verbatim, (ii) states what would make the objection fail and checks the ledger for it, (iii) rules LANDS / PARTLY / FAILS with severity and reason, (iv) gives the counterexample or the two readings. LANDS or PARTLY with no witness is converted to FAILS. Quotes are checked against the ledger mechanically (`quotes_ok`).
+- Gate per batch: seed accuracy ≥ 85 % (at most one seed wrong of nine), INVALID seeds ruled FAILS ≥ 80 % (at most one of five), no item missing. A batch that fails is discarded whole and re-run by a fresh judge with fresh seeds, up to three attempts; a batch that fails three times is kept and marked uncalibrated in the metrics.
+- Two judges per real objection (two different batches); a third on disagreement (also in a seeded batch). Majority stands; three different rulings give PARTLY. Severity: median of the severities given with the final ruling.
+- Reported per round: seed accuracy (all attempts and accepted batches), INVALID-seed rejection, per-class accuracy, batches discarded, agreement and Cohen's kappa between judges 1 and 2.
+
+### Attack (rounds 7+)
+- 16 vantages (`ROLES2`): the eight of rounds 1-6, mathematician, scaling, formal methods, red team, lawyer/auditor, counter-futurist, minimalist, hostile reader; plus one attacker of `decisions.md` and `frontier.md`. Every objection needs a counterexample, a trace or two readings; style objections are discarded.
+- Attackers see the ledger and the spec index of Eukhe at origin/main.
+
+### Repair
+- One fresh repairer call receives the ledger and every LANDS or PARTLY objection with the judges' reasons, witnesses and repairs; it returns edits (replace, add, delete with full statements), declined objections with reasons, and new values for `decisions.md`. Rules: minimal, prefer weakening and deleting, the ledger must not grow, new values are axioms, every statement carries a scaling label with what it is a function of.
+- Edits are applied mechanically, the graph is checked (dangling deps, cycles, theorems and designs without deps, premises without falsifier, statements without scaling); `repairs.md` maps objections to edits.
+
+### Stop rule
+Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which no objection of high severity lands (LANDS or PARTLY) and at most three of medium severity land, each round with at least 100 real objections from at least 12 vantages. Cap: rounds 7-16.
