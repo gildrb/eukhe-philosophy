@@ -190,3 +190,7 @@ Landed objections grouped by a blind clusterer into root defects; a defect's sev
 
 - nv1: What should the shipped default say about whether processes outside the run watch the scope before acceptance (va8, tm8)? Options: (a) Interactive: project scope declared unobserved by the shipped default, stated on the report's first line; scheduled kinds write to a harness-owned copy handed over at acceptance (provisional, sr73). (b) Observed for all kinds, with every run writing to a harness-owned copy. (c) Unobserved for all kinds, stated on the report's first line.
 - nv2: In M (tm12) and the bet, do delegates' decisions count the same as the principal's own? Options: (a) Count all decisions equally and publish delegate decisions apart (provisional). (b) Define M on decisions by persons of the principal only. (c) Weight delegate decisions by the attention their appointment and audit cost.
+
+## Hand edit after the repairer
+
+- delete the top-level `bet` block (K1 in both groupings: the bet stated twice with different falsifiers). The repairer edits statements only and cannot reach that block; the AXIOM `bet`, which the repairer maintains, stays as the one statement of the bet.

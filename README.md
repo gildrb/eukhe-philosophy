@@ -55,6 +55,7 @@ Protocol v2 (calibrated judges, `METHOD.md`); rounds 1-6 re-judged against the l
 |9|v9|156|17|28|68|60|15|68|7 / 7 / 7|47 / 44 / 43|0.85 / 0.96|0.92|0.82 (0.71)|
 |10|v10|154|17|33|55|66|14|53|7 / 7|40 / 39|0.89 / 0.92|1.00|0.80 (0.69)|
 |11|v11|154|17|27|58|69|19|51|7 / 7|39 / 39|0.89 / 0.94|0.97|0.81 (0.70)|
+|12|v12|149|17|13|50|86|4|45|3 / 3|38 / 39|0.81 / 0.91|0.91|0.78 (0.60)|
 
 Ledger size (view read by attackers and judges): v6r 66 KB, v8 97 KB (125 statements), v9 66 KB (62 statements, after consolidation and five support audits, `rounds/10-consolidate-v8/`), v10 66 KB (64 statements; round-9 repairs under the hard budget, 17 details moved to `spec-rows.md`).
 
