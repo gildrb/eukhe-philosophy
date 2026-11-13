@@ -1,10 +1,42 @@
 # Decisions for the owner
 
-Values and premises the ledger (v8, `ledger/ledger.yaml`) cannot derive. Each: question, options, consequences (specs: requirement ids; laws: names; code: paths at origin/main 70cd7886a; users: what breaks), recommendation, strongest argument against, confidence. Round 7 = `rounds/08-attack-v6`, round 8 = `rounds/09-attack-v7`. Unobserved = [INFERENCE].
+Values and premises the ledger (v9, `ledger/ledger.yaml`; sections below were written against v8 and cite v8 ids, mapped in `rounds/10-consolidate-v8/map.md`) cannot derive. Each: question, options, consequences (specs: requirement ids; laws: names; code: paths at origin/main 70cd7886a; users: what breaks), recommendation, strongest argument against, confidence. Round 7 = `rounds/08-attack-v6`, round 8 = `rounds/09-attack-v7`. Unobserved = [INFERENCE].
 
 Order: D1-D10 block building (code exists or a pillar in work depends on them); D11-D16 shape specs of gaps with no code; P1-P5 are premises (accept or reject).
 
 Old numbering: 1→D1, 2→D5, 3→D6, 4→D3, 5→D2, 6→D11, 7→D12, 8→D7, 9→D16; bets 10→P2, 11→P3, 12→P4, 13→D4, 14→P5.
+
+## Status against ledger v9
+
+Ledger v9 consolidated v8, and round 9 repaired it into v10 (`ledger/ledger.yaml`); v9 ids still hold in v10 except pm11 (deleted in round 9) (`rounds/10-consolidate-v8/`); the v8 ids in the sections below map to v9 ids through `rounds/10-consolidate-v8/map.md`. Settled means the owner decided; adopted means v9 states the recommended option and the owner has not yet confirmed it.
+
+|Decision|v9 statements|State|
+|---|---|---|
+|D1 Unset limits|va8, df5, ds2, tm2; sr24|**Settled by the owner: 1f.** Each kind of run starts on the standing profile, else the shipped default, recorded as "shipped default, not set by the principal"; never zero, never unlimited by omission; no refused or held message, no question before start; the account ceiling binds all runs. Grants and the irreversible allowance stay none when unset (va8).|
+|D2 No principal present|tm6, ds7; sr04|adopted: safe default (wait or refuse), never a yes|
+|D3 Irreversible effects|tm8, ds8; sr10, sr29|adopted: count and cumulative value cap per class, run and account; undeclared counts as money of unknown worst case|
+|D4 Confinement first|pm11, tm1, ds10|open (build order lives in `build-plan.md`)|
+|D5 Label while unconfined|df8, df9, ds10|adopted: "checks passed, unconfined"; exit code open|
+|D6 Model judges|df4, tm4|adopted: a judge's yes counts; the summary lists check kinds|
+|D7 Software delegates|df1, df3|adopted: allowed, cumulative bounds; amended checks qualify the label|
+|D8 Unattended runs in process|ds7; sr02|adopted: in process, a lost owner's runs have no liveness bound and the report says so|
+|D9 Default mark|ds9|adopted: private|
+|D10 Judgings of visible checks|tm3, tm4|adopted: held-out returns bounded per check digest on the account ledger; visible checks report judgings as a lower bound|
+|D11 Autoresearch|va4(2), ds5; sr21|adopted: keep improving, bounded|
+|D12 Tie-break|va4(3)|adopted: Pareto|
+|D13 Commitment bound|tm6, ds7; sr06|open: absolute bound for declared-unlimited dimensions|
+|D14 Objections that park|ds12|open|
+|D15 Delegate decisions in M|tm12, df11|open: M counts delegates' decisions; va1 values the principal's own attention|
+|D16 Producer neutrality|tm1, df2|open|
+|P1 Wrong or steered|va5|merged into va5 (option P1c in effect)|
+|P2 Competence rises|pm1|open (falsifier restored as a disjunction)|
+|P3 Guarantees remove more than they add|pm13, tm12, bet|open; the bet is stated as unmeasured with a dated falsifier|
+|P4 Law checks|pm10, tm5|open|
+|P5 Attention binds|pm5, tm6|open|
+
+## New value from round 9 (`rounds/11-attack-v9/repairs.json`)
+
+- **va-q1**: df5 now counts a provider the principal configured, and the contract's scope, as grants recorded with their source, so a run with no terms set can make its first request. If the principal configured no provider, should the shipped default carry a base grant: model requests to a provider Eukhe ships configured, plus reads and writes in scope, recorded as 'shipped default, not set by the principal'? Or does such a run issue only its report? Options: (a) No base grant: with no configured provider the run issues its report only. (b) The shipped default carries a base grant to a shipped provider at the default mark, recorded as filled. (c) A base grant only for interactive runs. Not yet recommended; it follows from D1 = 1f (va8 leaves grants none when unset).
 
 ## New values from rounds 7-8 (`repairs.json` `new_values`)
 
@@ -28,7 +60,9 @@ No statement of ledger v8 is SUPERLINEAR (0 of 125); every frontier dimension be
 
 # Block building
 
-## D1 Unset limits (def15, de28, th03(f); nv01, nv01a, nv01d)
+## D1 Unset limits (def15, de28, th03(f); nv01, nv01a, nv01d): settled by the owner, 1f
+
+**Owner's decision.** 1f, in these words: each kind of run starts on the shipped standing profile, recorded as "shipped default, not set by the principal", with the account ceiling as the real bound. An unset limit is never unlimited and never zero for a person's first message; no message is refused or held and nothing is asked before starting. The recording follows 1e (the setter is "shipped default", not an adopting person), so v9 admits "shipped default" as a setter (df3) instead of 1f's adoption by first use. In v9: va8, df5, ds2, tm2; detail in spec row sr24. Implementation: `build-plan.md` item ds2.
 
 **Question.** A run starts with a spend or time dimension the principal neither set, declared unlimited, nor covered by an adopted profile. What value does it take?
 

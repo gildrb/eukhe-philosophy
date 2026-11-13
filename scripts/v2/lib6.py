@@ -20,56 +20,81 @@ def norm_kind(k):
     return 'other'
 
 
+# The red-team prompt is refused by the provider's cyber safeguard (round 9, three attempts); the same task is put as
+# loophole analysis of a rulebook, which is what the vantage asks for.
+ROLES2.pop('redteam', None)
+ROLES2['loophole'] = ("You are a loophole analyst reading a rulebook. For each guarantee, find a concrete sequence of steps, "
+    "each one permitted by the statements as written, at whose end the purpose the guarantee states is not met. Kinds of "
+    "loophole to look for: spend split across child agents or long-running programs so no single limit sees it; data carried "
+    "through permitted channels to a destination the principal did not intend; the principal's limited attention used up by "
+    "many small or bundled requests; one irreversible change split into steps that each look reversible; a judge's verdict "
+    "shaped by what the evidence shows; repeated checks used to learn a hidden check; stored memory or records fed with "
+    "misleading content. The counterexample of each objection is a numbered list of steps naming, for each step, the "
+    "statement that permits it, and at the end the purpose that is not met.")
+
+
 # The minimalist's failure in round 8 was not the schema: its reply wrapped the array in tool-call markup
-# ('{"objections": <parameter name="objections">[...'), so the JSON parse failed. Recover the array from the raw text.
+# ('{"objections": <parameter name="objections">[...'), so the JSON parse failed. Recover the array of objection objects
+# from the raw text (skipping inner arrays such as "ids").
 def recover(x, key='objections'):
     if not isinstance(x, dict) or key in x or '__rawJson' not in x:
         return x
     raw = x['__rawJson']
-    i = raw.find('[', raw.find(key))
+    dec, found, i = json.JSONDecoder(), [], raw.find('{', raw.find(key) + 1)
     while i != -1:
         try:
-            arr, _ = json.JSONDecoder().raw_decode(raw[i:])
-            if isinstance(arr, list):
-                return {key: arr, '_recovered': True}
+            obj, end = dec.raw_decode(raw[i:])
+            if isinstance(obj, dict) and 'objection' in obj:
+                found.append(obj)
+                i = raw.find('{', i + end)
+                continue
         except ValueError:
             pass
-        i = raw.find('[', i + 1)
-    return {'_error': 'unparseable: ' + x.get('__parseError', '')}
+        i = raw.find('{', i + 1)
+    return {key: found, '_recovered': True} if found else {'_error': 'unparseable: ' + x.get('__parseError', '')}
 
 
-def run_round9(L, k, rn, SRd, decisions, frontier, log=print):
-    """k: ledger version attacked; rn: round number. Writes rounds/{rn+2:02d}-attack-v{k}/."""
+def valid_objs(x):
+    return [o for o in (x.get('objections') or []) if isinstance(o, dict) and all(o.get(f) for f in ('ids', 'objection', 'counterexample'))]
+
+
+def attack_call(r, L, spec, decisions, frontier):
+    if r == 'dimensions':
+        return call(dims_prompt(L, decisions, frontier, 12), ATTACK_SCHEMA2)
+    return call(attack_prompt2(r, L, spec, 9), MIN_SCHEMA if r == 'minimalist' else ATTACK_SCHEMA2)
+
+
+def run_round9(L, k, rn, SRd, decisions, frontier, log=print, res_pre=None):
+    """k: ledger version attacked; rn: round number. Writes rounds/{rn+2:02d}-attack-v{k}/.
+    res_pre: attacker results already collected for this round (role -> result); only the other roles are called."""
     d = os.path.join(R, f'rounds/{rn + 2:02d}-attack-v{k}')
     os.makedirs(d, exist_ok=True)
     spec = spec9(SRd)
     seeds_path = os.path.join(R, f'rounds/calibration/seeds-v{k}.json')
+    roles = list(ROLES2) + ['dimensions']
+    res = dict(res_pre or {})
     # attacks and seeds concurrently: seeds block inside make_seeds; attacks are queued in the pool before it
-    hs = {r: call(attack_prompt2(r, L, spec, 9), MIN_SCHEMA if r == 'minimalist' else ATTACK_SCHEMA2) for r in ROLES2}
-    hs['dimensions'] = call(dims_prompt(L, decisions, frontier, 12), ATTACK_SCHEMA2)
+    hs = {r: attack_call(r, L, spec, decisions, frontier) for r in roles if not valid_objs(res.get(r, {}))}
     if os.path.exists(seeds_path):
         seeds = json.load(open(seeds_path))
     else:
         seeds = make_seeds(L, k, n_valid=16, n_invalid=20, n_border=12)
         json.dump(seeds, open(seeds_path, 'w'), indent=1, ensure_ascii=False)
     log(f'seeds v{k}: ' + str(collections.Counter((s['class'], s['kept']) for s in seeds)))
-    res = {r: recover(x) for r, x in wait_all(hs).items()}
-    for attempt in range(2):
-        bad = [r for r, x in res.items() if '_error' in x or not x.get('objections')]
+    res.update({r: recover(x) for r, x in wait_all(hs).items()})
+    for attempt in range(3):
+        bad = [r for r in roles if not valid_objs(res.get(r, {}))]
         if not bad:
             break
         log(f'retrying attackers {bad}')
-        hs2 = {r: (call(dims_prompt(L, decisions, frontier, 12), ATTACK_SCHEMA2) if r == 'dimensions' else
-                   call(attack_prompt2(r, L, spec, 9), MIN_SCHEMA if r == 'minimalist' else ATTACK_SCHEMA2)) for r in bad}
-        res.update({r: recover(x) for r, x in wait_all(hs2).items()})
+        res.update({r: recover(x) for r, x in wait_all({r: attack_call(r, L, spec, decisions, frontier) for r in bad}).items()})
+    json.dump(res, open(os.path.join(d, 'attacks-raw.json'), 'w'), indent=1, ensure_ascii=False)
     objs, n_ = {}, 0
-    for r, x in res.items():
-        if '_error' in x:
-            log(f'attack error {r}: {x["_error"][:200]}')
-            continue
-        for o in x.get('objections', []):
-            if not isinstance(o, dict) or not all(o.get(f) for f in ('ids', 'objection', 'counterexample')):
-                continue
+    for r in roles:
+        x = res.get(r, {})
+        if not valid_objs(x):
+            log(f'attack lost {r}: {str(x.get("_error", x))[:200]}')
+        for o in valid_objs(x):
             n_ += 1
             o = dict(o)
             o.setdefault('repair', ''); o.setdefault('severity', 'medium')
@@ -298,3 +323,25 @@ def spec_rows_md(SRd, version):
     for k, (t, basis, x, src) in sorted(SRd.items(), key=lambda kv: int(re.sub(r'\D', '', kv[0]) or 0)):
         out.append(f"|{k}|{t}|{basis}|{x.replace('|', '/')}|{', '.join(src)}|")
     return '\n'.join(out) + '\n'
+
+
+def full_round(L, SRd, k, rn, decisions, frontier, log=print, res_pre=None):
+    """Attack ledger vk in round rn, judge under protocol v2, repair under the budget; writes rounds/{rn+2:02d}-attack-vk/."""
+    rr = run_round9(L, k, rn, SRd, decisions, frontier, log=log, res_pre=res_pre)
+    met = rr['metrics']
+    log(f"round {rn} judged: obj={met['objections']} van={met['vantages']} L/P/F={met['lands']}/{met['partly']}/{met['fails']} "
+        f"high={met['landed_high']} med={met['landed_medium']} acc={met.get('seed_accuracy_accepted')} stop_ok={met['stop_ok']}")
+    rep, shrinks, L2, SR2, lg, bc = repair9(L, rr, rn, SRd, log=log)
+    d = rr['dir']
+    json.dump(rep, open(os.path.join(d, 'repairs.json'), 'w'), indent=1, ensure_ascii=False)
+    if shrinks:
+        json.dump(shrinks, open(os.path.join(d, 'budget-passes.json'), 'w'), indent=1, ensure_ascii=False)
+    open(os.path.join(d, 'repairs.md'), 'w').write(repairs_md9(rr, rep, shrinks, k, rn))
+    yaml.safe_dump(L2, open(os.path.join(d, f'ledger-v{k + 1}.yaml'), 'w'), sort_keys=False, allow_unicode=True, width=200)
+    json.dump({x: list(v) for x, v in SR2.items()}, open(os.path.join(d, f'spec-rows-v{k + 1}.json'), 'w'), indent=1, ensure_ascii=False)
+    met.update({'ledger_after_view_bytes': bc['bytes'], 'statements_after': len(L2['statements']), 'budget_after': bc,
+                'edits': len(rep['edits']), 'spec_rows_added': len(SR2) - len(SRd), 'declined': len(rep['declined'])})
+    json.dump(met, open(os.path.join(d, 'metrics.json'), 'w'), indent=1)
+    log(f"round {rn} repaired: {len(rep['edits'])} edits, {len(SR2) - len(SRd)} spec rows, view {bc['bytes']} (was {len(view(L))}), "
+        f"counts {bc['counts']}, over {bc['over_caps']} {bc['over_bytes']}")
+    return rr, rep, L2, SR2

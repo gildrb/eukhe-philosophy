@@ -52,8 +52,11 @@ Protocol v2 (calibrated judges, `METHOD.md`); rounds 1-6 re-judged against the l
 |6|v5|80|8|22|47|11|9|55|0.89 / 0.92|1.00|0.81 (0.67)|
 |7|v6r|150|17|44|66|40|6|94|0.91 / 0.94|1.00|0.84 (0.75)|
 |8|v7|140|16|47|57|36|19|69|0.73 / 0.91|0.84|0.85 (0.77)|
+|9|v9|156|17|28|68|60|15|68|0.85 / 0.96|0.92|0.82 (0.71)|
+
+Ledger size (view read by attackers and judges): v6r 66 KB, v8 97 KB (125 statements), v9 66 KB (62 statements, after consolidation and five support audits, `rounds/10-consolidate-v8/`), v10 66 KB (64 statements; round-9 repairs under the hard budget, 17 details moved to `spec-rows.md`).
 
 - Protocol v1 judges ruled FAILS on 6 of 488; on the v6 seed set they rejected 67 % of known-invalid objections. Under v2, 59 of 488 fail; 18 repairs made for failed objections were reverted (`rounds/calibration/report.md`).
-- Stop rule not met. Rounds 7 and 8 ran with 16 vantages plus an attacker of `decisions.md` and `frontier.md`; round 8 landed 19 high-severity objections, most on one gap (the lease that fences a superseded owner assumes clock rates the trusted base does not bound) and on SUPERLINEAR labels. The loop stopped after round 8 on the run's request budget, not on the stop rule; rounds 9-16 remain.
-- After round 8 no statement carries a SUPERLINEAR label: every one was knocked down by a single counter-scenario and relabelled LINEAR or CONSTANT (ledger v8).
-- The ledger grew from 66 KB (v6r) to 98 KB (v8): repairs add conditions faster than they remove statements.
+- Stop rule not met. Round 9 (first round on the consolidated ledger) landed 15 high and 68 medium. The loop stopped after round 9 on the run's request budget, not on the stop rule; v10 has not been attacked.
+- No statement carries SUPERLINEAR: no premise delivers it. The bet is stated apart (`bet` in the ledger) with its measurement (ds13) and a dated falsifier.
+- Round 9: the minimalist ran (its round-8 output had failed JSON parsing; `scripts/v2/lib6.py` recovers objection objects from the raw reply); the red-team vantage is run as loophole analysis, since the provider refused the red-team prompt three times.
