@@ -226,7 +226,7 @@ Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which n
 
 ## Rounds 16+ (`scripts/v2/lib8.py`)
 
-Attack, judging, seeds and the two clusterers are as in rounds 10+. Owner decisions D17 and D18 were applied to v16 by hand before round 16 (`rounds/18-attack-v16/owner-edits.md`) and join the settled points the repairer keeps (`SETTLED16`).
+Attack, judging, seeds and the two clusterers are as in rounds 10+. Owner decisions D17 and D18 were applied to v16 by hand before round 16 (`rounds/18-attack-v16/owner-edits.md`) and join the settled points the repairer keeps (`SETTLED16`). The owner re-settled D1 after round 16 ("until finished" by default, limits opt-in); it was applied to v17 by hand before round 17 (`rounds/19-attack-v17/owner-edits.md`) and replaces the D1 settled point from round 17 on (round 16's repair kept 1f).
 
 ### Stop rule M1 (owner, after round 15)
 Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which no distinct defect of high severity lands, by the higher count of the two clusterers, each round with at least 100 real objections from at least 12 vantages. Medium defects are no stop condition. Cap: six rounds (16-21).

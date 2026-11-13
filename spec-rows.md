@@ -1,6 +1,6 @@
 # Spec rows to write
 
-Requirements moved out of the philosophy ledger (v16): design details, not principles. Each row names the ledger statements it rests on (basis) and where its content came from. On writing, each row becomes a requirement in the matching Eukhe spec folder.
+Requirements moved out of the philosophy ledger (v17): design details, not principles. Each row names the ledger statements it rests on (basis) and where its content came from. On writing, each row becomes a requirement in the matching Eukhe spec folder.
 
 |id|title|basis|requirement|from|
 |---|---|---|---|---|
@@ -194,3 +194,4 @@ Requirements moved out of the philosophy ledger (v16): design details, not princ
 |sr194|Runs counted for judgings (from tm3)|moved from the ledger|The judgings and verdict counts per check digest cover the run and every run on the account whose work scope overlaps the run's or that shares a mediated store with it.|tm3|
 |sr195|Irreversible count unit and value-cap scope (from tm8)|moved from the ledger|The irreversible allowance is counted per effect, whatever its target, or per declared unit (sr171), so splitting across targets gains nothing. The cumulative value cap covers effects that move money or bill (sr139).|tm8|
 |sr196|Mark carriers (from tm11)|moved from the ledger|Once an agent has read data marked L, L follows the data across agents, mediated stores, stateful providers' responses (sr58) and harness outputs (sr36).|tm11|
+|sr197|Shipped provider mark grant, one meaning (refines sr51, sr120, sr181)|['ds2', 'ds9', 'tm11']|The shipped interactive provider grant covers every mark except data derived from a mark set on the principal channel above the default mark (sr181). In sr51 and sr120, 'the highest mark' reads so, and sr120's report line reads 'the provider may have received data at every mark not set by you'. Output of an unconfined program run is not known to be free of principal-set marks. Where such a run could read principal-marked data, the report's first line says that data may have reached the provider.|ds2, ds9|

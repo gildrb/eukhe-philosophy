@@ -2,7 +2,17 @@
 # owner decisions D17 and D18 settled, repairs address high defects only and only narrow.
 # Load after lib.py, lib2.py, lib4.py, pool.py, lib6.py, lib7.py and the v9 setup (view, spec9, SR).
 
-SETTLED16 = SETTLED10 + """
+# Owner decision D1 re-settled after round 16 ("until finished" by default, limits opt-in) replaces SETTLED10's first
+# bullet from round 17 on; round 16's repair ran with SETTLED10's first bullet (D1 = 1f) unchanged.
+D1_1F = SETTLED10.split('\n')[1]
+assert D1_1F.startswith('- va8, df5 and ds2: an unset limit takes the standing profile')
+D1_UNTIL_FINISHED = ("- va8, df5 and ds2 (owner decision D1, until finished): an unset limit is unlimited by the shipped default, recorded and shown with "
+                     "that source ('until finished, shipped default'), never silently; limits are an opt-in standing profile the principal turns on "
+                     "(a plan reserve of each provider quota window, work backstops per kind of run); a limit the principal sets always applies; the "
+                     "report states when a run had no limits; no refused or held message; no question before starting. Unset grants and the "
+                     "irreversible allowance take the shipped default grants for that kind of run" + D1_1F.split('for that kind of run', 2)[2]
+                     .replace(', recorded the same way:', ", recorded as 'shipped default, not set by the principal':", 1))
+SETTLED16 = SETTLED10.replace(D1_1F, D1_UNTIL_FINISHED) + """
 - tm8, ds2 (owner decision D17): the interactive shipped default declares the work scope unobserved by outside processes until acceptance, so in-scope writes are reversible from the held snapshot, the report's first line naming the shipped default as the declaration's setter; other kinds of run make no such declaration unless the principal sets one.
 - ds2, tm11 (owner decision D18): under the interactive shipped default the configured provider is granted the highest mark, so model requests continue after shell calls; other kinds of run get no such grant unless the principal grants it."""
 
@@ -43,12 +53,21 @@ def repair16(L, defects, objs, finals, rn, SRd, max_bytes, log=print):
     return rep, shrinks, L2, SR2, lg, budget_check(L2, max_bytes)
 
 
-def full_round16(L, SRd, k, rn, decisions, frontier, log=print):
+def full_round16(L, SRd, k, rn, decisions, frontier, log=print, resume=False):
     """Attack ledger vk in round rn (protocol v2), cluster landed objections (two blind clusterers), stop rule M1.
     High defects (finer grouping) are repaired by narrowing under the size budget; with none, the ledger is unchanged."""
-    rr = run_round9(L, k, rn, SRd, decisions, frontier, log=log)
+    if resume:  # judging and clustering already saved (the session running the round was lost before the repair)
+        d = os.path.join(R, f'rounds/{rn + 2:02d}-attack-v{k}')
+        objs = json.load(open(os.path.join(d, 'objections.json')))
+        finals = {v['oid']: {'final': v['final'], 'severity': v['final_severity'], 'verdicts': v['verdicts']}
+                  for v in json.load(open(os.path.join(d, 'verdicts.json')))}
+        rr = {'dir': d, 'objs': objs, 'finals': finals, 'metrics': json.load(open(os.path.join(d, 'metrics.json')))}
+        cl = json.load(open(os.path.join(d, 'defects.json')))
+        log(f'round {rn} resumed from saved judging and clustering')
+    else:
+        rr = run_round9(L, k, rn, SRd, decisions, frontier, log=log)
+        cl = cluster_round(L, rr['objs'], rr['finals'], f'r{rn}c')
     met, d = rr['metrics'], rr['dir']
-    cl = cluster_round(L, rr['objs'], rr['finals'], f'r{rn}c')
     dc = [defect_counts(x) for x in cl]
     met.update({'defects_by_clusterer': dc, 'defects_high_max': max(x['defects_high'] for x in dc),
                 'defects_medium_max': max(x['defects_medium'] for x in dc)})
