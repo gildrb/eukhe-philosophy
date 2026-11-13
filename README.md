@@ -30,7 +30,7 @@ Eukhe gets more valuable as models get more capable, ideally more than proportio
 4. Judge: two fresh judges per objection, blind to its author; a third on disagreement. LANDS or PARTLY changes the ledger.
 5. Repair minimally; new values become axioms and go to `decisions.md`.
 
-Stop rule (v2): two consecutive rounds in which no high-severity objection lands and at most 3 medium ones land, each with at least 100 objections from at least 12 vantages, under seed accuracy of at least 85 %; cap: round 16.
+Stop rule (rounds 10+): two consecutive rounds in which no distinct high-severity defect lands and at most 3 distinct medium defects land (landed objections grouped by root defect by two blind clusterers; the higher count counts), each with at least 100 objections from at least 12 vantages, under seed accuracy of at least 85 %; cap: round 15.
 
 ## Another round
 
@@ -40,19 +40,20 @@ Protocol v2 runs from a Python session that provides `completion(prompt, model, 
 
 ## Metric curve
 
-Protocol v2 (calibrated judges, `METHOD.md`); rounds 1-6 re-judged against the ledger each attacked (`rounds/calibration/`). Landed = LANDS or PARTLY.
+Protocol v2 (calibrated judges, `METHOD.md`); rounds 1-6 re-judged against the ledger each attacked (`rounds/calibration/`). Landed = LANDS or PARTLY. Distinct defects (rounds 9+): landed objections grouped by root defect by blind clusterers (`rounds/calibration/clusterer-round9.md`); a defect's severity is its members' highest; two clusterers per round, shown A / B (round 9: three calibration runs).
 
-|round|ledger|objections|vantages|LANDS|PARTLY|FAILS|landed high|landed medium|seed accuracy (all / accepted)|invalid seeds rejected|judge agreement (kappa)|
-|---|---|---|---|---|---|---|---|---|---|---|---|
-|1|v0|80|8|42|38|0|38|42|0.87 / 0.93|0.95|0.71 (0.43)|
-|2|v1|88|8|33|40|15|26|45|0.75 / 0.90|0.87|0.77 (0.64)|
-|3|v2|80|8|23|48|9|18|49|0.93 / 0.95|1.00|0.80 (0.65)|
-|4|v3|80|8|24|46|10|19|47|0.78 / 0.92|0.90|0.78 (0.60)|
-|5|v4|80|8|19|47|14|9|54|0.80 / 0.94|0.87|0.78 (0.60)|
-|6|v5|80|8|22|47|11|9|55|0.89 / 0.92|1.00|0.81 (0.67)|
-|7|v6r|150|17|44|66|40|6|94|0.91 / 0.94|1.00|0.84 (0.75)|
-|8|v7|140|16|47|57|36|19|69|0.73 / 0.91|0.84|0.85 (0.77)|
-|9|v9|156|17|28|68|60|15|68|0.85 / 0.96|0.92|0.82 (0.71)|
+|round|ledger|objections|vantages|LANDS|PARTLY|FAILS|landed high|landed medium|distinct defects high|distinct defects medium|seed accuracy (all / accepted)|invalid seeds rejected|judge agreement (kappa)|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|1|v0|80|8|42|38|0|38|42|–|–|0.87 / 0.93|0.95|0.71 (0.43)|
+|2|v1|88|8|33|40|15|26|45|–|–|0.75 / 0.90|0.87|0.77 (0.64)|
+|3|v2|80|8|23|48|9|18|49|–|–|0.93 / 0.95|1.00|0.80 (0.65)|
+|4|v3|80|8|24|46|10|19|47|–|–|0.78 / 0.92|0.90|0.78 (0.60)|
+|5|v4|80|8|19|47|14|9|54|–|–|0.80 / 0.94|0.87|0.78 (0.60)|
+|6|v5|80|8|22|47|11|9|55|–|–|0.89 / 0.92|1.00|0.81 (0.67)|
+|7|v6r|150|17|44|66|40|6|94|–|–|0.91 / 0.94|1.00|0.84 (0.75)|
+|8|v7|140|16|47|57|36|19|69|–|–|0.73 / 0.91|0.84|0.85 (0.77)|
+|9|v9|156|17|28|68|60|15|68|7 / 7 / 7|47 / 44 / 43|0.85 / 0.96|0.92|0.82 (0.71)|
+|10|v10|154|17|33|55|66|14|53|7 / 7|40 / 39|0.89 / 0.92|1.00|0.80 (0.69)|
 
 Ledger size (view read by attackers and judges): v6r 66 KB, v8 97 KB (125 statements), v9 66 KB (62 statements, after consolidation and five support audits, `rounds/10-consolidate-v8/`), v10 66 KB (64 statements; round-9 repairs under the hard budget, 17 details moved to `spec-rows.md`).
 

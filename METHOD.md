@@ -208,3 +208,18 @@ Code: `scripts/v2/` (`lib.py` seeds and judging, `lib2.py` attackers and repaire
 
 ### Stop rule
 Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which no objection of high severity lands (LANDS or PARTLY) and at most three of medium severity land, each round with at least 100 real objections from at least 12 vantages. Cap: rounds 7-16.
+
+## Rounds 10+ (`scripts/v2/lib7.py`)
+
+### Distinct defects
+- After judging, two fresh blind clusterers each see the ledger view and the landed objections (LANDS or PARTLY; ids, text, counterexample; no severity, author, role or ruling), shuffled, and group them by root defect: one statement, or one set of statements in conflict, failing in one way, so that one repair answers every member. Clauses of one statement that overclaim for the same reason are one defect; same statement with different failures, or different statements, are different defects; same topic is not enough (`CLUSTER_RULES`).
+- A defect's severity is the highest final severity of its members. Each round reports objections and distinct defects per clusterer.
+- Calibration on round 9: `rounds/calibration/clusterer-round9.md` (three runs, same seven high defects; pairwise precision 1.0, recall 0.97 against the reference grouping).
+
+### Repair
+- The repairer gets the defects of the finer of the two groupings, each with up to six member objections and one judge's reason; `addresses` lists defect ids.
+- Overclaims are narrowed: a statement that claims more than its mechanism delivers is reduced to what the mechanism gives, and what falls outside is named as outside the guarantee. A needed mechanism becomes a spec row, never a new clause of the philosophy.
+- Size budget unchanged: at most 12 theorems, 20 premises, 8 values; view no longer than before the round.
+
+### Stop rule (rounds 10+)
+Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which no distinct defect of high severity lands and at most three distinct defects of medium severity land, by the higher count of the two clusterers, each round with at least 100 real objections from at least 12 vantages. Cap: six rounds (10-15).

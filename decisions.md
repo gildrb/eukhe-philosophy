@@ -12,8 +12,9 @@ Ledger v9 consolidated v8, and round 9 repaired it into v10 (`ledger/ledger.yaml
 
 |Decision|v9 statements|State|
 |---|---|---|
-|D1 Unset limits|va8, df5, ds2, tm2; sr24|**Settled by the owner: 1f.** Each kind of run starts on the standing profile, else the shipped default, recorded as "shipped default, not set by the principal"; never zero, never unlimited by omission; no refused or held message, no question before start; the account ceiling binds all runs. Grants and the irreversible allowance stay none when unset (va8).|
-|D2 No principal present|tm6, ds7; sr04|adopted: safe default (wait or refuse), never a yes|
+|D1 Unset limits|va8, df5, ds2, tm2; sr24, sr51|**Settled by the owner: 1f.** Each kind of run starts on the standing profile, else the shipped default, recorded as "shipped default, not set by the principal"; never zero, never unlimited by omission; no refused or held message, no question before start; the account ceiling binds all runs. Unset grants and the irreversible allowance take the shipped default grants for that kind of run (D1a).|
+|D1a Base grant (va-q1, MAT073)|va8, df5, ds2, tm7, tm8, ds6; sr51|**Settled by the owner** (round 10): the shipped default standing profile for interactive runs carries a base grant equal to what an interactive session does today without asking (model requests to the configured provider, reads and writes inside the project, the tools allowed by default), recorded as "shipped default, not set by the principal"; unattended kinds get the narrower shipped grants of D3 (3a: model requests and reads and writes in scope, no program runs outside a snapshot, no irreversible allowance). With no provider configured, the run issues its report saying so.|
+|D2 No principal present|tm6, ds7; sr04|adopted: 2b, refuse and continue (a contract may ask to wait until its deadline), never a yes|
 |D3 Irreversible effects|tm8, ds8; sr10, sr29|adopted: count and cumulative value cap per class, run and account; undeclared counts as money of unknown worst case|
 |D4 Confinement first|pm11, tm1, ds10|open (build order lives in `build-plan.md`)|
 |D5 Label while unconfined|df8, df9, ds10|adopted: "checks passed, unconfined"; exit code open|
@@ -36,7 +37,7 @@ Ledger v9 consolidated v8, and round 9 repaired it into v10 (`ledger/ledger.yaml
 
 ## New value from round 9 (`rounds/11-attack-v9/repairs.json`)
 
-- **va-q1**: df5 now counts a provider the principal configured, and the contract's scope, as grants recorded with their source, so a run with no terms set can make its first request. If the principal configured no provider, should the shipped default carry a base grant: model requests to a provider Eukhe ships configured, plus reads and writes in scope, recorded as 'shipped default, not set by the principal'? Or does such a run issue only its report? Options: (a) No base grant: with no configured provider the run issues its report only. (b) The shipped default carries a base grant to a shipped provider at the default mark, recorded as filled. (c) A base grant only for interactive runs. Not yet recommended; it follows from D1 = 1f (va8 leaves grants none when unset).
+- **va-q1**: settled by the owner as D1a (round 10). The question was: with no provider configured and grants none when unset (va8), a run with no terms cannot make its first model request (MAT073). Decision: option (c) widened to the interactive default tools, and with no provider configured the run issues its report saying so; no provider is shipped configured. Ledger v11: va8, df5, ds2, tm7, tm8, ds6; spec row sr51.
 
 ## New values from rounds 7-8 (`repairs.json` `new_values`)
 
@@ -63,6 +64,8 @@ No statement of ledger v8 is SUPERLINEAR (0 of 125); every frontier dimension be
 ## D1 Unset limits (def15, de28, th03(f); nv01, nv01a, nv01d): settled by the owner, 1f
 
 **Owner's decision.** 1f, in these words: each kind of run starts on the shipped standing profile, recorded as "shipped default, not set by the principal", with the account ceiling as the real bound. An unset limit is never unlimited and never zero for a person's first message; no message is refused or held and nothing is asked before starting. The recording follows 1e (the setter is "shipped default", not an adopting person), so v9 admits "shipped default" as a setter (df3) instead of 1f's adoption by first use. In v9: va8, df5, ds2, tm2; detail in spec row sr24. Implementation: `build-plan.md` item ds2.
+
+**Owner's decision on the base grant (D1a, round 10; MAT073 in round 9; def15/de28 in v8 are df5/ds2 in v9+).** Settled under the no-friction rule: the shipped default standing profile for interactive runs carries a base grant equal to what an interactive session does today without asking (model requests to the configured provider, reads and writes inside the project, the tools allowed by default), recorded as "shipped default, not set by the principal". Unattended kinds of run (scheduled, loop, autoresearch) get the narrower shipped grants of D3 option 3a: model requests to the configured provider and reads and writes in scope, no program run outside a snapshot, no irreversible allowance. With no provider configured, the run issues its report saying so. Ledger v11: va8 (unset grants filled like limits), df5, ds2, tm7, tm8 (shipped value cap zero), ds6; spec row sr51 lists the shipped grants.
 
 **Question.** A run starts with a spend or time dimension the principal neither set, declared unlimited, nor covered by an adopted profile. What value does it take?
 
