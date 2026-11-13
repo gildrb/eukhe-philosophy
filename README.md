@@ -13,6 +13,7 @@ Eukhe gets more valuable as models get more capable, ideally more than proportio
 - `frontier.md`: what becomes scarce or valuable when capable agents are abundant, beyond time and money.
 - `proposed/PHILOSOPHY.md`: candidate text written from the ledger.
 - `decisions.md`: decisions only the owner makes, with options, consequences and a recommendation.
+- `backlog.md`: medium defects left in the final ledger, ranked, each with its objections, the statement and a proposed narrowing.
 - `build-plan.md`: every design consequence against Eukhe today, with an order.
 - `designs/`: worked design problems (`default-limits.md`: decision 1).
 - `rounds/calibration/`: seeds, protocol v2 re-judging of rounds 1-6, reverted repairs.
@@ -30,13 +31,13 @@ Eukhe gets more valuable as models get more capable, ideally more than proportio
 4. Judge: two fresh judges per objection, blind to its author; a third on disagreement. LANDS or PARTLY changes the ledger.
 5. Repair minimally; new values become axioms and go to `decisions.md`.
 
-Stop rule (rounds 10+): two consecutive rounds in which no distinct high-severity defect lands and at most 3 distinct medium defects land (landed objections grouped by root defect by two blind clusterers; the higher count counts), each with at least 100 objections from at least 12 vantages, under seed accuracy of at least 85 %; cap: round 15.
+Stop rule M1 (rounds 16+, owner): two consecutive rounds in which no distinct high-severity defect lands (landed objections grouped by root defect by two blind clusterers; the higher count counts), each with at least 100 objections from at least 12 vantages, under seed accuracy of at least 85 %; cap: round 21. Medium defects are no stop condition; they go to `backlog.md`. Rounds 10-15 ran under the earlier rule (also at most 3 distinct medium defects), which was not met.
 
 ## Another round
 
 `METHOD.md` lists the prompts and the order of calls. Every round writes `rounds/NN-attack-vK/` and a new `ledger/ledger.yaml`:
 
-Protocol v2 runs from a Python session that provides `completion(prompt, model, schema)`: load `scripts/v2/lib.py`, `lib2.py`, `lib4.py`, `pool.py`, `lib6.py`, `lib7.py` in that order, then `full_round10(ledger, spec_rows, version, round, decisions, frontier)`, which attacks, judges, clusters defects and repairs under the size budget; the commit follows `METHOD.md`. Reader test: `scripts/v2/reader.py`. Before committing: `scripts/check_names.sh`.
+Protocol v2 runs from a Python session that provides `completion(prompt, model, schema)`: load `scripts/v2/lib.py`, `lib2.py`, `lib4.py`, `pool.py`, `lib6.py`, `lib7.py`, `lib8.py` in that order, then `full_round16(ledger, spec_rows, version, round, decisions, frontier)`, which attacks, judges, clusters defects and repairs high defects by narrowing under the size budget; `backlog_build` and `backlog_md` write `backlog.md`; the commit follows `METHOD.md`. Reader test: `scripts/v2/reader.py`. Before committing: `scripts/check_names.sh`.
 
 ## Metric curve
 

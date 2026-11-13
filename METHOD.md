@@ -221,5 +221,20 @@ Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which n
 - Overclaims are narrowed: a statement that claims more than its mechanism delivers is reduced to what the mechanism gives, and what falls outside is named as outside the guarantee. A needed mechanism becomes a spec row, never a new clause of the philosophy.
 - Size budget unchanged: at most 12 theorems, 20 premises, 8 values; view no longer than before the round.
 
-### Stop rule (rounds 10+)
-Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which no distinct defect of high severity lands and at most three distinct defects of medium severity land, by the higher count of the two clusterers, each round with at least 100 real objections from at least 12 vantages. Cap: six rounds (10-15).
+### Stop rule (rounds 10-15)
+Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which no distinct defect of high severity lands and at most three distinct defects of medium severity land, by the higher count of the two clusterers, each round with at least 100 real objections from at least 12 vantages. Cap: six rounds (10-15). Not met.
+
+## Rounds 16+ (`scripts/v2/lib8.py`)
+
+Attack, judging, seeds and the two clusterers are as in rounds 10+. Owner decisions D17 and D18 were applied to v16 by hand before round 16 (`rounds/18-attack-v16/owner-edits.md`) and join the settled points the repairer keeps (`SETTLED16`).
+
+### Stop rule M1 (owner, after round 15)
+Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which no distinct defect of high severity lands, by the higher count of the two clusterers, each round with at least 100 real objections from at least 12 vantages. Medium defects are no stop condition. Cap: six rounds (16-21).
+
+### Repair
+- Only the high defects of the finer grouping are repaired, and every edit narrows: it removes or weakens a claim or names what falls outside a guarantee; no new mechanism, guarantee or widening condition (`NARROW16`). Size budget unchanged.
+- A round with no high defect leaves the ledger unchanged, so the next round attacks the same version.
+
+### Backlog
+- `backlog.md` lists the medium defects of the rounds that attacked the final ledger: their landed medium objections are grouped again by two blind clusterers (finer grouping kept), ranked by rounds landed in, then objections, then vantages.
+- Each entry gives its objections, the statement and a proposed narrowing from one fresh call (`NARROWING_RULES`: quote the clause, replace it with a narrower one, never add a mechanism). Nothing in the backlog is applied to the ledger.
