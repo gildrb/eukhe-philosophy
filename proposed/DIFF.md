@@ -1,52 +1,58 @@
-# proposed/PHILOSOPHY.md against Eukhe's PHILOSOPHY.md (e7196f6)
+# proposed/PHILOSOPHY.md: ledger v8 text against the v6 candidate
 
-Longer than today's file (about 13 KB against 6 KB): every claim now carries its condition, and the scaling argument (statement 1) is new. The ledger is the place to cut further; each paragraph below maps to ledger ids.
+Size: 8998 bytes (v6 candidate: 13241). Conditions cut from the text stay in the ledger under the ids cited beside each passage.
 
 ## Traceability
 
-|Paragraph|Ledger|
-|---|---|
-|Definitions 1-11|def01-def20|
-|Values 1-7|ax01, ax02, ax03, ax04, ax06, ax07, ax09 (ax05, ax08 are rules of the ledger itself)|
-|World 1-10|pr01, pr18; pr02a, pr02b, pr02c; pr03a, pr03b; pr04, pr17; pr05; pr06; pr07, pr08, pr09, pr19; pr13; pr11a, pr11b, pr11c; pr12|
-|Statement 1|th12, pr14, pr16, de27|
-|Statement 2|th02, th19, th22, de20, de21, pr15|
-|Statement 3|th03, de01, de02, de22, de23, de28, th20|
-|Statement 4|th04, th17, th18, def09, def10, de04|
-|Statement 5|th05, th14, de03, de05, de30|
-|Statement 6|th06, de09, de25|
-|Statement 7|th07, de06, de07|
-|Statement 8|th08, de08|
-|Statement 9|th09, de10|
-|Statement 10|th10, th21, th23, de11|
-|Statement 11|th11, de12, de13|
-|Statement 12|th15, de14|
-|Statement 13|th16, de15, de16|
-|Practices|th13, pc01-pc06, de18, de26|
+|Passage|Cited in text|Rests also on (uncited)|
+|---|---|---|
+|Definitions|def01, def19a, def02, def03, def04, def07, def19, def05, def06, def06a, def14, de20, de21, def08, def09, def10a, def29a, def12, def11|def14a, def25a, def21b, de29b, def12a|
+|Values 1-7|ax01, ax02, ax03, ax04, ax06, pr17, ax07, ax09|def07a, ax04a; ax05 and ax08 are rules of the ledger itself|
+|Bets 1-9|pr01, pr18, pr02a, pr02c, pr02b, pr03a, pr03b, pr04, pr06, pr05, pr10, pr07, pr08, pr09, pr19, pr13, pr16, pr14, pr15, pr11a, pr11b, pr11c|falsifiers with dates in each id|
+|1 Scope|th19, th02|de20, de21, def29a, def21b, de29b, pr15, de16|
+|2 Multiplier|th12, pr14, de27|def20|
+|3 Limits|th03, de28, def15, de01, de22, th20|de31d, th29c, th11|
+|4 Sound report|th04, th18, def10|th17, de04|
+|5 Checks|th05, th24c, th25c, th14|de03, de05, de30, def13, def16, def17|
+|6 Attention|th06, de09, de25, th21|de23, de33d, de31a|
+|7 Authority|th07, th11|de06, de07, de13|
+|8 Irreversible|th08, th26c, th28c|th27c, de08|
+|9 Data|de12|ax09, th25c|
+|10 Record|th09, th10|ax07, de10, de11, th17, th23, def14a|
+|11 Wrong goal|th15, de14||
+|12 Core|th16, th13, de15|de16, de17, de19, de24|
+|Scaling|def20, pr01, scaling field of each id||
+|Practices|def18, pc01, pc02, pc03, pc05, de18, pr12||
 
-## Cut
+## Changed
 
-- "AGI is likely within a year": an undated forecast whose falsifier fires before the horizon. Replaced by a dated, saturation-proof premise (world 1) that no guarantee depends on.
-- "Given enough budget, reaching a goal is easy" and "the budget decides the quality": refuted by their own falsifiers (quality saturates; some goals are out of reach).
-- "Given enough budget, even a bad model eventually reaches the goal, and reaches it honestly": needs independent attempts, p > 0 and checks that reject every wrong result; the last contradicts the README's own limitation. Kept as a practice with its conditions (retries).
-- "The same inputs give the same behavior on every machine": false for model outputs; pinning is engineering. Replay of the harness's decisions stays (statement 9).
-- The comparisons with other harnesses, the "/goal is an anti-pattern" line, the open questions (now decisions), the ordered pillar list (replaced by constraints, objective and tie-break, value 4).
-- "What stops mattering" as forecasts: prompts, workflows, context tricks and many tools move to Practices, kept while measured to help; context keeps its value.
-
-## Sharpened
-
-- Limits: from cost control to the metered amount put at risk if the goal, a check or the model is wrong (statement 3). Answers why limits matter when inference is cheap and models honest.
-- Truthfulness: from "the agent's report is what happened" to a sound report relative to the record, inside a stated scope (statement 4). The result's fit to intent is the principal's.
-- "Never exceeded": the metered spend, with overruns beyond a provider's declared maximum shown as deviations of the trusted base.
-- "Exactly once": at most one launch per recorded effect, honest unknowns, resends only under a declared key within its window (statement 10, value 6).
-- "State survives anything": survives a crash when storage keeps acknowledged writes, one fenced owner.
-- Guarantees versus guidance: a guarantee is defined (holds for every model output, relative to a listed trusted base); guidance splits into elicitation (falls) and context (constant).
-- Laws: a law check is admitted only with its closure fixed; a good law is one some wrong program fails.
-- "Quick, cheap, good": stated as constraints (limits, grants, sound report), objective (checks confirmed), tie-break (no worse in any spend dimension or end time).
-- The human: principal, delegates and the principal channel are defined; the principal is absent during the run, and every demand on attention is bounded.
-
-## Added
-
-- Statement 1, the bet as arithmetic: guarantees multiply the work delegated per decision, and the multiplier rises with competence under a stated condition.
-- Scope (statement 2): every guarantee holds against programs only under confinement and isolation; today neither exists, so they come first.
-- Attention allowance, irreversible allowance, bounded unobserved commitment, the data axiom (value 7), composition rule by rule, owner liveness, wrong goals (bounded, visible, contestable), the label "checks passed, unconfined", and the table of what serves weak and strong models.
+- Structure: Definitions, Assumptions (values; bets), Statements each with *Does:*; ledger ids inline. Why: each claim traceable; conditions live once, in the ledger.
+- Size cut from 13 KB to 9 KB. Why: conditions moved to the ledger by id instead of restated.
+- Definitions added: core, worker, confinement, isolation, trusted base as its own term, decision apart from attention (def11). Why: used before definition, or used in two senses (round 8 HOS121, DIM139).
+- Agent acts on model outputs (was "a producer's outputs"). Why: def02 v8.
+- Competence at fixed wall-clock time, best over token budgets (was fixed tokens and time). Why: def12 v8 (round 8 AGI011, HIS054).
+- Label: precedence failed, unverified, "checks passed" with qualifiers, verified (was a first-match list with one qualifier). Why: def10a, def29a.
+- Allowance and gaming dropped as defined terms. Why: each now used once, in plain words, with its id (th26c, de09; def13).
+- Value 4 shortened; the limit-trade sentence moves to ax04a. Why: ax04 split in v8.
+- Value 5 joins ax06 and pr17. Why: pr17 is an axiom in v8 (owner question pr17 open).
+- Bets: each cites its id, where its dated falsifier is; adds pr10, pr14, pr15, pr16, pr19; gaming bet states the 0.1% floor. Why: assumption needs a refutation test by reference.
+- Multiplier now statement 2, formula on one display line, each symbol defined once; condition includes a0 and a1. Why: th12, pr14 v8 (round 8 LOG004, FOR092).
+- Dropped "M rises with competence while..." and "if competence stalls, M stays above 1". Why: th12 v8 makes the rise measured, no premise gives it; added M < 1/ρ (MAT069).
+- k defined as "decisions setting terms". Why: k is undefined in ledger v8; reading taken from de27's trigger "a term set at acceptance" and pr14's falsifier [INFERENCE]; ledger gap to close.
+- Scope now statement 1, with status (no confinement, isolation partial). Why: precondition of every other guarantee; status stated as plainly as features.
+- Limits per decision 1: each dimension names its setter; unset is zero, listed in the report; standing profile applies only once a person adopts it; floor rule. Was: accepted only when every dimension set or declared unlimited. Why: de28, def15 v8.
+- Dropped "added budget resumes it". Why: not in ledger v8.
+- Report lists drafter and acceptor of each check (was acceptor, drafter where observed). Why: def07, def10 v8.
+- Checks: network, return-time and judge-model details move to th05, th24c, th25c, def09. Why: size.
+- Attention: parks end within a bound except one awaiting the principal under unlimited time. Why: th21 v8.
+- Authority: grants start at none. Why: de06 v8 absorbed it from de28.
+- "Guarantees compose" removed as a statement: carving in 7, marks in 9. Why: one fact once.
+- Data is its own statement, private by default. Why: ax09, de12 v8 (owner question nv02d open).
+- Record and no-blind-repeats merged into 10; supervisor moves to th23. Why: th23 partial; size.
+- Wrong goal: "never accepts a different goal" replaced by objections recorded, amending nothing. Why: th15 v8 (round 8 DIM140).
+- Core: "a law no wrong program fails is not written" dropped. Why: def16 makes goodness measured on a mutant set.
+- "Weak and strong models" table replaced by Scaling classes per def20 with each class's driver. Why: owner asked for SUPERLINEAR, LINEAR, CONSTANT and of what.
+- SUPERLINEAR: none. Why: round 8 relabelled de06, de11, de13, de20, de21, th14 LINEAR; no premise meets def20.
+- Practices: FALLS elicitation; CONSTANT context, retries, routing. Why: pc04, pc06 deleted in v8; pc03 relabelled.
+- Not in the text: loop invariants (de17), deterministic harness (de19), measured overhead (de24), compatibility window (de16). Why: size; behind statement 12's ids.
+- Open owner questions moved out of the text: ax01a, nv01d, nv02d, nv03d (rounds/09-attack-v7/repairs.md).

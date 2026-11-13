@@ -12,7 +12,11 @@ Eukhe gets more valuable as models get more capable, ideally more than proportio
 - `rounds/NN-<phase>/`: one directory per phase: objections, verdicts, repairs, term audit, `metrics.json`.
 - `frontier.md`: what becomes scarce or valuable when capable agents are abundant, beyond time and money.
 - `proposed/PHILOSOPHY.md`: candidate text written from the ledger.
-- `decisions.md`: axioms and bets only the owner decides.
+- `decisions.md`: decisions only the owner makes, with options, consequences and a recommendation.
+- `build-plan.md`: every design consequence against Eukhe today, with an order.
+- `designs/`: worked design problems (`default-limits.md`: decision 1).
+- `rounds/calibration/`: seeds, protocol v2 re-judging of rounds 1-6, reverted repairs.
+- `rounds/reader-test/`: blind comprehension test of `proposed/PHILOSOPHY.md`.
 - `spec-gaps.md`: statements without a spec, specs without a statement, requirements without a law.
 - `sources/`: research material (quotes, analysis). Not shipped.
 - `METHOD.md`: the exact prompts and the procedure.
@@ -26,26 +30,30 @@ Eukhe gets more valuable as models get more capable, ideally more than proportio
 4. Judge: two fresh judges per objection, blind to its author; a third on disagreement. LANDS or PARTLY changes the ledger.
 5. Repair minimally; new values become axioms and go to `decisions.md`.
 
-Stop rule: two consecutive rounds with no landed objection above low severity, or six attack rounds.
+Stop rule (v2): two consecutive rounds in which no high-severity objection lands and at most 3 medium ones land, each with at least 100 objections from at least 12 vantages, under seed accuracy of at least 85 %; cap: round 16.
 
 ## Another round
 
 `METHOD.md` lists the prompts and the order of calls. Every round writes `rounds/NN-attack-vK/` and a new `ledger/ledger.yaml`:
 
-```sh
-python3 scripts/rounds.py ~/work/eukhe 7   # needs scripts/model.py with complete(prompt, schema)
-scripts/check_names.sh
-```
+Protocol v2 runs from a Python session that provides `completion(prompt, model, schema)`: load `scripts/v2/lib.py`, `lib2.py`, `lib4.py`, `pool.py` in that order, then `run_attack_round(ledger, version, decisions, frontier)`; repairs and the commit follow `METHOD.md`. Before committing: `scripts/check_names.sh`.
 
 ## Metric curve
 
-|round|ledger|objections|LANDS|PARTLY|FAILS|landed high|ambiguous terms (two audits)|
-|---|---|---|---|---|---|---|---|
-|1|v0|80|55|25|0|59|17, 17|
-|2|v1|88|31|51|6|31|17, 7|
-|3|v2|80|31|49|0|31|13, 18|
-|4|v3|80|42|38|0|36|15, 17|
-|5|v4|80|33|47|0|25|13, 14|
-|6|v5|80|31|49|0|25|17, 19|
+Protocol v2 (calibrated judges, `METHOD.md`); rounds 1-6 re-judged against the ledger each attacked (`rounds/calibration/`). Landed = LANDS or PARTLY.
 
-The stop rule was not met: every round landed objections of medium or high severity, and the loop ended at six rounds. High-severity landings fell from 59 to 25. Judges ruled FAILS on 6 of 488 objections, so the landed count measures attack effort as much as the ledger; a calibrated judge (seeded with known-bad objections) is the first change for round 7. Per-round detail: `rounds/attack-log.md` and `rounds/*/metrics.json`.
+|round|ledger|objections|vantages|LANDS|PARTLY|FAILS|landed high|landed medium|seed accuracy (all / accepted)|invalid seeds rejected|judge agreement (kappa)|
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|1|v0|80|8|42|38|0|38|42|0.87 / 0.93|0.95|0.71 (0.43)|
+|2|v1|88|8|33|40|15|26|45|0.75 / 0.90|0.87|0.77 (0.64)|
+|3|v2|80|8|23|48|9|18|49|0.93 / 0.95|1.00|0.80 (0.65)|
+|4|v3|80|8|24|46|10|19|47|0.78 / 0.92|0.90|0.78 (0.60)|
+|5|v4|80|8|19|47|14|9|54|0.80 / 0.94|0.87|0.78 (0.60)|
+|6|v5|80|8|22|47|11|9|55|0.89 / 0.92|1.00|0.81 (0.67)|
+|7|v6r|150|17|44|66|40|6|94|0.91 / 0.94|1.00|0.84 (0.75)|
+|8|v7|140|16|47|57|36|19|69|0.73 / 0.91|0.84|0.85 (0.77)|
+
+- Protocol v1 judges ruled FAILS on 6 of 488; on the v6 seed set they rejected 67 % of known-invalid objections. Under v2, 59 of 488 fail; 18 repairs made for failed objections were reverted (`rounds/calibration/report.md`).
+- Stop rule not met. Rounds 7 and 8 ran with 16 vantages plus an attacker of `decisions.md` and `frontier.md`; round 8 landed 19 high-severity objections, most on one gap (the lease that fences a superseded owner assumes clock rates the trusted base does not bound) and on SUPERLINEAR labels. The loop stopped after round 8 on the run's request budget, not on the stop rule; rounds 9-16 remain.
+- After round 8 no statement carries a SUPERLINEAR label: every one was knocked down by a single counter-scenario and relabelled LINEAR or CONSTANT (ledger v8).
+- The ledger grew from 66 KB (v6r) to 98 KB (v8): repairs add conditions faster than they remove statements.
