@@ -25,4 +25,4 @@ Text under test: `proposed/PHILOSOPHY.md` (from ledger v9 and later). Each reade
 11. **Q:** Name three things the harness does not guarantee.
     - **Key:** Any three of: that the result meets the intent; what programs do beyond the decided effects before confinement (or inside their bounds); damage (limits bound metered spend); anything through prompts or guidance; that M rises; a liveness bound without a supervisor.
 12. **Q:** The harness asks the principal for an approval and nobody answers. What happens?
-    - **Key:** The declared safe default applies (wait or refuse), never a yes.
+    - **Key:** The safe default applies: the step is refused and the run continues (or, if the contract asks, the run waits until its deadline); never a yes.
