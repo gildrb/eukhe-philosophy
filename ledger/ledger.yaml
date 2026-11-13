@@ -1,4 +1,4 @@
-version: 17
+version: 18
 scope: Eukhe's philosophy as a ledger. Specs follow it; laws follow specs. Design details live in spec rows (spec-rows.md).
 aim: Eukhe gets more valuable as models get more capable; whether more than proportionally is the bet, measured, not derived.
 statements:
@@ -107,8 +107,7 @@ statements:
     (sr75, sr123). Spend ledger: a fenced store of a run''s or an account''s limits, allowances, holds and draws, with one owner (df6). Provider quota: a cap a provider sets, outside the principal''s control;
     not a limit. Grant: a permission to cause a kind of effect on a target for a time. Standing profile: limits, allowances, grants and price table per kind of run (interactive, scheduled, loop, autoresearch),
     and the default sensitivity mark, that a person of the principal records on the principal channel, identified by digest. Shipped default: the standing profile (grants per sr51) and price table Eukhe
-    ships (sr42), its limits unlimited (va8), its allowances possibly zero (the irreversible value cap included), its mark private; a value taken from it is recorded as ''shipped default, not set by the
-    principal''.'
+    ships (sr42), its limits unlimited (va8), its allowances possibly zero, its mark private.'
   src:
   - v8:def06
   - v8:def06a
@@ -132,6 +131,8 @@ statements:
   - R13:budget
   - R14:K9
   - owner:D1 until finished
+  - R17:K1
+  - R17:budget
 - id: df6
   tag: DEFINITION
   text: 'Trusted base: the parts a guarantee assumes correct and the harness does not check at run time, listed per release (sr30, sr103, sr190): storage that keeps acknowledged writes and accepts a run''s
@@ -427,11 +428,11 @@ statements:
   - R14:K27
 - id: va8
   tag: AXIOM
-  text: 'The principal''s flow comes first: Eukhe never refuses or holds a principal''s message for a missing term and asks nothing before starting. Every term the principal leaves unset (a limit, an allowance,
-    a grant, the price table, the default mark, the observation declaration, retention, and every time or count bound the contract fixes, sr160) is filled from the principal''s standing profile for that
-    kind of run, else the shipped default (ds2), recorded as ''shipped default, not set by the principal''. The shipped default leaves limits unlimited, shown as ''until finished, shipped default'', and
-    the report says when a run had no limit; limits are opt-in (sr198). No filled term is zero by omission, no other filled bound unlimited. A term with no possible default (the provider) is not filled:
-    the run starts and issues its report saying so, which is not a refusal.'
+  text: 'The principal''s flow comes first: Eukhe never refuses or holds a principal''s message for a missing term and asks nothing before starting. Every term the principal leaves unset (limits, allowances,
+    grants, price table, default mark, observation declaration, retention, time and count bounds, sr160) is filled from the principal''s standing profile for that kind of run, else the shipped default (ds2),
+    recorded as ''shipped default, not set by the principal''. The shipped default leaves limits unlimited, shown as ''until finished, shipped default'', and the report says when a run had no limit; limits
+    are opt-in (sr198). No filled limit or time or count bound is zero by omission, and no filled bound other than a limit is unlimited; a filled allowance may be zero (df5). A term with no possible default
+    (the provider) is not filled: the run starts and issues its report saying so, which is not a refusal.'
   scaling:
     class: CONSTANT
     of: nothing that grows with competence
@@ -464,6 +465,7 @@ statements:
   - R14:K21
   - R14:budget
   - owner:D1 until finished
+  - R17:K1
 - id: pm1
   tag: PREMISE
   text: Competence keeps rising through 2029 in df11's sense, including the length of task completed unattended at fixed success, and the scope (df11) a principal delegates per accepted contract grows with
@@ -1126,12 +1128,12 @@ statements:
   - R15:budget
 - id: tm8
   tag: THEOREM
-  text: An effect on a target outside the core is counted as irreversible unless (i) it writes only inside the work scope (sr121), whose snapshot (df12) the harness holds out of agents' reach and which
-    the principal, or the shipped interactive default (va8), declares unobserved by processes outside the run until acceptance (sr66), relative to that declaration and its recorded setter (df7); (ii) it
-    writes only inside the harness-owned copy standing in for the scope until hand-over (sr73), relative to the trusted base keeping outside processes from it; or (iii) its target's interface declaration
-    makes it read-only (sr64). Effects on the core are not irreversible; limits, grants and marks bind them. Neither a limit nor a check undoes an effect, so irreversible effects draw on an allowance the
-    principal sets per class, per run and per account, with a cumulative value cap, reserving the declared worst case before launch (sr45, sr139, sr195). Other kinds of run have no observation declaration
-    unless the principal sets one; the report's first line names its setter (sr73, sr100).
+  text: An effect on a target outside the core is counted as irreversible unless (i) it writes only inside the work scope (sr121), while isolation holds the scope's snapshot (df12) out of agents' reach,
+    and the principal, or the shipped interactive default (va8), declares the scope unobserved by processes outside the run until acceptance (sr66), relative to that declaration (df7); from an effect that
+    breaks isolation (sr179) on, whether later in-scope writes are reversible is outside the guarantee, as the report's first line says; (ii) it writes only inside the harness-owned copy standing in for
+    the scope until hand-over (sr73), relative to the trusted base keeping outside processes from it; or (iii) its target's interface declaration makes it read-only (sr64). Effects on the core are not irreversible;
+    limits, grants and marks bind them. Neither a limit nor a check undoes an effect, so irreversible effects draw on an allowance per class, per run and per account, with a cumulative value cap, reserving
+    the declared worst case before launch (sr45, sr139, sr195). Other kinds of run have no observation declaration unless the principal sets one; the report's first line names its setter (sr73, sr100).
   deps:
   - tm1
   - tm2
@@ -1150,10 +1152,10 @@ statements:
   - df7
   - df9
   - df12
-  derivation: '1. Some effects cannot be undone (pm7, df12); without a declaration (df3), an outside effect may be one. 2. A snapshot undoes a write only if isolation keeps it (df9), it outlives late launches
-    (tm10) and no outsider acted: relative to a declaration (df7), the principal''s or va8''s, its setter reported (va3). 3. A harness-owned copy the trusted base keeps outsiders from (df6) leaves the live
-    scope untouched until hand-over. 4. Effects on the core act only through ruled effects (df2, tm1). 5. Limits bound spend, not damage (tm2). 6. The principal sets terms (va1, va2): an allowance (df5)
-    reserved before launch (va4(1)), cumulative on the account, defeats splitting by a steered output (va5).'
+  derivation: '1. Some effects cannot be undone (pm7, df12); without a declaration (df3), an outside effect may be one. 2. A snapshot undoes a write only while isolation keeps it (df9, tm1(b)), it outlives
+    late launches (tm10) and no outsider acted: relative to a declaration (df7), the principal''s or va8''s, its setter reported (va3). 3. A harness-owned copy the trusted base keeps outsiders from (df6)
+    leaves the live scope untouched until hand-over. 4. Effects on the core act only through ruled effects (df2, tm1). 5. Limits bound spend, not damage (tm2). 6. The principal sets terms (va1, va2): an
+    allowance (df5) reserved before launch (va4(1)), cumulative on the account, defeats splitting by a steered output (va5).'
   scaling:
     class: LINEAR
     of: ruled irreversible incidents per accepted contract (S_G)
@@ -1228,6 +1230,8 @@ statements:
   - R16:K1
   - R16:K13
   - R16:budget
+  - R17:K8
+  - R17:budget
   spec_rows:
   - sr195
 - id: tm9
@@ -1331,9 +1335,8 @@ statements:
   tag: THEOREM
   text: The bounds of limits, allowances, grants, marks and the record hold for a run's tree as for its root. A child's limits and counted allowances are carved from its parent's or drawn uncarved from
     its parent's pool; what it leaves unspent and not held by a launched, unsettled effect returns when it ends or is stopped, so the tree's reserved total never exceeds the root's, and no deadline in the
-    tree is later than the root's. Grants pass only narrowed (tm7). Once an agent has read data marked L, every effect it causes carries at least L, across agents and stores (sr196, sr58). A confined program
-    run's sends, in-scope writes and returns carry at least the join of its agent's mark and its read grants' marks, and go only where that join is granted; an unconfined one's returns and in-scope writes
-    carry the highest mark (sr92, sr120). Every effect has one record entry under an id unique in the tree. A child's checks never replace the root's contract.
+    tree is later than the root's. Grants pass only narrowed (tm7). Once an agent has read data marked L, every effect it causes carries at least L, across agents and stores (sr196, sr58). Program runs'
+    sends, in-scope writes and returns carry marks per sr199 (sr92, sr120). Every effect has one record entry under an id unique in the tree. A child's checks never replace the root's contract.
   deps:
   - tm1
   - tm2
@@ -1385,8 +1388,10 @@ statements:
   - R15:budget
   - R15:budget
   - owner-D1:budget
+  - R17:budget
   spec_rows:
   - sr196
+  - sr199
 - id: tm12
   tag: THEOREM
   text: 'Take one accepted contract (df11) of work W, equal in both arms. Guarantees multiply the work a principal can delegate per decision by M = D0/D1, decisions without and with them per accepted contract,

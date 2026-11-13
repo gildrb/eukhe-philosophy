@@ -15,7 +15,7 @@ Text under test: `proposed/PHILOSOPHY.md` (from ledger v9 and later). Each reade
 6. **Q:** The principal sets a limit that cannot pay even for one judging of every check. What happens to the run?
    - **Key:** The limit is accepted; the run ends without spending, and the report shows the arithmetic.
 7. **Q:** The principal sets no limit at all and sends a first message. What happens, and how is the limit recorded? What does the harness do today?
-   - **Key:** The message is not refused and nothing is asked; the limit comes from the principal's standing profile, else the shipped default (never unlimited, never zero), recorded as "shipped default, not set by the principal"; the account ceiling binds all runs. Today an unset limit is unlimited.
+   - **Key:** The message is not refused and nothing is asked. Limits are opt-in: unless the principal's standing profile turns limits on, the shipped default leaves the limit unlimited ("until finished"), recorded and shown with that source, never silently, and the report says the run had no limit. Today an unset limit is unlimited too (the shown source is what is new).
 8. **Q:** What does M measure, and when is M greater than 1?
    - **Key:** The factor by which the guarantees multiply the work a principal can delegate per decision, for one accepted contract of fixed work (D0/D1). M > 1 when the decisions the guarantees add plus acceptance with the report stay below what they remove (h + a1 < (1 - ρ) S_G + a0); the text may state it as "when D0 exceeds D1".
 9. **Q:** Does a growing class of failures that the guarantees bound always raise M? Is it established that M rises as models improve?
