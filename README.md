@@ -36,7 +36,7 @@ Stop rule (rounds 10+): two consecutive rounds in which no distinct high-severit
 
 `METHOD.md` lists the prompts and the order of calls. Every round writes `rounds/NN-attack-vK/` and a new `ledger/ledger.yaml`:
 
-Protocol v2 runs from a Python session that provides `completion(prompt, model, schema)`: load `scripts/v2/lib.py`, `lib2.py`, `lib4.py`, `pool.py` in that order, then `run_attack_round(ledger, version, decisions, frontier)`; repairs and the commit follow `METHOD.md`. Before committing: `scripts/check_names.sh`.
+Protocol v2 runs from a Python session that provides `completion(prompt, model, schema)`: load `scripts/v2/lib.py`, `lib2.py`, `lib4.py`, `pool.py`, `lib6.py`, `lib7.py` in that order, then `full_round10(ledger, spec_rows, version, round, decisions, frontier)`, which attacks, judges, clusters defects and repairs under the size budget; the commit follows `METHOD.md`. Reader test: `scripts/v2/reader.py`. Before committing: `scripts/check_names.sh`.
 
 ## Metric curve
 
@@ -60,9 +60,11 @@ Protocol v2 (calibrated judges, `METHOD.md`); rounds 1-6 re-judged against the l
 |14|v14|150|17|7|54|89|3|40|1 / 1|33 / 33|0.85 / 0.94|0.95|0.79 (0.60)|
 |15|v15|148|17|11|47|90|3|44|3 / 3|37 / 37|0.79 / 0.89|0.95|0.84 (0.71)|
 
-Ledger size (view read by attackers and judges): v6r 66 KB, v8 97 KB (125 statements), v9 66 KB (62 statements, after consolidation and five support audits, `rounds/10-consolidate-v8/`), v10 66 KB (64 statements; round-9 repairs under the hard budget, 17 details moved to `spec-rows.md`).
+Ledger size (view read by attackers and judges): v6r 66 KB, v8 97 KB (125 statements), v9 66 KB (62 statements, after consolidation and five support audits, `rounds/10-consolidate-v8/`), v10 66 KB (64 statements), v16 64 KB (60 statements: 12 theorems, 13 premises, 8 values; 191 spec rows in `spec-rows.md`).
 
 - Protocol v1 judges ruled FAILS on 6 of 488; on the v6 seed set they rejected 67 % of known-invalid objections. Under v2, 59 of 488 fail; 18 repairs made for failed objections were reverted (`rounds/calibration/report.md`).
-- Stop rule not met. Round 9 (first round on the consolidated ledger) landed 15 high and 68 medium. The loop stopped after round 9 on the run's request budget, not on the stop rule; v10 has not been attacked.
+- Stop rule not met after the six-round cap (rounds 10-15). Distinct high defects fell from 7 to 1 (round 14) and 3 (round 15); distinct medium defects stayed between 33 and 40 per round, against the rule's 3.
+- Rounds 10+ repair per defect and narrow overclaims to what the mechanism gives; a needed mechanism becomes a spec row. The size budget held in every round; detail moved to spec rows instead (45 rows after round 9, 191 after round 15).
+- Round 10's repair carries the owner's base-grant decision (D1a in `decisions.md`); round 11's carries a hand edit: the duplicate top-level bet block was deleted, since the repairer edits only statements.
 - No statement carries SUPERLINEAR: no premise delivers it. The bet is stated apart (`bet` in the ledger) with its measurement (ds13) and a dated falsifier.
 - Round 9: the minimalist ran (its round-8 output had failed JSON parsing; `scripts/v2/lib6.py` recovers objection objects from the raw reply); the red-team vantage is run as loophole analysis, since the provider refused the red-team prompt three times.

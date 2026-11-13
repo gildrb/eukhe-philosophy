@@ -1,6 +1,6 @@
 # Build plan
 
-Against ledger v9 (`ledger/ledger.yaml`: 13 DESIGN, 1 PRACTICE) and Eukhe at origin/main 42358c341. Between 70cd7886a (the commit the v8 plan checked, `/tmp/phil2/eukhe`) and 42358c341 the only change is one documentation commit, so every state below carries over from the v8 plan's checks in the code; v8 rows map to v9 designs through `rounds/10-consolidate-v8/map.md`. Design details that left the ledger are listed under "Spec rows to write".
+Against ledger v9 (`ledger/ledger.yaml`: 13 DESIGN, 1 PRACTICE) and Eukhe at origin/main 42358c341. Between 70cd7886a (the commit the v8 plan checked, `/tmp/phil2/eukhe`) and 42358c341 the only change is one documentation commit, so every state below carries over from the v8 plan's checks in the code; v8 rows map to v9 designs through `rounds/10-consolidate-v8/map.md`. Design details that left the ledger are listed under "Spec rows to write". Rounds 10-15 (ledger v10 to v16) kept the 13 design consequences above (ds8 now also counts each program run reaching outside the work scope, and every unconfined one, as one irreversible effect, a lower bound); the owner's base-grant decision D1a changes ds6 (shipped default grants per kind of run, sr51). px1 is px2 in v16. Spec rows sr34-sr196 come from rounds 9-15; their folder is assigned from the ledger statements they rest on.
 
 Columns:
 - follows from: the design's `deps` (theorems and values).
@@ -87,5 +87,167 @@ Every design detail that left the philosophy is a requirement to write in the Eu
 |sr32|Snapshot and hand-over|ds3, tm8|`spec/verified`|
 |sr33|Harness clock|df5, df6, ds1, ds7|`spec/durable`|
 |sr51|Shipped default grants (D1a)|va8, df5, ds2, tm8|`spec/security`, `spec/budget`|
+|sr34|Agent messages and wait cycles|tm5, va6, tm10|`spec/orchestration`, `spec/once`|
+|sr35|Fair admission to uncarved resources|tm5, pm9, tm2|`spec/orchestration`, `spec/budget`|
+|sr36|Marks at rest and on harness outputs|tm11, va7, ds9|`spec/orchestration`, `spec/security`|
+|sr37|Measuring the bet|bet, ds13, tm12, pm1|`spec/harness (measurement)`|
+|sr38|Two-ledger reservations and release paths|tm2, va6, tm10|`spec/budget`, `spec/once`|
+|sr39|Periods and windows|tm2, df5, df6|`spec/budget`, `spec/README.md (Trust)`|
+|sr40|Billing hosts and teardown reserves|tm8, ds1, ds6|`spec/security`, `spec/budget`|
+|sr41|Escape-rate measurement|ds10, df9|`spec/security`|
+|sr42|Shipped defaults dated|va8, ds2, ds13|`spec/budget`, `spec/harness (measurement)`|
+|sr43|Work state wording|df4, df12|`spec/verified`, `spec/security`|
+|sr44|Run reserves held first|moved from the ledger (ds1)|`spec/budget`|
+|sr45|Irreversible value caps|moved from the ledger (tm8)|`spec/security`|
+|sr46|Limits below the floor; delegate-set limits|moved from the ledger (ds2)|`spec/budget`|
+|sr47|Open items at stop or end|moved from ds6|`spec/security`|
+|sr48|Check false-accept and process review measurement|moved from ds3|`spec/verified`|
+|sr49|Decision causes|moved from ds13|`spec/harness (measurement)`|
+|sr50|Marks on emitted data|moved from ds9|`spec/security`|
+|sr52|Bet registration, price and arm bias|bet, tm12, ds13, df11, pm12|`spec/harness (measurement)`|
+|sr53|Settlement answers (replaces sr38's last sentence)|va6, tm2, tm10, sr33|`spec/once`, `spec/budget`|
+|sr54|Billing hosts without a declared worst case (replaces the unbounded branches of sr10 and sr40)|va4, tm2, tm8, ds8|`spec/budget`, `spec/security`|
+|sr55|Approval binding (replaces sr14)|tm6, ds7, va1|`spec/orchestration`|
+|sr56|Check reserves|tm4, tm8, ds1, sr44|`spec/verified`, `spec/security`|
+|sr57|Unverified clock after restart (replaces sr33's 'if unchecked' clause)|tm5, tm2, ds5, sr04, sr05|`spec/orchestration`, `spec/budget`|
+|sr58|Marks on stateful provider responses|tm11, va4, df6|`spec/orchestration`, `spec/budget`|
+|sr59|Price table default|va8, df5, ds2|`spec/budget`|
+|sr60|Default review|va8, ds2, sr42|`spec/budget`|
+|sr61|Decision causes split (refines sr49)|tm12, ds13, sr49|`spec/harness (measurement)`|
+|sr62|Delegate appointments|moved from df1|`spec/contract`, `spec/budget`|
+|sr63|Held-out content and providers|moved from tm4|`spec/verified`|
+|sr64|Read-only target declarations|moved from tm8|`spec/security`|
+|sr65|Allowance kinds|moved from df5|`spec/budget`|
+|sr66|Unobserved scope and overlapping runs|moved from tm8|`spec/security`|
+|sr67|Replay inputs|moved from ds5|`spec/record`, `spec/README.md (Trust)`|
+|sr67a|Unverified-clock pointer|moved from ds5|`spec/record`|
+|sr68|Demand layout|moved from ds7|`spec/orchestration`|
+|sr69|Bet outcomes, arm distinguishability, cap bias and power (refines sr37, sr52)|bet, tm12, df7, ds13|`spec/harness (measurement)`|
+|sr70|Refusal-caused decisions and incident counting (refines sr49, sr61)|tm12, pm12, tm6|`spec/harness (measurement)`, `spec/orchestration`|
+|sr71|Account allowances are uncarved shared resources (refines sr35)|tm5, tm6, tm4, tm8|`spec/orchestration`, `spec/verified`|
+|sr72|Order of principal-channel inputs|df1, df3, sr62|`spec/contract`|
+|sr73|Shipped default reach while unconfined, and observation declaration (refines sr51, sr54)|va8, tm8, tm1, df9|`spec/budget`, `spec/security`|
+|sr74|Approval binds file contents (refines sr55)|tm6, tm7, ds7|`spec/orchestration`, `spec/security`|
+|sr75|Held-out returns over the digest's lifetime (replaces sr63's 'and period' and sr08's last sentence)|tm4|`spec/verified`, `spec/budget`|
+|sr76|sr38's last sentence deleted|va6, tm2, sr53|`spec/once`, `spec/budget`|
+|sr77|Clock-unverified park bounds (refines sr57)|tm5, sr33|`spec/orchestration`|
+|sr78|Marked files at hand-over|tm11, ds4, va4|`spec/orchestration`, `spec/record`|
+|sr79|Record space for ending held first|tm5, tm7, tm9|`spec/orchestration`, `spec/security`|
+|sr80|Label qualifiers|moved from df8|`spec/record`, `spec/verified`|
+|sr81|Report contents|moved from ds4|`spec/record`|
+|sr82|pm3 testability|moved from pm3's falsifier|`spec/verified`|
+|sr83|Direct grants and stop races|moved from tm7|`spec/security`|
+|sr84|Acknowledgement resetting unobserved commitment|moved from tm6|`spec/orchestration`|
+|sr85|Irreversible value cap not replenished|moved from tm8|`spec/security`|
+|sr86|Bound-reached notice|moved from tm6|`spec/orchestration`|
+|sr87|Gaming audits (replaces sr82)|pm3, tm4|`spec/verified`|
+|sr88|Delegate weighting registered|tm12, bet, va1|`spec/harness (measurement)`|
+|sr89|Elapsed time across restarts (replaces sr77)|tm2, tm5, sr57|`spec/budget`, `spec/orchestration`|
+|sr90|Quota exhaustion billing|df5, tm2, sr29, sr54|`spec/budget`|
+|sr91|Report facts without isolation (refines sr18, sr78)|va3, df8, tm1|`spec/record`, `spec/security`|
+|sr92|Marks from unconfined program runs (refines sr36, sr78)|tm11, va4|`spec/orchestration`, `spec/budget`|
+|sr93|Summary floor|tm6, va3|`spec/orchestration`, `spec/record`|
+|sr94|Unpriced served model|tm2, df5, sr07|`spec/budget`|
+|sr95|Answer window|tm6, va8, sr33|`spec/orchestration`, `spec/budget`|
+|sr96|Instrument recall and population (refines sr41, sr48, sr80)|df7, tm4, df9|`spec/harness (measurement)`, `spec/verified`|
+|sr97|Snapshot past late launches (refines sr32)|df12, tm8, tm10|`spec/security`, `spec/once`|
+|sr98|In-process host tools (refines sr19)|df6, df9|`spec/README.md (Trust)`, `spec/security`|
+|sr99|Commitment counted from record position (replaces sr84)|tm6|`spec/orchestration`|
+|sr100|Interactive default: observation and program-run count (refines sr73, sr51)|va8, tm8|`spec/budget`, `spec/security`|
+|sr101|Storage loss (refines sr02)|tm5, tm7, df6|`spec/orchestration`, `spec/security`|
+|sr102|Acceptance binding|df11, tm9, df12|`spec/harness (measurement)`, `spec/record`|
+|sr103|Trusted-base list contents|moved from df6|`spec/README.md (Trust)`|
+|sr104|Bet outcomes|bet|`spec/harness (measurement)`|
+|sr105|Measured property fields|moved from df7|`spec/harness (measurement)`|
+|sr106|Scoring generations and commitment measures|moved from pm1 and pm16|`spec/harness (measurement)`|
+|sr107|Elicitation falsifier: recalibrated set|moved from pm14's falsifier|`spec/harness`|
+|sr108|Record nesting and ending space|Moved from ds5 (budget); realises tm9, tm11 and tm7.|`spec/record`, `spec/orchestration`|
+|sr109|Report states what 'verified' means|Moved from ds4 (budget); realises tm3.|`spec/record`, `spec/verified`|
+|sr110|Checks whose verdict process runs worker code (refines sr48, sr80)|tm4, va5, pm3|`spec/verified`|
+|sr111|Incidence difference between arms|tm12, pm12|`spec/harness (measurement)`|
+|sr112|Unconfined check worker code (replaces sr56's 'counted apart' clause)|tm4, tm8, va4, va8|`spec/verified`, `spec/security`|
+|sr113|Unconfined program runs draw on the count only (refines sr45, sr51, sr73)|tm8, va8, tm2|`spec/security`, `spec/budget`|
+|sr114|Competence measures over time|df11, pm1, bet|`spec/harness (measurement)`|
+|sr115|Wrong-program sets for good laws|df10, tm4|`spec/verified`|
+|sr116|Time-billed resources without a live harness (refines sr10)|tm2, tm5|`spec/budget`, `spec/orchestration`|
+|sr117|Conversion at reservation (refines sr07)|tm2, df5|`spec/budget`|
+|sr118|Gaming audits and distinguishability (refines sr87)|pm3, tm4|`spec/verified`|
+|sr119|Escape disclosures (replaces sr17)|df9, df8, tm3, ds10|`spec/security`, `spec/record`|
+|sr120|Interactive marks while unconfined (refines sr51, sr92)|va8, tm11, va4|`spec/budget`, `spec/orchestration`|
+|sr121|Scope by real location|tm8, df2|`spec/security`, `spec/contract`|
+|sr122|Distinguishability as measured bias (refines sr69)|bet, tm12|`spec/harness (measurement)`|
+|sr123|Account wording|df5, ds1|`spec/budget`|
+|sr124|Record retention and export|tm9, va8, va3|`spec/record`, `spec/budget`|
+|sr125|Owner wording (refines sr101)|df6, ds3|`spec/README.md (Trust)`, `spec/verified`|
+|sr126|Operator declarations|df3|`spec/contract`|
+|sr128|Trusted-base parts in detail|moved from df6|`spec/README.md (Trust)`|
+|sr129|Check environments|moved from df4|`spec/verified`|
+|sr130|Term setter field|moved from df3|`spec/contract`|
+|sr131|Overrun paths|moved from the ledger (tm2)|`spec/budget`, `spec/orchestration`|
+|sr132|Account ceiling|moved from the ledger (ds2)|`spec/budget`|
+|sr133|Unattended default irreversible cap and program runs|moved from va8 (budget)|`spec/budget`|
+|sr134|Relayed facts in the report|moved from ds4 (budget)|`spec/record`|
+|sr135|What a judge sees|moved from tm4 (budget)|`spec/verified`, `spec/security`|
+|sr136|Escape rates include proof closures|moved from ds10 (budget)|`spec/security`|
+|sr137|Law checks optional if pm18 fails|moved from pm18's falsifier (budget)|`spec/verified`|
+|sr138|Supervisor endings after storage loss|moved from tm9 (budget)|`spec/record`|
+|sr139|Value cap scope (refines sr45)|tm8, tm2, ds8|`spec/security`, `spec/budget`|
+|sr140|Act on what was ruled (refines sr55, sr74, sr121)|df6, tm8, ds7|`spec/README.md (Trust)`, `spec/security`|
+|sr141|Resubmission after interruption (refines sr01)|va6, tm10|`spec/once`, `spec/orchestration`|
+|sr142|Software delegate trust (refines sr128)|df6, va2, va5|`spec/README.md (Trust)`, `spec/contract`|
+|sr143|Law-check fallback trigger (refines sr137)|pm18, ds3|`spec/verified`|
+|sr144|One class per incident (refines sr70)|tm12, tm5, pm12|`spec/harness (measurement)`, `spec/orchestration`|
+|sr145|Repeated judgings of nondeterministic checks (refines sr80)|df8, tm3, va3|`spec/record`, `spec/verified`|
+|sr146|Acceptance version (refines sr102)|df8, df11, tm9|`spec/record`, `spec/harness (measurement)`|
+|sr147|Invoice reconciliation (refines sr131)|tm2, df5, df8|`spec/budget`, `spec/record`|
+|sr148|Hold release paths|tm2, tm11, va6|`spec/budget`, `spec/orchestration`|
+|sr149|Store space (refines sr35, sr79)|tm5, pm9, df12|`spec/orchestration`, `spec/security`|
+|sr150|Bet per configuration class|bet, tm12|`spec/harness (measurement)`|
+|sr151|Delegate decisions without isolation|df1, df9, df11|`spec/contract`, `spec/security`|
+|sr152|Gaming audits (replaces sr87's inclusion clause and sr118)|pm3|`spec/verified`|
+|sr153|Non-interactive kinds wording|ds2, va8|`spec/budget`|
+|sr154|Agent-submitted effect kinds|moved from the ledger (df2), budget|`spec/contract`|
+|sr155|Interface declaration contents|moved from the ledger (df3), budget|`spec/contract`|
+|sr156|Ends of a run that are judging points|moved from the ledger (df4), budget|`spec/verified`|
+|sr157|Recording delegate decisions|moved from the ledger (df1), budget|`spec/contract`|
+|sr158|Kinds of witnessed fact|moved from the ledger (df8), budget|`spec/record`|
+|sr159|Core version per effect|moved from ds11|`spec/README.md (Trust)`|
+|sr160|Filled time and count bounds|moved from va8|`spec/budget`|
+|sr161|Listed mechanism kinds|moved from df9|`spec/security`|
+|sr162|Competence token-budget cap|moved from df11|`spec/harness (measurement)`|
+|sr163|Objection form|moved from ds12|`spec/orchestration`|
+|sr164|In-flight settlement at stop or end|moved from ds6|`spec/security`|
+|sr165|One transmission per launch|tm10, va6, df6|`spec/once`, `spec/README.md (Trust)`|
+|sr166|Work measure|df11, pm1, tm12|`spec/harness (measurement)`|
+|sr167|Law-check proposal (replaces sr137 and sr143)|ds3, pm18|`spec/verified`|
+|sr168|Owner loss defined; in-process ledgers (refines sr02)|tm5, tm7, df6|`spec/orchestration`, `spec/security`|
+|sr169|Zero allowances (refines sr160)|va8, df5|`spec/budget`|
+|sr170|Trusted declarations (refines sr128, sr103)|df6, va6, sr64, sr126|`spec/README.md (Trust)`, `spec/once`|
+|sr171|Irreversible units|tm8, sr155|`spec/security`|
+|sr172|Stop voids unconfined check grants (refines sr112)|tm7, tm4|`spec/security`, `spec/verified`|
+|sr173|Measurement spend and power|ds13, va2|`spec/harness (measurement)`, `spec/contract`|
+|sr174|Check environment build inputs (refines sr129)|tm4, df4|`spec/verified`|
+|sr175|Shown free of worker code (refines sr110)|tm4, va3|`spec/verified`, `spec/record`|
+|sr176|Retention tied to acceptance (refines sr124)|df12, tm8, tm9, va8|`spec/security`, `spec/record`|
+|sr177|Wording fixes (snapshot, kinds)|df12, df11, ds2|`spec/security`, `spec/harness (measurement)`|
+|sr178|Conversion at reservation (refines sr117)|tm2, sr147|`spec/budget`|
+|sr179|Pre-loss notice (refines sr91, sr151)|va3, df8, df9, ds10|`spec/record`, `spec/security`|
+|sr180|Filled-declaration writes (refines sr100)|tm8|`spec/security`|
+|sr181|Principal-set marks need principal-set grants (refines sr120)|va4, ds9, ds2|`spec/budget`, `spec/security`|
+|sr182|Repeated judgings of any nondeterministic check (refines sr145)|df8, tm3|`spec/record`, `spec/verified`|
+|sr183|B1 restated|tm2, ds1|`spec/budget`|
+|sr184|Quota states and shared quota (refines sr90, sr08)|tm2, va8|`spec/budget`|
+|sr185|Recall on the worker's own strategies (refines sr96, sr105)|pm3, bet|`spec/verified`, `spec/harness (measurement)`|
+|sr186|Law conditions in the label (refines sr80)|tm4, df10, sr115|`spec/verified`|
+|sr187|Weighted M decides (refines sr88)|bet, tm12|`spec/harness (measurement)`|
+|sr188|Per-arm q and S_N (refines sr111)|tm12, bet|`spec/harness (measurement)`|
+|sr189|Floor additions and acceptance scope (refines sr93, sr102)|tm6, ds4, df11|`spec/orchestration`, `spec/record`|
+|sr190|Trusted-base items in detail (from df6)|moved from the ledger (df6)|`spec/README.md (Trust)`|
+|sr191|Check copy and fixed inputs (from tm4)|moved from the ledger (tm4)|`spec/verified`|
+|sr192|What a limit is not (from tm2)|moved from the ledger (tm2)|`spec/budget`|
+|sr193|Objection types|moved from ds12|`spec/orchestration`|
+|sr194|Runs counted for judgings (from tm3)|tm3|`spec/verified`|
+|sr195|Irreversible count unit and value-cap scope (from tm8)|tm8|`spec/security`|
+|sr196|Mark carriers (from tm11)|tm11|`spec/orchestration`|
 
 Spec gaps (requirements with tests but no law, requirements with no basis, pillars with no statement): `spec-gaps.md`, written against v8.

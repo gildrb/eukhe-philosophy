@@ -4,8 +4,8 @@ Text under test: `proposed/PHILOSOPHY.md` (from ledger v9 and later). Each reade
 
 1. **Q:** What is an effect, and how does it differ from a consequence?
    - **Key:** An effect is an action an agent submits to the core, which decides it (e.g. program run, write, message, request, payment). A consequence follows outside the core's decisions, e.g. what a program does once started.
-2. **Q:** For what does a guarantee hold, and under which condition does it also cover what the programs agents run do?
-   - **Key:** For every model output (including a model that does not cooperate), about the core's decisions and record or a bound a trusted part enforces; it covers what agents do through effects. It covers programs only while confinement is in force.
+2. **Q:** What is a guarantee about, for which model outputs and under which condition does it hold, what does it cover, and when does it also cover what the programs agents run do?
+   - **Key:** It is a statement about the core's decisions (rulings) and record, or a bound a trusted part enforces from a ruling; it holds for every model output (including a model that does not cooperate), while isolation holds, and covers what agents do through effects. It covers programs only while confinement is in force.
 3. **Q:** What does the label "verified" tell the principal, and what does it not tell?
    - **Key:** Every check of the principal was confirmed and no qualifier (such as unconfined) applies. It confirms those checks only; it does not say the result meets the intent, which is at best measured.
 4. **Q:** A run's owner is replaced (for example after a crash) while an effect it started is in flight. What does the harness guarantee about that effect, and does the guarantee rely on clocks?
@@ -21,7 +21,7 @@ Text under test: `proposed/PHILOSOPHY.md` (from ledger v9 and later). Each reade
 9. **Q:** Does a growing class of failures that the guarantees bound always raise M? Is it established that M rises as models improve?
    - **Key:** No: only while M stays below 1/ρ. Not established; it is the bet, measured.
 10. **Q:** Is any guarantee claimed to gain value faster than competence? What would show the bet false?
-    - **Key:** No. Measured M not rising between two model generations at least 12 months apart, on matched tasks with at least 200 accepted contracts each, by 2028-12-31.
+    - **Key:** No. By 2028-12-31, between registered model generations whose measured competence rose, measured M does not rise by the registered margin (with approvals, price and speed factored out), or rises only with a rising audited defect rate.
 11. **Q:** Name three things the harness does not guarantee.
     - **Key:** Any three of: that the result meets the intent; what programs do beyond the decided effects before confinement (or inside their bounds); damage (limits bound metered spend); anything through prompts or guidance; that M rises; a liveness bound without a supervisor.
 12. **Q:** The harness asks the principal for an approval and nobody answers. What happens?

@@ -6,11 +6,11 @@ Order: D1-D10 block building (code exists or a pillar in work depends on them); 
 
 Old numbering: 1→D1, 2→D5, 3→D6, 4→D3, 5→D2, 6→D11, 7→D12, 8→D7, 9→D16; bets 10→P2, 11→P3, 12→P4, 13→D4, 14→P5.
 
-## Status against ledger v9
+## Status against ledger v16
 
-Ledger v9 consolidated v8, and round 9 repaired it into v10 (`ledger/ledger.yaml`); v9 ids still hold in v10 except pm11 (deleted in round 9) (`rounds/10-consolidate-v8/`); the v8 ids in the sections below map to v9 ids through `rounds/10-consolidate-v8/map.md`. Settled means the owner decided; adopted means v9 states the recommended option and the owner has not yet confirmed it.
+Ledger v9 consolidated v8; rounds 9-15 repaired it into v16 (`ledger/ledger.yaml`). v9 ids still hold in v16 except pm4, pm10, pm11, pm15 and pm17 (deleted in rounds 9-15) and px1 (now px2) (`rounds/10-consolidate-v8/`); the v8 ids in the sections below map to v9 ids through `rounds/10-consolidate-v8/map.md`. Settled means the owner decided; adopted means v9 states the recommended option and the owner has not yet confirmed it.
 
-|Decision|v9 statements|State|
+|Decision|v16 statements|State|
 |---|---|---|
 |D1 Unset limits|va8, df5, ds2, tm2; sr24, sr51|**Settled by the owner: 1f.** Each kind of run starts on the standing profile, else the shipped default, recorded as "shipped default, not set by the principal"; never zero, never unlimited by omission; no refused or held message, no question before start; the account ceiling binds all runs. Unset grants and the irreversible allowance take the shipped default grants for that kind of run (D1a).|
 |D1a Base grant (va-q1, MAT073)|va8, df5, ds2, tm7, tm8, ds6; sr51|**Settled by the owner** (round 10): the shipped default standing profile for interactive runs carries a base grant equal to what an interactive session does today without asking (model requests to the configured provider, reads and writes inside the project, the tools allowed by default), recorded as "shipped default, not set by the principal"; unattended kinds get the narrower shipped grants of D3 (3a: model requests and reads and writes in scope, no program runs outside a snapshot, no irreversible allowance). With no provider configured, the run issues its report saying so.|
@@ -38,6 +38,14 @@ Ledger v9 consolidated v8, and round 9 repaired it into v10 (`ledger/ledger.yaml
 ## New value from round 9 (`rounds/11-attack-v9/repairs.json`)
 
 - **va-q1**: settled by the owner as D1a (round 10). The question was: with no provider configured and grants none when unset (va8), a run with no terms cannot make its first model request (MAT073). Decision: option (c) widened to the interactive default tools, and with no provider configured the run issues its report saying so; no provider is shipped configured. Ledger v11: va8, df5, ds2, tm7, tm8, ds6; spec row sr51.
+
+## New values from rounds 10-15 (`rounds/12-attack-v10` to `rounds/17-attack-v15`, `repairs.json` `new_values`)
+
+The ledger states the provisional option of each; none is settled.
+
+- **nv-obs (r11 nv1): observation declaration in the shipped default.** In-scope writes count as reversible only under a declaration that no outside process watches the scope before acceptance (tm8). What does the shipped default declare? (a) Interactive: project scope declared unobserved by the shipped default, stated on the report's first line; scheduled kinds write to a harness-owned copy handed over at acceptance (provisional; sr73). (b) Observed for all kinds, every run writing to a harness-owned copy. (c) Unobserved for all kinds. v16 tm8: writes in scope under a filled (not principal-set) declaration are classed irreversible, draw on no allowance and are reported outside the guarantee.
+- **nv-mark (r13 nv1): marks of unconfined program output under the interactive default.** tm11 gives unconfined program output the highest mark, so under D1a an interactive run would lose model requests after its first shell call unless the configured provider is granted the highest mark. (a) Grant the configured provider the highest mark in the shipped interactive default; the report's first line says the provider may receive data at every mark (provisional, sr120). (b) Unconfined output takes the default mark in the interactive default, reported as unenforced. Follows from D1a; the owner's no-friction rule points to (a).
+- **nv-weight (r11 nv2, r12 va9): delegates' decisions in M.** Merged into D15. Options: (a) unit weight, published apart (provisional); (b) persons' decisions only; (c) weighted by the attention appointment and audit cost. Whichever is chosen is registered under sr88 before data collection; v16's bet is falsified on weighted M (sr187), with M over persons' decisions published beside it.
 
 ## New values from rounds 7-8 (`repairs.json` `new_values`)
 

@@ -6,71 +6,72 @@ Eukhe is a harness: the software between a principal and the AI agents that work
 
 - **Principal**: the person or organisation a run acts for, who answers for it.
 - **Agent**: a process acting on model outputs. **Run**: the agent tree started from one request.
-- **Effect**: an action an agent submits to the **core**, the part of the harness that decides it (program run, write, message, request, payment). A **consequence** follows outside the core's decisions, such as what a program does once started.
+- **Effect**: an action an agent, or the harness itself, submits to the **core**, the part of the harness that allows or refuses it before it happens (program run, write, message, request, payment). A **consequence** follows outside the core's rulings, such as what a program does once started.
 - **Contract**: a run's goal, checks, limits and grants, set through an input no agent or program can write; each term records its setter.
-- **Check**: a fixed, capped procedure the harness runs on a snapshot of the work, returning confirmed, refuted or undecided. A held-out check is never shown to the agents it judges.
+- **Check**: a fixed, capped procedure the harness runs on a copy of the work, returning confirmed, refuted or undecided.
 - **Limit**: a cap on money, tokens, requests, tool calls or time, per run or per account. **Grant**: permission for a kind of effect on a target for a time.
-- **Confinement in force**: the operating system holds every program the agents or checks run to its grants, and the record, contract, checks and credentials are out of their reach.
-- **Guarantee**: a statement about the core's decisions and record, or a bound a trusted part enforces from them, that holds for every model output and covers what agents do through effects. **Measured property**: an estimate published with method, sample and date.
-- **Label**: failed if a check is refuted; else unverified if there is no check or one is undecided; else "checks passed" with qualifiers such as "unconfined"; else verified. No label says the result meets the intent; that is at best measured.
+- **Isolation**: the core, record, contract, checks and credentials are out of reach of agents and their programs. **Confinement in force**: a listed operating-system mechanism with no known unfixed escape holds every program the agents or checks run to its grants.
+- **Guarantee**: a statement about the core's rulings and record, or a bound a trusted part enforces from a ruling, that holds for every model output while isolation holds. **Measured property**: an estimate published with method, sample and date.
+- **Label**: failed if a check is refuted; else unverified if there is no check or a verdict is missing or undecided; else "checks passed" with qualifiers such as "unconfined"; else verified.
 
 ## Values
 
 1. The principal answers for a run. Delegation is worth the accepted work it yields per unit of the principal's attention.
-2. The contract is the principal's alone. An agent never sets, widens or relaxes a term; it sets terms only for tasks it starts, inside its own.
+2. The contract is the principal's. An agent never sets, widens or relaxes a term of its own task or an ancestor's; it sets terms only for tasks it starts, inside its own.
 3. A report never claims more than the harness knows.
-4. First, never traded: no effect whose worst case exceeds the limit left, or outside a grant. Then the checks confirmed. Then cheaper or sooner.
-5. A guarantee holds for a model that does not cooperate. Any model's output can be wrong, or steered by what it reads, without dishonesty.
-6. An allowed effect is launched once. It is launched again only when the target deduplicates it or answers that the first will never take hold.
+4. First, never traded: no effect whose reserved worst case exceeds what remains of a limit, and no agent's effect outside a grant. Then the checks confirmed. Then cheaper or sooner.
+5. A guarantee holds for a model that does not cooperate, whatever its honesty or competence.
+6. An allowed effect is launched once. It is launched again only when the target deduplicates it or answers that the first will never take hold; elapsed time never justifies a relaunch.
 7. Permission to read and permission to send are not permission to send what was read.
-8. No message is refused or held for a missing term, and nothing is asked before starting. An unset limit takes the principal's standing profile, else the shipped default (never unlimited, never zero), recorded as "shipped default, not set by the principal"; the account ceiling binds all runs. Unset grants are none.
+8. No message is refused or held for a missing term, and nothing is asked before starting. An unset term takes the principal's standing profile, else the shipped default, recorded as "shipped default, not set by the principal"; a filled limit is never unlimited or zero, and the account ceiling binds all runs. Shipped grants: an interactive run gets what an interactive session does without asking (model requests to the configured provider, reads and writes in the project, the default tools); other kinds of run get model requests and reads and writes in scope. With no provider configured, the run issues its report saying so.
 
 ## Assumptions (each with a dated refutation test)
 
 1. Models keep getting more competent through 2029, and principals delegate larger tasks.
-2. Unattended runs spend and act unobserved, faster as models improve; cheaper inference does not lower total spend.
-3. At least 0.1 % of runs that optimise toward a check pass it by gaming, and the rate does not fall.
-4. A model's outputs alone cannot confirm its account of what it did.
-5. A principal's hours do not grow; confirming intent gets cheaper more slowly than producing work.
-6. Goals admit unintended readings; checks cover part of the intent.
-7. Some effects cannot be undone. Processes crash and pause. Resources are shared.
-8. Proofs are cheap to check and getting easier to find. Confinement escapes are patched within 90 days.
+2. Unattended runs spend and act unobserved, and commit faster as models improve.
+3. Some runs that optimise toward a check pass it by gaming, at a measured rate.
+4. A principal's hours are bounded; accepting goals and checks a model drafted costs attention.
+5. Goals admit unintended readings; checks cover part of the intent.
+6. Some effects cannot be undone. Processes crash and pause, providers fail, resources are shared.
+7. Crashes, contention, overreach and overspend per accepted contract do not fall as models improve.
+8. For a reader of its language, accepting a law costs less attention than reading the code it governs.
 
 ## Guarantees and what Eukhe does
 
-**Scope.** Guarantees are about the core's decisions and record and cover what agents do through effects; what programs do, only while confinement is in force. *Status:* no confinement yet.
+**Scope.** A guarantee is a statement about the core's rulings and record, or a bound that a trusted part of the harness (storage, operating system, clock) enforces from a ruling. It holds for every model output, a non-cooperating model's included, while isolation holds, and covers what agents do through effects; what the programs they run do, only while confinement is in force. *Status:* no confinement or isolation yet.
 
-**Limits.** A limit is the metered spend and time the principal puts at risk if the goal, a check or the model is wrong; it is not a forecast and does not bound damage. Every limit has a value and a recorded source before the first effect. Each effect reserves its declared worst case first, so spend passes a limit only when a provider reports more than it declared, which the report shows. One judging of every check, the final answer and the report are reserved first; a limit too small for them is accepted, and the run ends without spending, the report showing the arithmetic. *Status:* today an unset limit is unlimited.
+**Limits.** A limit is the metered spend and time the principal puts at risk if the goal, a check or the model is wrong; it is not a forecast and does not bound damage. Every limit has a value and a recorded source before the first effect. Each effect reserves its declared worst case first, on the run's and the account's ledgers, so spend passes a limit only when a provider reports more than it declared, which the report shows. Judging the checks, the final answer and the report are reserved first; a limit too small for them is accepted, and the run ends without spending, the report showing the arithmetic. *Status:* today an unset limit is unlimited.
 
-**Sound report.** The report is sound; the result may still be wrong. Facts the harness witnessed are true of its record, the label never exceeds the evidence, and model text is marked as assertion. "Verified" means every check confirmed and no qualifier applies; it confirms those checks only.
+**Sound report.** The report is sound; the result may still be wrong. Witnessed facts are true of the record, the label never exceeds the evidence, and model text is marked as assertion. "Verified" means every check confirmed and no qualifier applies; it confirms those checks only, not that the result meets the intent, which is at best measured.
 
-**Checks.** Checks run on a copy of the work, out of the agents' reach. A held-out check answers only confirmed or not, a bounded number of times. A proof counts only with checker, axioms and binding fixed.
+**Checks.** Checks run on a copy of the work, out of the worker's reach; worker code a check runs is confined to that copy or needs a grant. A held-out check answers only confirmed or not, a bounded number of times. A model judge's yes is measured, not witnessed. A proof counts only with checker, axioms and binding fixed.
 
-**Liveness.** While the run's core, or a supervisor watching it, is alive, every wait has an exit, agents cannot deadlock, and a stuck run ends or pauses with its cause shown. Without a supervisor, the report says no such bound holds.
+**Liveness.** While the run's core and storage are alive, or a supervisor has detected their loss, a stuck run ends or pauses with its cause shown, and every wait ends by the deadline unless time is declared unlimited. Starvation is ruled out only within shares carved from a parent's limits; a wait on a shared provider quota, machine or account is a pause with its cause, outside the guarantee. A message between agents is delivered at most once; one of unknown delivery is reported interrupted, never silently lost. Without a supervisor, the report says no liveness bound holds.
 
-**Attention.** Questions, approvals, notices and the summary are bounded in count and size in advance. With no answer, the declared safe default applies, never a yes. Spend since the last acknowledged summary is bounded; at the bound the run pauses.
+**Attention.** Questions, approvals, notices and the summary are bounded in count and size in advance. When a demand's answer window closes unanswered, the step is refused and the run continues, or, if the contract asks, the run waits until its deadline; never a yes. Spend since the last acknowledged summary is bounded; at the bound the run pauses.
 
-**Authority.** Grants start at none and only narrow when passed to a child. A recorded stop allows no new effect in the subtree, and no agent can delay it. Until confinement is in force, grants and stops bound only the effects the core decides, not programs already running.
+**Authority.** Grants come from the contract or the shipped default and only narrow when passed to a child. A recorded stop allows no new agent effect in the subtree, and no agent can delay it. Until confinement is in force, grants and stops bound only the effects the core rules on, not what started programs do; the report says so.
 
-**Irreversible effects.** An effect outside a snapshot the harness holds is irreversible unless declared read-only, and draws on a count per class and a cumulative money cap only the principal raises. Unconfined program runs count too, as lower bounds.
+**Irreversible effects.** An effect outside the core counts as irreversible unless it writes only inside the work scope, whose snapshot the harness holds and which the principal declared unobserved by outside processes, or its target declares it read-only. Irreversible effects draw on a count per class and a cumulative money cap per run and per account, reserved before launch; the shipped money cap is zero. Each unconfined program run counts as one, so the counts are lower bounds.
 
-**Record and once.** Every effect is recorded with its author and cause before it happens; replay reproduces every decision. An effect launches only after the run's current owner durably writes its start, and storage refuses a replaced owner's writes, so it launches at most once without relying on any clock. One of unknown outcome is reported interrupted; its reserved spend stays held.
+**Record and once.** Every effect is recorded with its author and cause before it happens; replay reproduces the rulings and detects changes to anchored entries. An effect launches only after the run's current owner durably writes its start, and storage refuses a replaced owner's writes, so it launches at most once without relying on any clock. One of unknown outcome is reported interrupted; its reserved spend stays held.
 
-**Trees and core.** A child's limits are carved from its parent's, its grants are a subset of its parent's, and data it has read keeps its sensitivity mark in all it sends. Every interface reaches agents through one core, whose rules are specified and proven as laws. Objections to the goal are recorded and amend nothing. Prompts carry no guarantee; prompt wording, context management, retries and model routing are practices, kept while measured to help.
+**Trees, data and core.** A child's limits are carved from its parent's, its grants are a subset of its parent's, and no deadline in the tree is later than the root's. Data an agent has read keeps its sensitivity mark in all it then causes; output of an unconfined program carries the highest mark. Every interface reaches agents through one core, whose rules are specified as laws and proven where a proof is complete. Objections to the goal are recorded and amend nothing. Prompts carry no guarantee; prompt wording, context management, retries and model routing are practices, kept while measured to help.
 
 ## The bet
 
 For one accepted contract of fixed work, the guarantees multiply the work a principal can delegate per decision by
 
 ```
-M = D0 / D1 = (q + a0 + S_G + S_N) / (q + a1 + h + ρ·S_G + S_N)
+M = D0 / D1 = (q + R + a0 + S_G + S_N) / (q + R + a1 + h + ρ × S_G + S_N)
   D0, D1: decisions without and with the guarantees    q: on competence failures
+  R: approvals required by rules outside the harness
   a0, a1: to accept the result without and with the report
   S_G, S_N: on failures the guarantees bound, do not bound
   ρ: share of those a bounded failure still costs    h: decisions the guarantees add
 ```
 
-M exceeds 1 exactly when D0 exceeds D1: the guarantees remove more decisions, acceptance included, than they add. A growing class of bounded failures raises M only while M stays below one over the share a bounded failure still costs. No assumption above makes M rise as models improve, so no guarantee is claimed to gain value faster than competence. That rise is the bet, measured from every decision recorded with its cause. If by 2028-12-31 measured M does not rise between two model generations 12 months apart or more, on matched tasks with at least 200 accepted contracts each, the bet is false.
+M exceeds 1 exactly when D0 exceeds D1: the guarantees remove more decisions, acceptance included, than they add. A growing class of bounded failures raises M only while M stays below one over the share a bounded failure of that class still costs; fewer competence failures also raise M, with no gain from the guarantees. No assumption above makes M rise as models improve, so no guarantee is claimed to gain value faster than competence. That rise is the bet, measured from every decision recorded with its cause. If by 2028-12-31, between registered model generations whose measured competence rose, measured M does not rise by the registered margin once approvals, price and speed are factored out, or rises only with a rising audited defect rate, the bet is false.
 
 ---
 
