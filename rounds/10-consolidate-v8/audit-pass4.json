@@ -1,0 +1,492 @@
+{
+ "A": {
+  "findings": [
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm4"
+    ],
+    "problem": "Step 5 argues that a held-out check's return bound must be cumulative per digest across runs because 'a check's digest can recur across runs for some output sequence (va5)'. A digest recurs because the principal reuses the check, not because of model output. Leakage across runs also needs workers in different runs to pool what they learned (shared stores, memory, the same model being trained on it). No statement in the ledger says this, so the cross-run cumulative bound does not follow from va5.",
+    "repair": "Add a premise (or extend pm9) that information returned to workers in one run can reach workers in later runs of the same account. Cite it in step 5, together with the fact that the principal reuses check digests. Drop va5 as the reason for recurrence."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm4"
+    ],
+    "problem": "tm4 says the principal bounds held-out returns cumulatively per check digest. va8 fills only spend and time limits, the attention and unobserved-commitment allowances, and the sensitivity mark. df5 does not class a held-out return count as a limit or an allowance. So when the principal sets no bound, nothing fixes one, and the claimed bound can be absent. sr08 treats it as an account limit, but no ledger statement does.",
+    "repair": "Make the held-out return count an allowance in df5 and list it among the terms va8 fills, or state in tm4 the default that applies when it is unset. Cite va8 in tm4's deps."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm11",
+     "tm2"
+    ],
+    "problem": "tm11 says that what a child leaves 'returns when it ends or is stopped, so the tree's reserved total never exceeds the root's'. tm2 says a launched effect's reservation is released only when its usage report or an authoritative answer arrives. A stopped child with effects in flight therefore cannot return those reservations. Step 1 ('returning the unspent keeps it exact') needs this condition stated; as written it contradicts tm2.",
+    "repair": "Restrict the return to unspent amounts not held by launched, unsettled effects. Those stay held on the parent's ledger until they settle (tm2)."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "tm11",
+     "tm1"
+    ],
+    "problem": "Step 4 concludes that everything an agent emits after reading data marked L carries at least L. For what programs the agent runs emit outside the core's effects, this holds only while confinement is in force (tm1(b)). For covert channels it is not a guarantee at all (tm1(a); ds9 says so). tm1 is not in tm11's deps, so the step overclaims.",
+    "repair": "Add tm1 to tm11's deps. Qualify the mark clause: it holds for effects the core decides, and for program output only while confinement is in force (df9)."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "tm5"
+    ],
+    "problem": "Step 5 says 'In process no such supervisor exists, so no bound holds'. No ledger statement describes the in-process placement or says it lacks an outside supervisor; df6 only lists 'the daemon's supervisor' as a trusted-base part. The step rests on an architectural fact that appears only in spec row sr02.",
+    "repair": "Add a definition or premise for the placements (daemon with an outside supervisor; in-process with none) and cite it in tm5. Alternatively, rephrase step 5 as the general conditional 'without such a supervisor', which the theorem text already states."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds1"
+    ],
+    "problem": "ds1 requires the agent's final answer to be reserved first, like checks and the report, 'so the budget never prevents' it. Check reserves follow from va4(2) and tm3, and the report reserve from tm3 and va3. No dep shows a final answer by the agent is needed: tm3 and va3 say the report comes from the harness's record and needs no model request (ds1 says so itself).",
+    "repair": "Cite or add a statement that demands the final-answer reserve (for example, that the agent's final assertion is part of the accepted work and worth reserving under va1 and va4(2)). Otherwise drop it from the design, or move it to a practice."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds6",
+     "tm2"
+    ],
+    "problem": "ds6 requires a stop to tear down billed resources and to list open reservations and billed resources with their rate as a lower bound on the stop's cost. Reservations, and their staying held until settlement, come from tm2. Spend from resources billed over time also falls under tm2's metered spend. tm2 is not in ds6's deps.",
+    "repair": "Add tm2 to ds6's deps."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds7"
+    ],
+    "problem": "ds7 requires 'no starvation and no lost or duplicated messages among agents sharing limits'. tm5 gives only exits from waits and freedom from deadlock. Nothing in the deps demands that messages are delivered at least once, and the at-most-once side comes from tm10, which is not in the deps. Freedom from starvation is also not derived from tm5 or pm9.",
+    "repair": "Add tm10 to ds7's deps. Extend tm5, or add a theorem, to cover starvation and the delivery of messages accepted between agents exactly once, with its derivation (for example, from va1, va4(2) and pm9)."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds10",
+     "va1"
+    ],
+    "problem": "ds10's deps show that without confinement the guarantees do not hold (tm1(b)) and that consequences grow (pm2). Requiring Eukhe to provide confinement, rather than only labelling runs 'unconfined', needs va1's rule that a property shown necessary is a requirement on Eukhe. va1 is not in ds10's deps.",
+    "repair": "Add va1 to ds10's deps."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "tm12",
+     "pm13"
+    ],
+    "problem": "pm13 states rho per class, but tm12 steps 4-5 use a single rho with one S_G. With several classes the condition in step 5 holds per class (M < 1/rho_k for class k), and step 4's condition becomes a sum over classes. The derivation needs this stated.",
+    "repair": "Write rho S_G as a sum over k of rho_k S_G,k. State step 5 per class: a growing class k raises M only while M < 1/rho_k."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm2",
+     "pm5"
+    ],
+    "problem": "Step 1 cites pm5 for 'the principal cannot watch losses accrue'. pm5 says the principal's hours do not grow with competence. The unobserved commitment that step 1 relies on is pm2's claim, which the step already cites. The citation of pm5 is wrong.",
+    "repair": "Cite pm2 for the unobserved accrual. Keep pm5 only for the claim that the principal's hours do not grow."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm8",
+     "pm9"
+    ],
+    "problem": "Step 4 cites pm9 (shared resources and contention) to justify holding the irreversible allowance on the account ledger, because 'runs of one principal share its exposure'. Irreversible exposure is not a shared resource in pm9's sense. The reason is that the principal answers for all its runs (va1), with the account as the bound above runs (df5).",
+    "repair": "Justify the account-level allowance by va1 and df5, not pm9."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "ds4"
+    ],
+    "problem": "ds4 lists 'declared assumptions' among the items agents can multiply. No statement in the ledger defines or introduces agents' declared assumptions, and no dep supports them.",
+    "repair": "Define declared assumptions (for example, as a typed assertion alongside ds12's objections), or remove them from ds4."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "ds5",
+     "df2"
+    ],
+    "problem": "ds5 says a loop 'ends once (its end is an effect, tm10)'. df2's list of effects does not include the end of a loop. The appeal to tm10's launch-once rule therefore needs the loop's end to be classed as an effect, which no statement does.",
+    "repair": "Add a loop's end (or its report) to df2's effects, or rest 'ends once' on something other than tm10."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "ds7",
+     "tm7"
+    ],
+    "problem": "ds7's rule that an approval binds to the effect it names, and that any change voids it, works only through the re-check at launch that tm7 states. tm7 is not in ds7's deps.",
+    "repair": "Add tm7 to ds7's deps."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "ds8",
+     "va5"
+    ],
+    "problem": "ds8 forbids classifying effects 'from agent text'. Classifying is not setting a term, so va2 does not directly cover it. The reason is that a steered output could evade the classification (va5), and va5 is not in ds8's deps.",
+    "repair": "Add va5 to ds8's deps."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "ds11",
+     "df10"
+    ],
+    "problem": "ds11 asks for 'good core laws'. df10 defines a good law as one whose statement the principal accepts as the requirement. For the core's own laws there is no run principal to accept them, so 'good' has no defined acceptor here.",
+    "repair": "State who accepts core laws (Eukhe's maintainers, per release) and what measured rejection set they report. Alternatively, generalise df10's acceptor."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "px1",
+     "tm2",
+     "tm5"
+    ],
+    "problem": "px1 calls the invariants of practices (termination, budget, isolation) guarantees. The guarantees for budget and termination are tm2 and tm5, neither of which is in px1's deps.",
+    "repair": "Add tm2 and tm5 (and tm1 for isolation, which is already a dep) to px1's deps."
+   }
+  ],
+  "checked": [
+   "tm1",
+   "tm2",
+   "tm3",
+   "tm4",
+   "tm5",
+   "tm6",
+   "tm7",
+   "tm8",
+   "tm9",
+   "tm10",
+   "tm11",
+   "tm12",
+   "ds1",
+   "ds2",
+   "ds3",
+   "ds4",
+   "ds5",
+   "ds6",
+   "ds7",
+   "ds8",
+   "ds9",
+   "ds10",
+   "ds11",
+   "ds12",
+   "ds13",
+   "px1"
+  ],
+  "summary": "I found 18 problems across the 12 theorems and 13 designs of ledger v9, plus px1; none is high severity. Nothing rests on a premise that is completely absent, but the in-process supervisor fact behind tm5 is stated only in spec row sr02.\n\n**Steps that fail:**\n- **tm4, cross-run leakage:** the bound on held-out returns is made cumulative across runs by appeal to va5. The leakage across runs it guards against needs a premise the ledger lacks: that what workers learn in one run reaches workers in later runs.\n- **tm4, no default bound:** nothing sets the held-out return bound when the principal leaves it unset. va8 does not fill it, and df5 does not class it as a limit or an allowance.\n- **tm11 vs tm2:** tm11 says a stopped child returns what it holds. That contradicts tm2, which keeps reservations of effects in flight until they settle.\n- **tm11, marks:** the mark-propagation clause needs tm1 (confinement and covert channels) as a dep and a qualification.\n- **tm12:** steps 4–5 need rho per class, as pm13 states it.\n\n**Designs missing deps:**\n- ds6 needs tm2.\n- ds7 needs tm10 and tm7, and its claim of no starvation and no lost or duplicated messages is not derived.\n- ds10 needs va1.\n- ds8 needs va5.\n- ds1's final-answer reserve is demanded by no dep.\n\n**Citation and definition hygiene (low):**\n- tm2 cites pm5 for a claim that is pm2's.\n- tm8 uses pm9 where va1 and df5 apply.\n- ds4's 'declared assumptions' are defined nowhere.\n- ds5 calls a loop's end an effect, but df2's list of effects does not include it.\n- ds11's 'good core laws' has no defined acceptor under df10.\n- px1 lacks tm2 and tm5.\n\nAll the other derivations hold using only their listed deps, and every id cited in their texts is in deps."
+ },
+ "B": {
+  "findings": [
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def11",
+     "df11",
+     "tm12",
+     "bet"
+    ],
+    "severity": "medium",
+    "problem": "v8 def11 qualified the model: 'th12 counts decisions, delegates' included, so its M tracks ax01's value only as far as time per decision is bounded (de09) and delegate decisions are weighed as ax01 is read'. The map sends this to 'decisions D15', which is outside the ledger. v9 tm12 and the bet count decisions while va1 values attention, and no v9 statement states the gap or its condition.",
+    "repair": "Add to df11 or tm12: 'M counts decisions; it tracks va1's worth per unit of attention only as far as attention per decision is bounded (ds7) and delegate decisions are weighed as va1 is read (decisions D15).'"
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "def06",
+     "de28",
+     "va8",
+     "tm4",
+     "tm6",
+     "df5"
+    ],
+    "severity": "medium",
+    "problem": "v8 def06 listed 'returns of each held-out check to the worker' as a spend limit, so the old zero default covered it. v9 df5 dropped it from the limits, and va8 fills only spend/time limits, the attention and unobserved-commitment allowances, and the mark. So tm4's held-out return bound ('a number of times the principal bounds'), the notice bound, and the summary size bound in tm6/df8 have no rule for when the principal leaves them unset: they are neither shipped default, nor none, nor zero. That contradicts 'never unlimited by omission'.",
+    "repair": "Extend va8's list (and df5's Allowance) to held-out returns per check digest, the notice bound and the summary size, or state that they are filled from the shipped default."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "th20",
+     "tm2",
+     "tm6",
+     "ds7",
+     "sr06",
+     "ds2"
+    ],
+    "severity": "medium",
+    "problem": "v8 th20: 'Every limit above a run (an account's spend, renewable limits, attention, irreversible allowance, unobserved commitment, held-out returns per check digest) has one ledger with one fenced owner.' tm2 now fences only spend and time dimensions. tm8 covers the irreversible allowance and tm4 the held-out returns. The account-level attention allowance and the account unobserved-commitment bound, which ds7, ds2 and sr06 require, rest on no v9 theorem: tm6 never mentions the account or fencing.",
+    "repair": "State in tm6 (or generalise tm2 step 3) that every allowance held above a run sits on one storage-fenced ledger per account, with deps pm9 and df6."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "th06",
+     "tm6"
+    ],
+    "severity": "medium",
+    "problem": "v8 th06 derived the bound on demand count and size without any capability trend ('Steps 1-2 use no trend in capability'): unbounded demands let agents buy approval by fatigue, or pack the same reading into fewer, larger demands. v9 tm6 step 2 follows from step 1's conclusion, which rests on pm1. The fatigue and packing arguments are gone, so the bound appears to depend on a falsifiable trend premise and the reason for bounding size is lost.",
+    "repair": "Restore: 'At every level a steered output can multiply demands or pack reading into larger ones (va5), buying approval by fatigue against hours that do not grow (pm5); so count and size are bounded in advance, independent of pm1.'"
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "de21",
+     "def29a",
+     "df9",
+     "ds10"
+    ],
+    "severity": "medium",
+    "problem": "v8 de21's isolation covered 'the record and its anchors ... and every trusted-base component running on the machine (local model runtime and its usage report, fact-gathering and carrying-out code)'. v9 df9's isolation, which defines confinement in force and so the 'unconfined' qualifier, lists only the core, the record, the contract and its checks, the ledgers, the principal channel and the credentials. ds10 keeps the wider list. So the label definition and the design disagree on when 'unconfined' applies.",
+    "repair": "Align df9's isolation with ds10: add anchors and every trusted-base part running on the machine."
+   },
+   {
+    "kind": "premise-lost",
+    "ids": [
+     "pr19",
+     "de16",
+     "ds11",
+     "sr19"
+    ],
+    "severity": "medium",
+    "problem": "pr19 ('Products that embed the core, and clients of its daemon, upgrade on their own schedules') was the dep of DESIGN de16. The map's reason ('no theorem used it') ignores that. The compatibility-window requirements (W1-W23 in ds11's spec list, sr19) now have only a 'Basis' note in a spec row, with no ledger premise behind them.",
+    "repair": "Keep pr19 as a v9 premise, cited by ds11, or drop W1-W23 from the ledger's spec links and mark them spec-only."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def12",
+     "pr01",
+     "pm1"
+    ],
+    "severity": "low",
+    "problem": "The map says 'token-budget cap detail kept in pm1 falsifier', but pm1's falsifier (a) reads only 'correct work at fixed wall-clock time does not improve'. The v8 qualifier 'best over the stated token budgets' is gone, and pm1 does not cite df11.",
+    "repair": "Restore 'best over the stated, dated token budgets' in pm1's falsifier (a), or add df11 as a dep."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "th21",
+     "tm5"
+    ],
+    "severity": "low",
+    "problem": "v8 th21: 'a stalled agent is ended or parked within a bound'. tm5 bounds only runs that cannot advance and waits, so a stalled agent inside an advancing run has no stated bound.",
+    "repair": "Add 'a stalled agent is ended or parked within a bound' to tm5."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def05",
+     "df4",
+     "sr12"
+    ],
+    "severity": "low",
+    "problem": "v8 judge definition: 'its model may be the worker's'. This is absent from df4 and sr12.",
+    "repair": "Add it to df4 or sr12."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "de03",
+     "ds3"
+    ],
+    "severity": "low",
+    "problem": "v8 de03 status: 'until V4 is amended, the built label 'verified' claims more than def10 allows (ax03)'. ds3's status lists missing qualifiers but no longer flags the built over-claim, unlike ds5 and ds7, which still flag theirs.",
+    "repair": "Add to ds3's status: 'built label verified over-claims against va3 until V4 is amended'."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "de25",
+     "ds7",
+     "sr06"
+    ],
+    "severity": "low",
+    "problem": "v8: 'At a bound the affected runs park until acknowledged' (all affected runs, including those parked by the account bound). ds7 says only 'at the bound the run parks'.",
+    "repair": "Write 'the affected runs park until the principal acknowledges' in ds7 or sr06."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def20",
+     "df13"
+    ],
+    "severity": "low",
+    "problem": "The v8 rule 'Arguments name the th12 term moved and cite only their deps' was replaced by permission to use tm12's terms without citing tm12. The 'cite only their deps' constraint on scaling arguments is gone.",
+    "repair": "Restore 'scaling arguments cite only their deps (tm12's terms excepted)'."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "th05",
+     "tm4"
+    ],
+    "severity": "low",
+    "problem": "v8 kept a check's 'definition, invocation and verdict record' out of the worker's reach. v9 writes 'definition, environment and verdict', so invocation (when and how the check runs) is no longer named, though ds3 says 'run by the harness'.",
+    "repair": "Add 'invocation' back to tm4."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "ds2",
+     "va8",
+     "def15"
+    ],
+    "severity": "low",
+    "problem": "va8 fills the unobserved-commitment allowance and the default mark, but ds2 lists only spend/time dimensions and attention. Also, v8's 'a limit copied from [a profile] names that person and the digest' is only implicit in df3 and va8's 'recorded as filled'.",
+    "repair": "Make ds2's list match va8's and say a profile-filled value records the profile's setter and digest."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "pr11c",
+     "pm10"
+    ],
+    "severity": "low",
+    "problem": "pr11c's comparison was 'per unit of work it governs' and measured on mutants not produced by the drafter. pm10 drops both qualifiers.",
+    "repair": "Restore 'per unit of work it governs' and 'measured as in df10'."
+   }
+  ],
+  "checked": [
+   "def01",
+   "def19a",
+   "def02",
+   "def03",
+   "def04",
+   "def07",
+   "def19",
+   "def07a",
+   "def05",
+   "def13",
+   "def06",
+   "def06a",
+   "def15",
+   "def14",
+   "def14a",
+   "def25a",
+   "def08",
+   "def18",
+   "def12a",
+   "def09",
+   "def10",
+   "def10a",
+   "def29a",
+   "def21b",
+   "def17",
+   "def16",
+   "def11",
+   "def12",
+   "def20",
+   "ax01",
+   "ax08",
+   "ax02",
+   "ax03",
+   "ax04",
+   "ax04a",
+   "ax05",
+   "ax06",
+   "pr17",
+   "ax07",
+   "ax09",
+   "pr01",
+   "pr18",
+   "pr02a",
+   "pr02c",
+   "pr02b",
+   "pr13",
+   "pr03a",
+   "pr03b",
+   "pr04",
+   "pr05",
+   "pr10",
+   "pr06",
+   "pr07",
+   "pr08",
+   "pr16",
+   "pr09",
+   "pr11a",
+   "pr11b",
+   "pr11c",
+   "pr15",
+   "pr14",
+   "pr12",
+   "pr19",
+   "th02",
+   "th19",
+   "th13",
+   "th16",
+   "th03",
+   "th20",
+   "th29c",
+   "th04",
+   "th17",
+   "th18",
+   "th05",
+   "th24c",
+   "th25c",
+   "th14",
+   "th06",
+   "th07",
+   "th08",
+   "th26c",
+   "th27c",
+   "th28c",
+   "th09",
+   "th10",
+   "th23",
+   "th11",
+   "th12",
+   "th15",
+   "th21",
+   "de01",
+   "de22",
+   "de31d",
+   "de33d",
+   "de28",
+   "de03",
+   "de05",
+   "de30",
+   "de04",
+   "de10",
+   "de11",
+   "de19",
+   "de29b",
+   "de06",
+   "de07",
+   "de09",
+   "de25",
+   "de23",
+   "de31a",
+   "de08",
+   "de12",
+   "de20",
+   "de21",
+   "de15",
+   "de16",
+   "de24",
+   "de14",
+   "de27",
+   "de13",
+   "de17",
+   "de18",
+   "pc01",
+   "pc02",
+   "pc03",
+   "pc05"
+  ],
+  "summary": "I checked all 125 v8 statements. Nearly everything is at its stated destination, and the deliberate changes (no clocks in the once-guarantee, the shipped default, grants bounding decided effects only, k folded into h, no SUPERLINEAR labels) are consistent with each other. There are no high findings. Six are medium: (1) def11's caveat that M tracks attention only as far as time per decision is bounded left the ledger; (2) va8 doesn't fill held-out return, notice or summary-size bounds when the principal leaves them unset; (3) the per-account attention and unobserved-commitment ledgers lost their fenced-ledger derivation (v8 th20), so ds7 and sr06 are unsupported there; (4) tm6's bound on demands now appears to rest on the pm1 trend, and the fatigue and size-packing arguments are gone; (5) df9's isolation is narrower than ds10's, so the 'unconfined' label and the design disagree; (6) pr19 still supports a design's compatibility requirements but now exists only as a spec-row note. The low findings are wording or detail losses: pm1's falsifier lost the token-budget qualifier the map says it kept, the stalled-agent bound, judge model reuse, a status note on the built over-claim, 'park until acknowledged', the scaling-citation rule, 'invocation', mismatched default lists in ds2, and pm10's qualifiers."
+ }
+}

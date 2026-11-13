@@ -1,0 +1,413 @@
+{
+ "A": {
+  "findings": [
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm12"
+    ],
+    "severity": "medium",
+    "problem": "The text of tm12 says 'M > 1 exactly when h + a1 < (1 - rho) S_G + a0' with no condition attached. The derivation only gets there under assumptions it makes itself in steps 2 and 4: q and S_N are equal in both arms, and the same structural incidents occur in both arms (S_G is counted unbounded in D0 and as rho S_G in D1). D0 - D1 reduces to the stated inequality only if both hold. If the guarantees change q (for example, limits stop runs early and cause more competence-failure decisions), change S_N, or change how many incidents happen, the 'exactly when' fails. The theorem text drops a condition its proof depends on.",
+    "repair": "Put the condition into tm12's text: 'with q, S_N and the incidence of each structural class taken equal in both arms (measured, ds13), M > 1 exactly when ...'. Or state these as a premise with a falsifier and add it to deps."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds13",
+     "tm12"
+    ],
+    "severity": "medium",
+    "problem": "ds13 says every term of M and pm13's condition are measured per account from the record. tm12, its dependency, defines D0 and S_G against a counterfactual arm without the guarantees. A run under the guarantees records bounded incidents. For classes the guarantees bound, it records no unbounded incident of the same class unless the trusted base is breached; 'unbounded failures found later' are mostly S_N. So rho_k and S_G (counted unbounded) cannot be estimated from these records alone. a0 also needs an arm without the report. ds13's deps contain no statement that the counterfactual terms can be observed.",
+    "repair": "Require a comparison arm in ds13: matched runs with a given guarantee disabled or simulated, or a stated estimator for the unbounded cost per class. Alternatively state as a premise that unbounded cost per class can be estimated from incidents found later, with a falsifier."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds6",
+     "tm7",
+     "tm8"
+    ],
+    "severity": "medium",
+    "problem": "ds6 says a stop 'tears down the billed resources it tracks'. None of its deps requires this. tm7 says a stop allows no new effect in the subtree and ends the subtree's agents; it says nothing about ending consequences that keep billing. tm8 and tm2 only reserve worst cases ahead of time. A teardown is also an effect issued after the stop, which tm7's 'allows no new effect in the subtree' does not provide for. The premise that the principal's stop means 'end the cost it causes' is not in deps; va1 would carry it but is missing.",
+    "repair": "Add va1, and a statement (in tm7 or tm8) that a stop ends billed resources through their declared teardown, and that the harness may take that teardown effect after a stop. Or reduce ds6 to listing open billed resources with their rate."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds7",
+     "tm6"
+    ],
+    "severity": "medium",
+    "problem": "ds7 requires an attention allowance 'per run and per account'. tm6 derives a bound on demands per run only. Nothing in ds7's deps justifies an account-level attention bound. The needed premise is that the principal's hours are one resource shared across all runs (pm5, with va1); pm5 is not in ds7's deps, and pm9 does not list attention among shared resources.",
+    "repair": "Add pm5 and va1 to ds7's deps. Better, extend tm6 to state that the principal's attention bounds demands across all runs of an account, citing pm5."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "tm4",
+     "pm9"
+    ],
+    "severity": "medium",
+    "problem": "tm4 step 5 bounds held-out returns cumulatively per check digest on the account ledger. It argues this from 'a check is reused across runs by the principal' and 'runs of an account share stores and models (pm9)'. No statement in the ledger says checks are reused across runs. pm9 lists money, rate limits, quotas and machines, not stores or models through which one worker's learning reaches a later worker.",
+    "repair": "Write the reuse as a possibility, e.g. 'the principal may reuse a check digest across runs', which is enough for a worst-case bound. Extend pm9, or add a premise, to cover shared stores and models, with a falsifier."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "tm4",
+     "df3"
+    ],
+    "severity": "low",
+    "problem": "Step 2 treats a check as a term of the contract, so that a worker editing it would relax a term (va2). Checks are made contract terms in df3, which is neither in tm4's deps nor reachable through them (tm1 and tm2 do not depend on df3).",
+    "repair": "Add df3 to tm4's deps."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "tm6",
+     "df5"
+    ],
+    "severity": "low",
+    "problem": "tm6 bounds demands, summary size and unobserved commitment 'as filled under va8'. These are allowances only by df5 (attention, unobserved commitment), and df5 is not in tm6's deps or reachable through them.",
+    "repair": "Add df5 to tm6's deps."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "tm5",
+     "va8"
+    ],
+    "severity": "low",
+    "problem": "tm5 carves out a park 'awaiting the principal under declared-unlimited time'. That a time limit can be declared unlimited, though never unlimited by omission, comes from va8 (and from ds2, downstream). va8 is not in tm5's deps; tm2 only says every dimension has a value.",
+    "repair": "Add va8 to tm5's deps."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm12",
+     "df11"
+    ],
+    "severity": "low",
+    "problem": "Step 6 gets a0, a1 >= 1 'since accepting a result is a decision (df11)'. df11 defines a decision as an act on the principal channel. No statement in deps says that accepting a report is such an act. df12 mentions acceptance but is not in deps, and df3 does not list acceptance.",
+    "repair": "Add acceptance of a report to df3's list of principal-channel acts (or to df11), and cite that definition."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm8"
+    ],
+    "severity": "low",
+    "problem": "The text sets the irreversible allowance 'per class', and step 4 says 'only effects that move money or bill over time have a value to cap'. The derivation does not support the per-class split. The 'only' claim is asserted, not derived from pm7: pm7's examples include deletions and data sent out, which carry value that no cap measures.",
+    "repair": "Derive or drop 'per class'. Replace the 'only' claim with a stated choice: 'a value cap applies where a declared monetary worst case exists'."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds3"
+    ],
+    "severity": "low",
+    "problem": "ds3 requires a reviewer model to review the run's process for gaming, and a flagged process to qualify the label. df8 defines the qualifier, but no dependency demands the review itself: tm3 and tm4 cover only checks and verdicts. It is a mechanism choice whose basis (va1: a mechanism is one sufficient choice) is not in deps.",
+    "repair": "Add va1 and state the review as one sufficient measured mechanism against pm3. Or move the process review into a PRACTICE statement."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "ds5",
+     "df4"
+    ],
+    "severity": "low",
+    "problem": "ds5 judges loop conditions 'only on evidence from the current work state' and keeps autoresearch improvements as the kept work state. Work state, and 'last kept' in autoresearch, are defined in df4, which is not reachable through ds5's deps (tm2, tm3, tm7, tm9, tm10, va4).",
+    "repair": "Add df4 to ds5's deps."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "ds5",
+     "va6"
+    ],
+    "severity": "low",
+    "problem": "Citation hygiene: ds5's status field cites va6 ('against va6'), and va6 is not in ds5's deps. It is reachable only through tm10, and it is an axiom, not a definition.",
+    "repair": "Add va6 to ds5's deps, or cite tm10 instead."
+   }
+  ],
+  "checked": [
+   "tm1",
+   "tm2",
+   "tm3",
+   "tm4",
+   "tm5",
+   "tm6",
+   "tm7",
+   "tm8",
+   "tm9",
+   "tm10",
+   "tm11",
+   "tm12",
+   "ds1",
+   "ds2",
+   "ds3",
+   "ds4",
+   "ds5",
+   "ds6",
+   "ds7",
+   "ds8",
+   "ds9",
+   "ds10",
+   "ds11",
+   "ds12",
+   "ds13"
+  ],
+  "summary": "I checked every THEOREM (tm1–tm12) and every DESIGN (ds1–ds13) in v9. tm1, tm2, tm3, tm7, tm9, tm10 and tm11 follow from their listed deps, and every id they cite is in deps.\n\n**tm12's algebra is correct:**\n- D0 − D1 reduces to the stated condition for M > 1.\n- In dM/dc, the coefficient of S_G′ is D1 − rho·D0, which is positive exactly when M < 1/rho.\n\n**Medium findings (5):**\n- **tm12:** the text says \"exactly when\" but drops conditions the proof needs: q, S_N and the number of incidents equal in both arms.\n- **ds13:** measures rho, S_G (counted unbounded) and a0 from runs that have the guarantees on. But tm12 defines these against an arm without them, and nothing in deps says that arm can be observed.\n- **ds6:** tearing down billed resources at a stop is not required by tm7 or tm8, and va1 is not in deps. The teardown is also a new effect after the stop, which tm7 does not provide for.\n- **ds7:** the per-account attention allowance needs pm5 and va1 in deps; tm6 only bounds demands per run.\n- **tm4:** the cumulative per-digest bound on held-out returns rests on two things the ledger does not state: that checks are reused across runs, and that runs share stores and models (pm9 lists neither).\n\n**Low findings (8):**\n- Missing dependencies:\n  - tm4 needs df3 (checks as contract terms).\n  - tm6 needs df5 (attention and commitment allowances).\n  - tm5 needs va8 (a time limit can be declared unlimited).\n  - ds5 needs df4 (work state).\n- tm12's step a0, a1 ≥ 1 assumes accepting a report is a principal-channel decision, which no definition says.\n- tm8's \"per class\" allowance and its claim that \"only effects that move money or bill over time have a value to cap\" are asserted, not derived.\n- ds3's reviewer-model process review is a mechanism choice that no dependency asks for.\n- ds5's status cites va6, which is not in its deps.\n\nNo theorem or design rests on a premise that is missing from the ledger entirely, so there are no high findings."
+ },
+ "B": {
+  "findings": [
+   {
+    "kind": "content-lost",
+    "ids": [
+     "th21",
+     "tm5",
+     "ds7",
+     "sr04"
+    ],
+    "severity": "medium",
+    "problem": "v8 th21 guarantees that \"a stalled agent is ended or parked within a bound\". tm5 covers waits that have exits, deadlock, and runs that cannot advance. ds7 says only \"Liveness as in tm5\", and sr04 is about parks. A single agent that hangs or loops while the run as a whole is still advancing therefore has no bound in v9.",
+    "repair": "Add to tm5: \"a stalled agent is ended or parked within a bound.\" Derive it from step 1 (it holds reservations and uses up the deadline unseen)."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "de13",
+     "ds7",
+     "tm5",
+     "sr20"
+    ],
+    "severity": "medium",
+    "problem": "The map says \"no deadlock or starvation kept in ds7\". ds7 and tm5 keep only deadlock. Starvation, \"lost or duplicated messages\" and \"priority comes from what ancestors allotted\" survive only in spec row sr20. No v9 theorem derives freedom from starvation or the message guarantees, so sr20 rests on no ledger statement for those parts.",
+    "repair": "Extend tm5 (or tm11) to say: \"agents sharing limits cannot deadlock or starve; no message between agents is lost or duplicated.\" Add a derivation step from pm9/tm2, and have ds7 state it."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "de07",
+     "ds6",
+     "sr10"
+    ],
+    "severity": "medium",
+    "problem": "v8 de07: \"At a stop or the run's end the harness ends every process the run started that it can track ... What remains open ... is listed as a lower bound on its cost.\" ds6 applies this to a stop only. sr10 covers billed-resource teardown at the end, but nothing in v9 requires tracked processes to be ended, or open items to be listed, when a run ends normally.",
+    "repair": "In ds6, say \"At a stop or at the run's end\" for ending tracked processes, teardown and the lower-bound listing of what stays open."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def21b",
+     "df9",
+     "pm11",
+     "sr18"
+    ],
+    "severity": "low",
+    "problem": "v9 no longer defines an escape: \"a breach of what de20 confines (reads, writes or sends beyond grants) or of de21's isolation, in a class on the escape-class list that the trusted base publishes, dated and versioned\". pm11 and df9 (\"known escape\") still use the term. The rule that \"the escape rate per mechanism and version is a measured property\" also survives only as a remark in pm11's scaling argument.",
+    "repair": "Add the escape definition to df9, including that the list is published, dated and versioned per mechanism and version. State that the escape rate per mechanism and version is measured (in df9 or sr18)."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "pr11a",
+     "pm10"
+    ],
+    "severity": "low",
+    "problem": "pr11a's clause \"given a fixed binding of the proven term to the deliverable, a proven law is confirmed without reading the code\" is missing from pm10. That clause was the empirical basis for the claim that law checks save acceptance attention.",
+    "repair": "Restore the clause in pm10, or note that tm4 and df10 carry the binding condition."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "pr01",
+     "pm1"
+    ],
+    "severity": "low",
+    "problem": "The map says the token-budget cap detail is \"kept in pm1 falsifier\". It is not there: pm1(a) reads \"correct work at fixed wall-clock time does not improve\" and drops \"best over the stated token budgets\". The cap survives only in df11.",
+    "repair": "Add \"best over the stated token budgets\" to pm1 falsifier (a)."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "th20",
+     "sr07",
+     "tm2"
+    ],
+    "severity": "low",
+    "problem": "sr07 keeps \"a reservation above a run is valued at that ledger's own table and currency with the conversion recorded\". v8 derived this in th20 step 3 (a reservation summed at another ledger's table could break that ledger's bound unrecorded). No v9 derivation supports it: tm2 does not mention price tables.",
+    "repair": "Add a clause to tm2's derivation: each ledger values reservations at its own price table, or its bound fails silently."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def09",
+     "df8"
+    ],
+    "severity": "low",
+    "problem": "The witnessed form of a proof observation (\"proof P checked law L by checker V\") is gone. df8 keeps only \"a check's verdict on a digest\", so the checker identity is no longer listed as part of the witnessed fact for law checks.",
+    "repair": "Add to df8 that, for a proof, the law and the checker with its version are recorded as witnessed."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def05",
+     "df4"
+    ],
+    "severity": "low",
+    "problem": "\"Goal: the principal's statement of the work wanted\" is no longer defined, although df3, df4 and va4 use the term.",
+    "repair": "Add the definition of goal to df3 or df4."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "def20",
+     "df13"
+    ],
+    "severity": "low",
+    "problem": "v8 required that scaling \"Arguments name the th12 term moved and cite only their deps\". df13 relaxes this to \"use tm12's terms without listing tm12 as a dependency\". The cite-only-deps discipline was dropped, and this change is not among the announced ones.",
+    "repair": "Restore \"scaling arguments cite only their deps (tm12's symbols excepted)\" in df13."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "th15",
+     "de14",
+     "ds12"
+    ],
+    "severity": "low",
+    "problem": "The objection is now \"recorded verbatim with its author\" but no longer \"when made\", and the summary counts objections without the v8 \"per type\". Without \"when made\", an objection could be recorded late.",
+    "repair": "In ds12, restore \"when made\" and \"counted per type\"."
+   }
+  ],
+  "checked": [
+   "def01",
+   "def19a",
+   "def02",
+   "def03",
+   "def04",
+   "def07",
+   "def19",
+   "def07a",
+   "def05",
+   "def13",
+   "def06",
+   "def06a",
+   "def15",
+   "def14",
+   "def14a",
+   "def25a",
+   "def08",
+   "def18",
+   "def12a",
+   "def09",
+   "def10",
+   "def10a",
+   "def29a",
+   "def21b",
+   "def17",
+   "def16",
+   "def11",
+   "def12",
+   "def20",
+   "ax01",
+   "ax08",
+   "ax02",
+   "ax03",
+   "ax04",
+   "ax04a",
+   "ax05",
+   "ax06",
+   "pr17",
+   "ax07",
+   "ax09",
+   "pr01",
+   "pr18",
+   "pr02a",
+   "pr02c",
+   "pr02b",
+   "pr13",
+   "pr03a",
+   "pr03b",
+   "pr04",
+   "pr05",
+   "pr10",
+   "pr06",
+   "pr07",
+   "pr08",
+   "pr16",
+   "pr09",
+   "pr11a",
+   "pr11b",
+   "pr11c",
+   "pr15",
+   "pr14",
+   "pr12",
+   "pr19",
+   "th02",
+   "th19",
+   "th13",
+   "th16",
+   "th03",
+   "th20",
+   "th29c",
+   "th04",
+   "th17",
+   "th18",
+   "th05",
+   "th24c",
+   "th25c",
+   "th14",
+   "th06",
+   "th07",
+   "th08",
+   "th26c",
+   "th27c",
+   "th28c",
+   "th09",
+   "th10",
+   "th23",
+   "th11",
+   "th12",
+   "th15",
+   "th21",
+   "de01",
+   "de22",
+   "de31d",
+   "de33d",
+   "de28",
+   "de03",
+   "de05",
+   "de30",
+   "de04",
+   "de10",
+   "de11",
+   "de19",
+   "de29b",
+   "de06",
+   "de07",
+   "de09",
+   "de25",
+   "de23",
+   "de31a",
+   "de08",
+   "de12",
+   "de20",
+   "de21",
+   "de15",
+   "de16",
+   "de24",
+   "de14",
+   "de27",
+   "de13",
+   "de17",
+   "de18",
+   "pc01",
+   "pc02",
+   "pc03",
+   "pc05"
+  ],
+  "summary": "I checked all 125 v8 statements against the map. Most land where the map says. I found no high-severity loss. The intended changes are applied consistently and create no inconsistency: the shipped default (va8, df5, ds2, ds9), the clock-free once-guarantee (tm10, va6, sr01, sr33, tm2's release rule), grants before confinement bounding decided effects only (tm7), k folded into h (tm12, pm13), and the unmeasured bet.\n\nThree medium findings, each a guarantee that is missing or weaker in v9:\n- **th21:** a stalled agent no longer has to be ended or parked within a bound.\n- **de13:** freedom from starvation and from lost or duplicated messages now lives only in spec row sr20, with no v9 theorem behind it. The map's note that ds7 keeps starvation is wrong.\n- **de07:** ending tracked processes, and listing what stays open, now happen only at a stop, not at a normal end of the run.\n\nLow findings:\n- The definition of an escape is gone, though pm11 and df9 still use the term.\n- pr11a's clause that a proven law with a fixed binding is confirmed without reading the code is missing from pm10.\n- The map's note that the token-budget cap is kept in pm1's falsifier is wrong; it survives only in df11.\n- The rule that a reservation is valued at its ledger's own price table (sr07) no longer has a derivation in tm2.\n- df8 no longer records the law and checker as part of a proof's witnessed fact.\n- \"Goal\" is used but not defined.\n- df13 drops, without announcement, the rule that scaling arguments cite only their deps.\n- ds12 drops \"when made\" and \"per type\" for objections.\n\nI found no premise-lost cases. Every merged premise reaches its v9 consumers through pm1–pm15 or va5."
+ }
+}

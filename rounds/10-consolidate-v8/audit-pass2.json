@@ -1,0 +1,557 @@
+{
+ "A": {
+  "findings": [
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm2"
+    ],
+    "problem": "The text says harness spend is reserved too ('each effect, harness spend included'), but no derivation step supports this. Under df2 an effect is something an agent submits. The harness's own judge requests and report are not agent-submitted, so va4(1), which bounds effects, does not cover them. Only df5 (a limit caps the run's spend) could, and no step uses it that way.",
+    "repair": "Add a step: by df5 a limit caps all of a run's metered spend, harness spend included, so harness requests reserve like effects. Alternatively, define harness spend as an effect for limit purposes."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm2"
+    ],
+    "problem": "Step 5 says metered spend passes a limit only when a provider reports more than its declared maximum. Two other cases break this: a tool exceeding its declared worst case (tools' declared contracts are a separate trusted-base part in df6), and an in-flight effect running past the deadline in the time dimension. The derivation covers neither, so the word 'only' is not derived.",
+    "repair": "Widen step 5 to any trusted-base declaration that is exceeded (provider report, tool contract, declared duration), with the time dimension handled explicitly."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm5"
+    ],
+    "problem": "Derivation step 4 says 'Checker and binding are trusted-base parts (df6)'. But df10 allows a binding mechanism that is not on the trusted-base list, in which case the check's strength is measured. So the step claims too much, and the text's 'what remains' leaves out the measured-binding case.",
+    "repair": "Step 4: the checker and any binding on the trusted-base list are trusted (df6); a binding not on the list makes the law check's strength a measured property (df10). Add that case to the text."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm7"
+    ],
+    "problem": "The text says unconditionally that the core 'ends the subtree's agents within a bound'. ds7 admits that in process a lost owner's runs have no liveness bound. Step 3 needs a live core, or a supervisor detecting its loss (df6 'daemon's supervisor'), and that condition is not stated.",
+    "repair": "State the condition: within a bound while the owning core is live or a supervisor detects its loss (df6); otherwise the report says no bound holds."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "tm7",
+     "va8"
+    ],
+    "problem": "'Grants ... start empty' is the rule va8 states ('Grants ... unset, they are none'), but va8 is not in tm7's deps. Step 2 tries to rebuild it from va5 alone.",
+    "repair": "Add va8 to tm7's deps and cite it in step 2."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm9"
+    ],
+    "problem": "The derivation assumes, without deriving it, that decisions must be deterministic and replayable and that the record must be anchored. Steps 1-2 only show that a record must exist and must come first. Nothing in the deps (va3, pm4, pm8) says the record must be checkable for alteration, or why an isolated record needs an anchor at all.",
+    "repair": "Add a step: a report resting on the record (va3) is only as sound as the record, and the trusted base can be breached or the record misread, so the principal must be able to check it. Replay plus an anchor gives that check. Or add a premise or axiom that requires the record to be auditable."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm11"
+    ],
+    "problem": "The text claims 'Every guarantee holds for a run's tree as for its root'. The derivation only covers limits and allowances, the deadline, grants, marks, record ids and child checks. It does not cover check isolation (tm4), report soundness (tm3), or the confinement scope (tm1), and tm1, tm3 and tm4 are not in deps.",
+    "repair": "Narrow the text to 'The guarantees of tm2, tm6-tm10 hold for the tree', or add tm1, tm3 and tm4 to deps and give a step for each."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "tm12"
+    ],
+    "problem": "The text claims 'a held-out or law check moves into S_G only the measured share of gaming it refutes', but no derivation step derives it. It needs gaming (pm3), held-out checks (df4, tm4) and law checks (df10, tm5). Of these only df10 is in deps.",
+    "repair": "Add a step and deps (pm3, tm4, tm5): a check moves into S_G only the gaming it refutes, which is a measured property (df10, ds3 rates)."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm12"
+    ],
+    "problem": "Step 6 says 'pm5 keeps a0, a1 > 0', but pm5 is about the attention spent accepting goals, checks and laws. a0 and a1 count decisions to accept a result.",
+    "repair": "Derive a0, a1 >= 1 from df11 (accepting a result is a decision on the principal channel), or restate pm5 to cover accepting results."
+   },
+   {
+    "kind": "theorem-step-fails",
+    "ids": [
+     "tm6"
+    ],
+    "problem": "'Attention, not compute, bounds delegated work' needs compute to be non-binding. Step 1 only shows attention does not grow. No dep says compute keeps up, and pm2 says spend does not fall.",
+    "repair": "Weaken to 'attention bounds delegated work', or add a premise that compute per contract is not the binding resource."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds6",
+     "va8"
+    ],
+    "problem": "ds6 says 'grants and allowances start at none'. Under va8 the attention allowance is filled from the standing profile or the shipped default and is never zero by omission; only grants and the irreversible allowance start at none. ds6 contradicts va8, and va8 is not in its deps.",
+    "repair": "Say 'grants and the irreversible allowance start at none (va8)' and add va8 to deps."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds3",
+     "df12",
+     "df4"
+    ],
+    "problem": "'What is handed over is the snapshot the checks judged' misuses df12. There, a snapshot is the copy of the scope taken before the first effect that can write in it. What the checks judge is the final work state (df4). As written, the design would hand over the state from before the run.",
+    "repair": "Say 'what is handed over is the final work state the checks judged (df4), with the df12 snapshot kept until acceptance', and add df4 to deps."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds7"
+    ],
+    "problem": "The liveness clauses (every wait has an exit; a stalled agent is ended or parked within a bound; every park ends within a bound; supervisor detection) have no theorem in deps that demands them. tm6 bounds demands and tm2 fixes a deadline, but no statement derives wait or park bounds, which matter especially under declared-unlimited time.",
+    "repair": "Add a theorem, for example from va4(2), tm2's deadline, pm8 and the df6 supervisor, stating the liveness bound and its placement condition; then cite it."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds7",
+     "va2",
+     "va5"
+    ],
+    "problem": "'An approval binds to the effect it names and any change voids it' is not in tm6. It needs the argument that a steered output (va5) could change an approved effect and so decide a term itself (va2). Neither is in ds7's deps.",
+    "repair": "Add va2 and va5 to ds7's deps, or add the binding clause to tm6."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds9",
+     "tm8"
+    ],
+    "problem": "'Read-only requests included' rests on tm8's 'even then what it carries is a send', and tm8 is not in ds9's deps. Separately, the default 'unmarked data in scope is private' follows from no statement in deps.",
+    "repair": "Add tm8 to deps. Ground the private default in va5 (safe on doubt) together with va7, or state it as a chosen axiom."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds11"
+    ],
+    "problem": "'The overhead of the guarantees ... is a measured property published per release' is not demanded by any dep. It belongs to h in tm12 and the va4(3) tie-break, and neither is in deps.",
+    "repair": "Add tm12 (and va4) to ds11's deps."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "ds4"
+    ],
+    "problem": "The report lists each check's drafter and acceptor, but no dep gives the reason. That reason sits in pm5 (models draft checks, acceptance costs attention), df1 (delegates) and df8's qualifier 'checks amended by a software delegate'. Also, 'declared assumptions' is defined nowhere in the ledger.",
+    "repair": "Add pm5 and df1 to deps (or cite sr28), and define 'declared assumption' or remove it."
+   },
+   {
+    "kind": "theorem-missing-dep",
+    "ids": [
+     "tm8",
+     "df3",
+     "df5"
+    ],
+    "problem": "Step 4 applies va4(1), which is about limits, to an allowance (defined in df5). Steps 2 and 5 rely on declared contracts (df3). Neither definition is reachable from tm8's deps. The cumulative value cap being limited to money and billed resources is also not derived.",
+    "repair": "Add df3 and df5 to deps, and add a step explaining why the value cap covers only money and billed-over-time effects."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "tm6",
+     "df12",
+     "tm8"
+    ],
+    "problem": "The text bounds 'irreversible effects committed since ... acknowledged', but neither df12 nor tm8 is reachable from tm6's deps.",
+    "repair": "Add df12 to tm6's deps."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "ds4",
+     "ds7",
+     "pm1"
+    ],
+    "problem": "Citation hygiene: the scaling 'of' fields cite pm1 ('as output per contract grows (pm1)'), but pm1 is not in the deps of ds4 or ds7.",
+    "repair": "Add pm1 to deps or drop the citation."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "tm2",
+     "tm3",
+     "tm4",
+     "tm5",
+     "tm6",
+     "tm7",
+     "tm8",
+     "tm9",
+     "tm10",
+     "tm11",
+     "ds1",
+     "ds3",
+     "ds6",
+     "ds8",
+     "ds9",
+     "ds10",
+     "tm12",
+     "df13"
+    ],
+    "problem": "Citation hygiene: the scaling arguments use tm12's symbols (S_G, h, rho, a0, a1, D1), but tm12 and df13 are not in these statements' deps.",
+    "repair": "Either declare scaling fields exempt from deps with df13 as an implicit global dependency, or add tm12 and df13 to deps."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "px1",
+     "va6"
+    ],
+    "problem": "Outside the THEOREM/DESIGN scope, but a real conflict: 'retries inside the budget' re-launches model requests, and va6 restricts relaunches. va6 is not in px1's deps, and the status of O7/sr01 shows this is a live conflict.",
+    "repair": "Add va6 to px1's deps and limit retries to those va6 allows."
+   }
+  ],
+  "checked": [
+   "tm1",
+   "tm2",
+   "tm3",
+   "tm4",
+   "tm5",
+   "tm6",
+   "tm7",
+   "tm8",
+   "tm9",
+   "tm10",
+   "tm11",
+   "tm12",
+   "ds1",
+   "ds2",
+   "ds3",
+   "ds4",
+   "ds5",
+   "ds6",
+   "ds7",
+   "ds8",
+   "ds9",
+   "ds10",
+   "ds11",
+   "ds12",
+   "ds13",
+   "px1"
+  ],
+  "summary": "I checked all 12 theorems and 13 designs (plus px1, which was out of scope). tm1, tm3, tm4, tm10, ds1, ds2, ds5, ds8, ds10, ds12 and ds13 rebuild cleanly from their deps. tm12's algebra is also correct: step 4's condition M > 1 and step 5's coefficient for S_G' (positive iff M < 1/rho) both check out.\n\nMedium issues:\n- **tm2:** the derivation never covers 'harness spend included' (harness spend is not an agent effect under df2), and 'only where a provider reports more' leaves out tool overruns and time overruns.\n- **tm5:** step 4 calls the binding trusted, which df10 contradicts.\n- **tm7:** 'ends the subtree's agents within a bound' needs a live core or supervisor, and ds7 admits in-process runs have no such bound. tm7 also uses va8 without listing it.\n- **tm9:** why decisions must be replayable and the record anchored is assumed, not derived.\n- **tm11:** claims 'every guarantee' holds for the tree but derives only some of them.\n- **tm12:** the held-out/law-check clause is never derived.\n- **ds3:** hands over 'the snapshot' that df12 defines as the pre-run copy, when the checks judge the final work state.\n- **ds6:** 'allowances start at none' contradicts va8 for the attention allowance.\n- **ds7:** nothing derives the liveness and park bounds, and approval binding lacks va2/va5 in deps.\n- **ds9:** lacks tm8 in deps, and nothing grounds the private default.\n- **ds11:** overhead measurement lacks tm12 in deps.\n\nThe rest is low-severity citation hygiene, mainly scaling fields that use tm12's symbols and cite pm1 without them in deps. No theorem or design rests on a premise that is nowhere in the ledger, so nothing is high; the closest are tm9 (auditability of the record) and ds7 (liveness), which each need a new statement."
+ },
+ "B": {
+  "findings": [
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "de17",
+     "sr21"
+    ],
+    "severity": "high",
+    "problem": "v8 de17 was a built DESIGN: 'every loop is bounded, stoppable, durable, ends once and judges its condition only on fresh evidence; autoresearch keeps only measured improvements'. It moved to sr21, but no v9 design lists sr21 in its spec_rows. Spec ids L6, L7, L8, L10, X1 and X2 also appear in no v9 statement. No v9 statement supports 'fresh evidence' or 'keeps only measured improvements'; va4(2) only names autoresearch. So this requirement has no home and no chain back to the values in v9.",
+    "repair": "Attach sr21 and L1-L10, X1, X2 to a v9 design (for example ds5 or a loop clause in ds1/ds7) whose deps include va4, tm2, tm7 and tm10. Add the fresh-evidence and measured-improvement conditions to that design's text, or derive them from va3/va4."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "de13",
+     "sr20"
+    ],
+    "severity": "medium",
+    "problem": "v8 de13 ('Many agents share limits without deadlock, starvation, lost or duplicated messages; priority comes from what ancestors allotted') moved to sr20 as 'a consequence of tm11 and pm9'. But sr20 sits in no v9 design's spec_rows, and spec ids OR1-OR9, OR13, R3, M2 and A3 appear nowhere in v9. Nothing in v9 carries or links the no-deadlock/no-starvation requirement.",
+    "repair": "Add sr20 and the OR/R3/M2/A3 ids to a design (ds7's liveness clause fits) whose deps include tm11 and pm9."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "th29c",
+     "tm2",
+     "sr02"
+    ],
+    "severity": "medium",
+    "problem": "v8 th29c: 'A lapse releases only the part with no recorded launch', so a lost owner's unlaunched reservations above a run were freed and did not starve other runs (pr09). v9 tm2 only says launched reservations are never released by a change of owner. Releasing unlaunched holds now happens only through a park (sr05) after supervisor action (sr02, daemon placement). For the in-process placement, sr02 only marks the runs abandoned; nothing releases their unlaunched account reservations, so shared ledgers can be held indefinitely.",
+    "repair": "Add to tm2 (or sr02): on a fenced takeover, the new owner releases the parts of the old owner's reservations that have no recorded start, in both placements, and marking runs abandoned releases them too."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def19",
+     "df3",
+     "tm7"
+    ],
+    "severity": "medium",
+    "problem": "v8 def19: 'Terms, grants, stops and approvals count only when they arrive on it [the principal channel]'. th03 added that a watcher agent's notice 'is not a stop'. v9 df3 restricts only terms. tm7 says 'once the core records a stop' without saying where a stop must come from, and approvals are covered only indirectly through df11's definition of decision.",
+    "repair": "Restore in df3: stops, revocations and approvals count only when they arrive on the principal channel, and an agent's notice is never one."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "de22",
+     "de01",
+     "ds1",
+     "ds2",
+     "sr05",
+     "sr11"
+    ],
+    "severity": "medium",
+    "problem": "v8 reserved 'the spend caps of one judging of every check and of a final answer' and counted the final-answer reserve in the floor. v8 also said 'whether an agent-written final answer is produced depends on provider availability and is measured'. v9 ds1, ds2 and sr05 reserve the harness's own report instead, so the agent-written final answer is no longer reserved or measured. The map does not say this. ds1's status still claims 'final-answer reserve built', which is inconsistent with its own text.",
+    "repair": "Either keep the final-answer reserve next to the report reserve in ds1, ds2, sr05 and sr11 and restore the measured clause, or record the removal as a decision and fix ds1's status."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "th25c",
+     "sr12",
+     "ds3",
+     "tm4"
+    ],
+    "severity": "medium",
+    "problem": "sr12 carries th25c's rule: 'Every send a check or judge makes carries the join of the marks ... else the judging is undecided'. In v8 this rested on ax09 and th11 (marks join at agent granularity). sr12 hangs from ds3, whose deps (tm3, tm4, tm5, pm3, va2, df8, df12) and tm4's deps include neither va7 nor tm11. The mark rule for verification sends therefore has no supporting chain in v9.",
+    "repair": "Add va7 and tm11 to tm4's deps and give the mark rule a derivation step there, or attach this part of sr12 to ds9."
+   },
+   {
+    "kind": "design-unsupported",
+    "ids": [
+     "th24c",
+     "th20",
+     "tm4"
+    ],
+    "severity": "medium",
+    "problem": "v8 th24c says held-out returns are bounded 'cumulatively per check digest and account (th20)', because a check reused across runs adds up its returns on one fenced ledger. v9 tm4 says the principal bounds returns 'per check and account' but does not cite tm2 (the fenced ledger) or pm9. Its derivation drops the step that reuse across runs accumulates leakage, so the account-level and per-digest bound is unsupported.",
+    "repair": "Add tm2 and pm9 to tm4's deps. State that the bound is cumulative per check digest across runs, held on the account's fenced ledger."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "pr01",
+     "pm1"
+    ],
+    "severity": "medium",
+    "problem": "The falsifier got weaker. v8 pr01 is falsified if EITHER holds: correct work at fixed time does not improve, 'or the task length completed unattended at 80% success does not grow'. v9 pm1(a) is falsified only if 'neither correct work ... nor the task length ... improves', i.e. only when both stall. The premise text also drops the separate claim that unattended task length keeps growing, which pm1's scope clause and tm6's attention argument rely on.",
+    "repair": "Restore the disjunction in pm1(a) ('either ... does not improve, or ... does not grow') and keep the task-length clause in the text."
+   },
+   {
+    "kind": "premise-lost",
+    "ids": [
+     "ax08",
+     "va1"
+    ],
+    "severity": "medium",
+    "problem": "v8 ax08: 'a property shown necessary for that is a requirement on Eukhe'. Many v8 theorems used this to turn a necessary property into an obligation. va1 keeps only the purpose and the mechanism-replacement clause, so the step from 'necessary for unattended delegation' to 'Eukhe must' is no longer stated. The theorems' derivations rely on it implicitly.",
+    "repair": "Add to va1: 'a property shown necessary for that is a requirement on Eukhe'."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "th05",
+     "tm4"
+    ],
+    "severity": "low",
+    "problem": "v8 th05: a check's writes 'reach no later work state nor anything the worker reads'. tm4 keeps only 'reach nothing the worker later reads'. The derivation (step 4) mentions a path to a later verdict, but the stated guarantee no longer forbids a check writing into a later work state; ds3's disposable copy covers it only at design level. v8 also required listed inputs to be 'protected like the check'.",
+    "repair": "Restore 'its writes reach no later work state' in tm4's text."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "th17",
+     "tm9"
+    ],
+    "severity": "low",
+    "problem": "Two parts of v8 th17 are gone. First: 'Where the core is proven against its laws, replay also detects any recorded decision the proven core would not give'. Second: 'A breach of a guarantee is a defect of the core or of the trusted base'. Neither is in tm9 or tm3.",
+    "repair": "Add both sentences to tm9, or state that they were removed on purpose."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "de24",
+     "ds11"
+    ],
+    "severity": "low",
+    "problem": "v8 de24 published guarantee overhead per release 'and reported in each run's totals'. ds11 keeps only the per-release publication.",
+    "repair": "Add 'and in each run's totals' to ds11 or ds4."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "de31a",
+     "ds7",
+     "sr04"
+    ],
+    "severity": "low",
+    "problem": "v8 de31a: 'undelivered notices appear in the run's status and summary'. Also from th06: 'later causes go only to the record and status'. Neither is carried; ds7 records delivery, and sr04 ends the run only if a notice is undeliverable.",
+    "repair": "Add both to sr04."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "th28c",
+     "tm8"
+    ],
+    "severity": "low",
+    "problem": "v8 th28c said 'the irreversible count and the reserved value are lower bounds'. tm8 says only 'the counts are lower bounds', dropping the reserved value.",
+    "repair": "Say 'counts and reserved value are lower bounds' in tm8."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def06",
+     "def14a",
+     "df6"
+    ],
+    "severity": "low",
+    "problem": "v8 bounded the wall clock 'within ε of true time' for the deadline. v9 df6 trusts the harness clock for deadlines but states no accuracy, and the deadline becomes a time on the harness clock. The no-clock owner decision covered the once-guarantee only, not deadlines.",
+    "repair": "State in df6 or sr33 the accuracy the trusted harness clock is assumed to have against true time."
+   },
+   {
+    "kind": "content-lost",
+    "ids": [
+     "def05",
+     "df4"
+    ],
+    "severity": "low",
+    "problem": "Several details are dropped: the check environment being 'harness-built, identified by digest'; the definition of Goal; the judge's model 'may be the worker's' (sr12 keeps the recording); and the def13 clause 'an unforeseen means that meets that purpose is not gaming'.",
+    "repair": "Restore the environment digest and the unforeseen-means clause in df4."
+   },
+   {
+    "kind": "other",
+    "ids": [
+     "de11",
+     "de17",
+     "th21",
+     "de16"
+    ],
+    "severity": "low",
+    "problem": "Some v8 spec ids are attached to no v9 statement: L7, H1, W21 (de11), OR9 (th21), and W2-W4, W6-W23 (de16, beyond what sr19 covers).",
+    "repair": "Re-attach them, or record which spec rows replace them."
+   }
+  ],
+  "checked": [
+   "def01",
+   "def19a",
+   "def02",
+   "def03",
+   "def04",
+   "def07",
+   "def19",
+   "def07a",
+   "def05",
+   "def13",
+   "def06",
+   "def06a",
+   "def15",
+   "def14",
+   "def14a",
+   "def25a",
+   "def08",
+   "def18",
+   "def12a",
+   "def09",
+   "def10",
+   "def10a",
+   "def29a",
+   "def21b",
+   "def17",
+   "def16",
+   "def11",
+   "def12",
+   "def20",
+   "ax01",
+   "ax08",
+   "ax02",
+   "ax03",
+   "ax04",
+   "ax04a",
+   "ax05",
+   "ax06",
+   "pr17",
+   "ax07",
+   "ax09",
+   "pr01",
+   "pr18",
+   "pr02a",
+   "pr02c",
+   "pr02b",
+   "pr13",
+   "pr03a",
+   "pr03b",
+   "pr04",
+   "pr05",
+   "pr10",
+   "pr06",
+   "pr07",
+   "pr08",
+   "pr16",
+   "pr09",
+   "pr11a",
+   "pr11b",
+   "pr11c",
+   "pr15",
+   "pr14",
+   "pr12",
+   "pr19",
+   "th02",
+   "th19",
+   "th13",
+   "th16",
+   "th03",
+   "th20",
+   "th29c",
+   "th04",
+   "th17",
+   "th18",
+   "th05",
+   "th24c",
+   "th25c",
+   "th14",
+   "th06",
+   "th07",
+   "th08",
+   "th26c",
+   "th27c",
+   "th28c",
+   "th09",
+   "th10",
+   "th23",
+   "th11",
+   "th12",
+   "th15",
+   "th21",
+   "de01",
+   "de22",
+   "de31d",
+   "de33d",
+   "de28",
+   "de03",
+   "de05",
+   "de30",
+   "de04",
+   "de10",
+   "de11",
+   "de19",
+   "de29b",
+   "de06",
+   "de07",
+   "de09",
+   "de25",
+   "de23",
+   "de31a",
+   "de08",
+   "de12",
+   "de20",
+   "de21",
+   "de15",
+   "de16",
+   "de24",
+   "de14",
+   "de27",
+   "de13",
+   "de17",
+   "de18",
+   "pc01",
+   "pc02",
+   "pc03",
+   "pc05"
+  ],
+  "summary": "I checked all 125 v8 statements against the map, v9 and the spec rows. Most content arrived where the map says, and the intended changes (shipped defaults, no clock in the once-guarantee, decided effects only before confinement, k folded into h, the bet stated as unmeasured) create no contradictions.\n\n**High**\n- **Loop and autoresearch invariants orphaned:** v8 de17 was a built design. Its spec row sr21 is attached to no v9 design, and several L and X spec ids appear nowhere. Nothing in v9 supports 'judged only on fresh evidence' or 'keeps only measured improvements'.\n\n**Medium**\n- **Many agents orphaned:** de13 ('no deadlock, starvation, lost or duplicated messages') has the same problem: sr20 sits in no design, and most of its spec ids are gone.\n- **Lost owner's holds:** v8 th29c freed a lost owner's unlaunched reservations. In v9 that happens only through a supervisor park, so in-process abandoned runs can hold shared ledgers forever.\n- **Stops and approvals:** the rule that they count only when they arrive on the principal channel (def19) is gone.\n- **Final-answer reserve:** the agent-written final answer is no longer reserved or measured; the report is reserved instead. ds1's status still claims 'final-answer reserve built'.\n- **Unsupported support chains:** sr12's mark rule for check and judge sends lacks va7 and tm11, and tm4's cumulative held-out return bound lacks tm2 and pm9.\n- **pm1 falsifier weakened:** v8 pr01 was falsified if either measure stalled; pm1(a) needs both to stall.\n- **ax08 clause dropped:** 'a property shown necessary is a requirement on Eukhe' is missing from va1, though the theorems rely on it implicitly.\n\n**Low**\n- Narrower wording: check writes may reach a later work state, and the reserved value is no longer called a lower bound.\n- Missing clauses: proven-core replay detection, run-level overhead totals, undelivered notices in status, and clock accuracy for deadlines.\n- Dropped definitional details, and v8 spec ids left without a home."
+ }
+}
