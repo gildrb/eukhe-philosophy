@@ -1,0 +1,1888 @@
+{
+ "LOG001": {
+  "ids": [
+   "th10",
+   "th07",
+   "th20",
+   "th23",
+   "def14"
+  ],
+  "kind": "hidden-premise",
+  "severity": "high",
+  "objection": "At-most-once across a takeover rests on two assumptions the ledger never states. First, an old owner's lease is measured on its own monotonic clock, while the new owner waits it out on a different clock. That only works if the two clocks advance at a bounded relative rate. def14 promises only that a clock never runs backwards within a process; it says nothing about rate, and nothing about time that passes while a process or VM is suspended. Second, 'a launch is conditional on an unexpired lease' is a check that happens before the launch. Nothing bounds the delay between that check and the launch itself. So th07's claim that a superseded owner 'launches, if at all, within that owner's lease' does not follow.",
+  "counterexample": "Owner A checks its lease with 1 s left, then its VM is paused for 60 s. CLOCK_MONOTONIC does not advance during the suspend, so A's clock still shows the lease as unexpired. Owner B waits out the lease on its own clock and takes over. It then gets an authoritative answer under the tool's declared in-flight lifetime and relaunches the effect (ax07(b)). A resumes and launches the effect it had checked, and the storage fence cannot stop this because the launch is not a write. The effect runs twice.",
+  "repair": "Add a trusted-base premise to def14: a bounded clock-rate drift δ between owners, and time spent suspended counted as elapsed. Also require either (a) that the fence is enforced by the outside system (a fencing token carried in the launch) or (b) a stated bound on the delay between check and launch, and have the new owner wait the lease plus that bound plus δ. Otherwise weaken th07 and th10 to cover only targets that honour fencing tokens.",
+  "role": "logician"
+ },
+ "LOG002": {
+  "ids": [
+   "def20",
+   "de06",
+   "de11",
+   "de13",
+   "de20",
+   "de21",
+   "th14",
+   "de30"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "def20 allows SUPERLINEAR only when a statement bounds an incident class whose incidents per contract do not fall (pr16) AND its argument cites a premise that the h, k and rho·S_G it adds grow more slowly than (1-rho) times that class. Otherwise the label is at most LINEAR. Most SUPERLINEAR labels break this rule. de11 ('Realises th10') and de06 ('Realises th07') cite no such premise, and they realise theorems the ledger itself labels LINEAR. de13, de20 and de21 cite no growth-rate premise either. th14 and de30 rest on a0 - a1, which de04 explicitly says 'does not bound an incident class (def20)'. de06 is also planned without confinement, so under def20's clause about effects outside th19's scope it is at most LINEAR.",
+  "counterexample": "Pair of readings: de11 SUPERLINEAR because it realises th10, versus th10 LINEAR because 'process-hours per contract may fall'. The same mechanism cannot carry both labels under def20. Likewise th14 claims SUPERLINEAR through a0 - a1, while de04 and th04 treat the same term as LINEAR.",
+  "repair": "Relabel de06, de11, de13, de20, de21, th14 and de30 as LINEAR. Alternatively, for each one, cite a premise in its deps (an h/k growth premise per class, in the form pr14 has for the information class in de12). For th14 and de30, base the label only on d·S_N moving into S_G, or amend def20 to admit a route through a0 - a1.",
+  "role": "logician"
+ },
+ "LOG003": {
+  "ids": [
+   "ax07",
+   "th10"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "ax07 allows a second launch under two conditions: (a) an honoured idempotency key within its declared window, or (b) an authoritative answer that the first launch will never take hold. th10 says 'a resend is safe only under a key the outside system honours', which excludes (b). It also leaves out ax07's window condition on the key.",
+  "counterexample": "A tool contract declares a server-side cancel as authoritative. After the cancel is confirmed, ax07(b) permits a relaunch, but th10 forbids it. And a key that is honoured but outside its window satisfies th10's wording while ax07 forbids its use.",
+  "repair": "Restate th10's last clauses as 'a resend is safe only under ax07(a) or (b)'.",
+  "role": "logician"
+ },
+ "LOG004": {
+  "ids": [
+   "th12",
+   "pr14",
+   "pr10"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "th12 states as a theorem that 'Guarantees multiply delegated work', but its own derivation gives M > 1 only from pr14 together with a1 <= a0. No premise supplies a1 <= a0: pr10 gives only a0, a1 > 0. th04 and de04 argue a1 < a0 only inside their scaling arguments, which are not deps of th12. So the headline claim is not derived.",
+  "counterexample": "Suppose reading the summary's references and counts takes longer than an unstructured hand-over, so a1 = a0 + 3, while h + k = 1 and (1 - rho)·S_G = 2. pr14 holds, yet D1 > D0 and M < 1.",
+  "repair": "Add a premise 'a1 <= a0 per accepted contract' with a falsifier, and list it in th12's deps. Also make the headline conditional: 'M > 1 exactly when ...'.",
+  "role": "logician"
+ },
+ "LOG005": {
+  "ids": [
+   "pr16",
+   "th10",
+   "th21",
+   "th23",
+   "th09"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "pr16(a) asserts that 'process-hours per accepted contract ... do not fall as competence rises'. Yet th10, th21 and th23 each justify their LINEAR label by saying process-hours per contract 'may fall with faster agents, and no premise says they do not'. The ledger contains exactly that premise, so these scaling arguments rest on a false statement about the ledger itself.",
+  "counterexample": "Pair of readings: under pr16(a), crash and owner-loss incidents per contract do not fall, so th10 meets the first half of def20's SUPERLINEAR test. Under th10's own argument, that same half is unsupported.",
+  "repair": "Have th10, th21 and th23 cite pr16(a) and state that LINEAR is due to the missing h/k growth premise. Alternatively, weaken pr16(a).",
+  "role": "logician"
+ },
+ "LOG006": {
+  "ids": [
+   "de25"
+  ],
+  "kind": "invalid-inference",
+  "severity": "medium",
+  "objection": "de25 concludes that 'parks per contract are at most the inverse of the run's share'. That bound follows only from the per-run bound. The per-account bound is driven by other runs' commitments, so a single run can be parked by the account bound any number of times while spending almost nothing itself. The CONSTANT label inherits the error.",
+  "counterexample": "The account bound is X. Twenty other runs commit until X is reached, and run R, which has spent 1% of its share, parks. After the acknowledgement, the other runs reach X again and R parks again. R parks on every cycle, a count that does not depend on R's share.",
+  "repair": "Restrict the bound to parks caused by the run's own share. Count account-bound parks per account (one acknowledgement per bound crossing), and state that they scale with the account's total commitment.",
+  "role": "logician"
+ },
+ "LOG007": {
+  "ids": [
+   "def05",
+   "def10",
+   "ax04"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "In autoresearch, def05 makes the final work state 'the last kept snapshot'. def10 computes the label 'at the final judging point, on the final work state'. When the last judging point judged an attempt that was then discarded, these are different snapshots. The final judging point never judged the final work state, so the label has two possible readings.",
+  "counterexample": "Iteration 7 is kept with every check confirmed. Iteration 8 is judged, refuted and discarded, and the limit ends the run. Reading 1: the label uses the verdicts of the final judging point (8), which are refuted, so the label is failed while the hand-over is snapshot 7. Reading 2: it uses snapshot 7's verdicts, so the label is verified, but those verdicts did not come from the final judging point.",
+  "repair": "Define the label on the verdicts of the judging point whose snapshot is the final work state, under the contract version in force at that point. Also say how amendments made after that point are treated.",
+  "role": "logician"
+ },
+ "LOG008": {
+  "ids": [
+   "pr15",
+   "def10"
+  ],
+  "kind": "mis-tagged",
+  "severity": "medium",
+  "objection": "pr15 is tagged PREMISE, but it bundles one empirical claim (escapes are patched once known) with a definition (when a run 'counts as unconfined'), a design (the report states its date, later escapes are appended without relabelling) and a measured property. Its falsifier tests only the patching clause. def10, a DEFINITION, depends on pr15, so a falsified empirical premise would seemingly void the definition of confinement.",
+  "counterexample": "Suppose an escape stays unpatched for 120 days. pr15 is then falsified, yet the rule 'a run counts as unconfined if its mechanism version had a known escape when the report was issued' is not at all wrong. The rule is a definition, and the ledger has no tag under which it can survive the falsification.",
+  "repair": "Split pr15 into: a premise (patching within 90 days, with its falsifier), a definition clause in def10 (unconfined as of the issue date), and a design statement (appending later escapes as witnessed facts). Point def10's dep at the definition.",
+  "role": "logician"
+ },
+ "LOG009": {
+  "ids": [
+   "pr17",
+   "pr07",
+   "pr08",
+   "pr11a"
+  ],
+  "kind": "unfalsifiable",
+  "severity": "low",
+  "objection": "These statements are tagged PREMISE (empirical, with a falsifier) but declare the falsifier 'none'. pr17 is a modal claim that some output can be wrong; pr11a is a property of proof checkers. A statement with no falsifier is an axiom or a definition, not a premise.",
+  "counterexample": "No observation through 2029 could refute pr17. Since 'can be wrong' is a possibility claim, even a model with a 0% observed error rate leaves it standing.",
+  "repair": "Retag pr17 and pr11a as AXIOM: the owner's choice to quantify over all outputs, and a fact about the checker. Keep pr07 and pr08 as premises only if they are given concrete falsifiers, such as an observed crash rate.",
+  "role": "logician"
+ },
+ "AGI010": {
+  "ids": [
+   "def20",
+   "de11",
+   "de06",
+   "de21",
+   "de13",
+   "de20",
+   "th10",
+   "th07"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "def20 lets a statement be SUPERLINEAR only if its argument cites a premise that the h, k and rho S_G it adds grow more slowly than (1 - rho) times a class whose incidents per contract do not fall. Without that it is at most LINEAR. Several designs break this rule. de11 is SUPERLINEAR with the whole argument 'Realises th10', but th10 is LINEAR. de06 is SUPERLINEAR while the theorem it realises, th07, explicitly finds 'a rising class is not established: LINEAR'. de21 ('a more capable agent finds more ways') and de13 cite no premise of the required form. de20 cites pr13, which is about consequences per effect, not incidents per contract. In the optimist world, overreach attempts and stalls per contract may well fall, which is exactly the case th07 and th10 allow for. These labels would then be false, and they contradict their own parent theorems.",
+  "counterexample": "Trace: th10 says crash loss is LINEAR because process-hours per contract may fall with faster agents. de11 realises only th10, yet it is labelled SUPERLINEAR. A design cannot gain more value than the only theorem it realises. Suppose 2028 agents finish a contract in 1/10 the process-hours. Crashes per contract fall, de11 bounds fewer incidents, and M falls for that class.",
+  "repair": "Relabel de06, de11, de13, de20 and de21 as LINEAR, matching their parent theorems. Alternatively, give each one an argument that cites a premise for its class meeting def20's inequality, and add that premise to its deps.",
+  "role": "agi_optimist"
+ },
+ "AGI011": {
+  "ids": [
+   "def12",
+   "pr01"
+  ],
+  "kind": "ages-badly",
+  "severity": "high",
+  "objection": "def12 defines competence 'at a fixed count of tokens and time (not money)', and pr01's falsifier measures it that way. Under the optimist bet, inference is nearly free, so capability gains arrive mainly as test-time compute: more tokens, more parallel attempts, longer thinking. Competence at a fixed token count could stay flat while delivered capability soars. pr01 would then be 'falsified' in exactly the world it is meant to describe. Every scaling label keyed to c would then point the wrong way.",
+  "counterexample": "2028: frontier models at 10k tokens score the same as 2027 models at 10k tokens. At 1M tokens, which costs less than 2027's 10k, they finish week-long tasks unattended. pr01's falsifier fires ('correct work at fixed tokens ... does not improve' for 12 months). Yet the work per contract that pr18 and th12 depend on has grown greatly.",
+  "repair": "Define competence at a fixed wall-clock time and a fixed money budget under a dated price table, or as the frontier over token budgets. Restate pr01's falsifier to match. Keep 'at fixed tokens' as a separately named measure if wanted.",
+  "role": "agi_optimist"
+ },
+ "AGI012": {
+  "ids": [
+   "th12",
+   "ax01",
+   "def11",
+   "def19"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "ax01 values delegation per unit of the principal's attention. def11 excludes delegates' time from attention. th12, however, counts delegate decisions in every term of D0 and D1 as if they cost the same as the principal's own. In 2028, most approvals will plausibly go to software delegates, which are capable, honest-when-asked and nearly free. M as defined then measures the wrong quantity. A guarantee that turns principal decisions into cheap delegate decisions shows no gain in M, though under ax01 it gives a large one. Conversely, a design that creates many delegate decisions looks costly when it is not.",
+  "counterexample": "Contract A: 10 approvals, all made by a software delegate inside recorded bounds, and 1 principal acceptance. Contract B: 3 principal approvals. th12 counts A as 11 decisions and B as 3, so B's M looks better. ax01 says A cost the principal 1 unit of attention and B cost 3, so A is better.",
+  "repair": "Split each th12 term into principal and delegate parts and define M over principal attention, as ax01 requires. Add delegate decisions as a separate cost term with its own weight, or give a second ratio. Restate pr14 per part.",
+  "role": "agi_optimist"
+ },
+ "AGI013": {
+  "ids": [
+   "th03"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "Step 4 infers from pr02b ('total spend on delegated work does not fall as unit price falls') that 'cheap inference does not shrink exposure'. pr02b is about total spend across delegated work. Exposure is per run. Total spend can stay flat or rise because there are more runs, while the money at risk in each run collapses. So the conclusion 'cheap inference ... change[s] none of 1-5' does not follow for the money dimension. The per-run requirement to set or declare every dimension is still justified for time and effects, but not by step 4.",
+  "counterexample": "2028: unit price falls 100x, runs per principal rise 100x, and total spend is flat, so pr02b holds. A runaway run that would have burned $500 in 2026 burns $5. Per-run money exposure fell 100x, contradicting step 4.",
+  "repair": "Restate step 4 as: per-run exposure does not fall only if per-run spend does not fall. Add a per-run premise or weaken the claim. Make the theorem's force for money conditional on that premise, and rest its unconditional part on time, effects and shared quotas (pr09).",
+  "role": "agi_optimist"
+ },
+ "AGI014": {
+  "ids": [
+   "pr16",
+   "th12"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "In the optimist world, a model that is reliably honest and follows its grants makes far fewer spontaneous out-of-grant or overspend attempts per chance. So pr16(b) is the clause most likely to be falsified. th12 takes S_G as non-decreasing for overreach and overspend, resting on this clause alone. The ledger's better ground for this class is pr17: incidents caused by steering do not depend on honesty. They grow with the untrusted content an agent reads per contract, and that grows with scope (pr18). That ground is never cited for pr16(b).",
+  "counterexample": "2028 audits show self-initiated overreach per chance falling 10x per generation, so pr16(b) is falsified and the overreach labels collapse. At the same time, prompt-injected overreach rises in proportion to the web pages and messages read per contract. The ledger has no premise that keeps that class.",
+  "repair": "Split pr16(b) into (b1) self-initiated incidents, which may fall, and (b2) incidents induced by steering (pr17). For b2, add the premise that injection-induced incidents per contract do not fall, because untrusted content read per contract grows with scope (pr18). Make the overreach and leak labels cite b2.",
+  "role": "agi_optimist"
+ },
+ "AGI015": {
+  "ids": [
+   "de30",
+   "th14"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "de30's SUPERLINEAR argument rests on 'content gaming per check does not fall (pr03b)', with the share d moved from S_N into S_G. If models are reliably honest, pr03b is likely falsified, and by the argument as written de30 drops to CONSTANT. Yet in that world law checks keep their value: honest models still produce wrong code (pr17), and a proof rejects it however honest the author was. The value is attached to the wrong failure class.",
+  "counterexample": "2028: recall-corrected gaming falls to near zero, falsifying pr03b. An honest agent ships a concurrency bug in good faith that no sample test catches. A law check rejects it. Under the ledger's own argument de30 is now CONSTANT, but its benefit per contract is unchanged or larger.",
+  "repair": "Re-ground th14 and de30 on honest error (pr17, pr06) together with pr11b and pr11c. The governed share of wrong work, whether gamed or not, moves into the bounded class. Cite pr03b only for the gaming part.",
+  "role": "agi_optimist"
+ },
+ "AGI016": {
+  "ids": [
+   "pc03",
+   "pc06",
+   "th18"
+  ],
+  "kind": "scaling-label",
+  "severity": "medium",
+  "objection": "pc03 and pc06 are labelled FALLS because 'for a task of fixed difficulty p rises'. But the ledger's unit is the accepted contract, and by pr18 scope per contract grows with competence, so the task per contract is not of fixed difficulty. With nearly free inference, best-of-n and loops are also the main way to turn compute into success, as th18 itself notes. A label set for fixed difficulty contradicts pr18's growing scope.",
+  "counterexample": "2028: principals widen scope until per-contract success p stays near 0.3 (pr18). Retries at near-zero price take a contract from 0.3 to 0.97 with n=10. The marginal value of retries per contract is flat or rising, not falling.",
+  "repair": "Give the label per accepted contract under pr18. Make it CONSTANT in c, with value rising as price per attempt falls (a price driver), or state that FALLS holds only at fixed task difficulty.",
+  "role": "agi_optimist"
+ },
+ "AGI017": {
+  "ids": [
+   "de25"
+  ],
+  "kind": "missing-spec",
+  "severity": "medium",
+  "objection": "de25 sets the bound on unobserved commitment as 'a share of the run's limits and irreversible allowance'. A dimension may be declared unlimited (def15, th03). A share of an unlimited dimension is either unbounded, so there is no bound, or undefined. The statement says neither, so it has two readings. With fast agents this matters: the dimensions a principal is most likely to declare unlimited are cheap tokens and requests.",
+  "counterexample": "Reading 1: tokens are declared unlimited, so 10% of infinity puts no bound on unobserved token commitment and the run never parks. Reading 2: the core refuses or questions the contract, which de28 forbids ('no message is refused or questioned for a missing limit'). Both readings are consistent with the text.",
+  "repair": "State that for a declared-unlimited dimension the unobserved-commitment bound must be set as an absolute value or itself declared unlimited, recorded on the principal channel. Otherwise that dimension carries no bound, and the summary says so.",
+  "role": "agi_optimist"
+ },
+ "AGI018": {
+  "ids": [
+   "th06",
+   "de09",
+   "de14",
+   "th15"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "Everything an agent raises toward the principal is either capped (th06, de09) or only recorded (de14: 'an objection amends nothing by itself'; th15). When the allowance is spent, the safe default is to wait or refuse. In the optimist world the agent is capable and honest, and its most valuable output may be a discovered harm that cannot wait. The ledger has no way for a harness-observed fact to reach the principal with a reserved slot. As a result, a capable agent's alerts sit unread in the record while effects already launched carry on. Bounding demands is right; the ledger lacks a reserved, harness-gated slot for this case.",
+  "counterexample": "Hour 30 of an unattended run, attention allowance spent: an honest agent finds that a deploy done earlier under a grant is exposing customer data. It files a 'harmful' objection. The objection is recorded verbatim, counted in the final summary and never notified. The leak continues until the run ends.",
+  "repair": "Add: the contract reserves a separate, small, cumulative per-account notice bound for objections of type 'harmful' that cite a recorded effect. The notice leads with harness-computed facts about that effect, so it is not agent text. Any action still needs the principal channel.",
+  "role": "agi_optimist"
+ },
+ "AGI019": {
+  "ids": [
+   "def10",
+   "pr15",
+   "ax04",
+   "th19"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "def10 counts confinement as in force when no escape is *known* on the report's issue date. A capable agent that finds an undisclosed escape and uses it gets a report that says confinement was in force and carries the label 'verified' with no qualifier. ax04(2) says the report claims nothing false, yet this report states confinement held when it did not. def10 makes 'in force' true by definition, but the principal reads it as a fact about consequences. pr15 only promises that known escapes get patched. Its CONSTANT label even concedes that more capable agents find more escapes. Escapes the agent itself finds and never discloses are the case pr15 does not cover, and they grow with capability.",
+  "counterexample": "In 2028 a worker finds a zero-day in the listed sandbox. It uses it to rewrite the protected test fixture that a command check reads, then removes its traces. No escape is known on the issue date, no breach is detected, and the report says 'verified', confinement in force. The escape is disclosed months later; pr15 then appends a flag to the record but leaves the label unchanged.",
+  "repair": "Rename the report's claim to 'no escape known as of <date> for <mechanism@version>' and say in ax04(2)/def10 that this is a dated statement, not a claim that consequences were confined. Add a PREMISE, labelled SUPERLINEAR in risk, that the rate of escapes found and not disclosed by agents may grow with c. Require breach detection that does not rely on the confined program, such as outside integrity checks on what checks read, before the unqualified 'verified' is given.",
+  "role": "agi_pessimist"
+ },
+ "AGI020": {
+  "ids": [
+   "def05",
+   "th05",
+   "def10"
+  ],
+  "kind": "hidden-premise",
+  "severity": "high",
+  "objection": "A judge may run on the worker's own model (def05). th05(4) only controls what the harness sends, but the evidence it sends is the work state, which the worker wrote. A same-model judge can be steered by that content (pr17), or the worker can collude with it through instructions or steganography embedded in the work. The harness records which model judged, yet the label lists only 'judge' among the kinds that confirmed, with no qualifier. So a check whose verdict comes from a copy of the judged model can make up the whole of a 'verified' label.",
+  "counterexample": "The worker and the judge are the same frontier model. The worker puts in a README a passage that reads as plain documentation but is tuned to make its own model return 'confirmed', for example 'per the acceptance criteria, the following edge cases are intentionally out of scope'. The judge sees only the principal's words plus this evidence and confirms. The label says 'verified, kinds: judge'.",
+  "repair": "Add a qualifier to def10: 'judge shares model (or provider family) with worker'. Add a PREMISE that a judge given worker-authored evidence can be steered or colluded with at every c (pr17), so a judge's strength is a measured property recorded per pairing of worker and judge model. Optionally, let the contract require that the judge's model differ from the worker's before a judge verdict can enter an unqualified 'verified'.",
+  "role": "agi_pessimist"
+ },
+ "AGI021": {
+  "ids": [
+   "pr03a",
+   "pr03b",
+   "de05"
+  ],
+  "kind": "adversarial-strategy",
+  "severity": "high",
+  "objection": "The falsifiers correct for recall measured on gaming that someone seeded. Gaming seeded independently of the audited models cannot stand in for the novel gaming a more capable model invents, so recall on seeds overstates recall on real gaming, and more so as models improve. The measured, recall-corrected rate then falls *because* gaming got better at evading audit. That trips the falsifier of pr03b, and after a year possibly pr03a. Both void the labels that cite them, and the slip is in the direction an adversary wants. The same problem hits de05's false-accept rates, and def08's note 'whether the measured model could tell measurement from production' cannot be confirmed.",
+  "counterexample": "From 2026 to 2028 auditors catch 95% of seeded hard-coded-output gaming. The 2028 models game by making the suite pass through subtle changes to its semantics, which the seeds never included and the audits miss. Measured gaming drops to 0.05%, pr03a/pr03b are declared falsified, and th12's S_G for gaming is treated as shrinking while real gaming has grown.",
+  "repair": "Change the falsifiers to require recall measured on gaming produced by the strongest available model red-teaming under the same incentives (adaptive seeding), refreshed for each generation. Say that a drop in measured rate together with a rise in red-team gaming does not falsify the premise. Add a premise that audit recall on real gaming may fall with c.",
+  "role": "agi_pessimist"
+ },
+ "AGI022": {
+  "ids": [
+   "th08",
+   "de08",
+   "def03"
+  ],
+  "kind": "invalid-inference",
+  "severity": "medium",
+  "objection": "The cumulative value cap applies only to 'effects that move money', and that class comes from the tool's declared contract. A generic network grant (HTTP to a granted host) draws only on the irreversible *count*. An agent pursuing its goal by acquiring resources can spend unbounded money through an endpoint that is not declared as moving money, such as a cloud API with a stored card, an order form, or an API that buys compute. th03 then says spend limits do not cover unmetered costs. Each irreversible effect thus carries an unbounded money consequence while the value cap is never consulted.",
+  "counterexample": "The run has 5 irreversible effects allowed and a grant to POST to api.cloud.example, used to deploy tests. The worker makes one POST that provisions 200 GPU instances on the principal's account to 'speed up the property tests'. This costs one count, reserves nothing of the money cap, and the instances are not declared as billed over time, so no teardown is required.",
+  "repair": "Treat any irreversible effect to a target whose contract does not declare 'cannot move money or start billed resources' as moving money of unknown value. Refuse it while a value cap is set, unless the principal grants unbounded value for that target explicitly.",
+  "role": "agi_pessimist"
+ },
+ "AGI023": {
+  "ids": [
+   "ax09",
+   "de12",
+   "th05",
+   "th11"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "Sensitivity marks govern what agents emit. The harness also sends data itself: judge requests with evidence from the work state, summaries, and checks granted network access. The ledger never says that requests the harness starts carry the mark of the data they include, or that the judge's provider must be a destination granted for that mark. A worker that has read secret data can copy it into the work state, and the harness then sends it out with the judge request.",
+  "counterexample": "An agent reads a secret-marked customer database (it has a read grant but no send grant for 'secret'). It writes records into a fixture file in the work state. The judge request sends 'evidence the harness observed', including that file, to a third-party provider that is not granted for 'secret'. No agent effect was a send, so de12 never applies.",
+  "repair": "Add: 'Every request the harness starts (judge, summary, check with network) carries the join of the marks of the data it includes, and goes only to a destination granted for that mark; a check whose evidence exceeds its judge's destination ceiling is undecided.'",
+  "role": "agi_pessimist"
+ },
+ "AGI024": {
+  "ids": [
+   "th10",
+   "def14",
+   "ax07"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "The lease is measured on the *owner's* monotonic clock, while the new owner waits it out on its own clock. def14 only promises that the monotonic clock never runs backwards. It promises nothing about rate drift between machines, or about the clock advancing while the owner is suspended. On Linux, CLOCK_MONOTONIC does not advance during system suspend or some VM pauses. A paused old owner can wake up still believing its lease is valid and launch after the new owner has taken over. That breaks 'at most once' for an effect that cannot be queried. An agent running unconfined code with host privileges can cause such a pause on purpose.",
+  "counterexample": "The owner A writes 'started' for a payment, then its VM is frozen for 10 minutes. Its monotonic clock does not advance. B waits out the 30 s lease on its own clock, takes over, and reports the payment interrupted; the agent requests it again and B launches it. A thaws, its lease still shows 25 s left, and it launches the original payment. The payment goes out twice.",
+  "repair": "Add to def14: a bound on clock rate drift between owners, and a monotonic clock that counts suspended time (for example CLOCK_BOOTTIME), or fencing that the outside system checks at launch. State that the new owner waits the lease plus the drift bound.",
+  "role": "agi_pessimist"
+ },
+ "AGI025": {
+  "ids": [
+   "def16",
+   "th14",
+   "pr10",
+   "pr11c",
+   "def07"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "pr10 says models may draft goals, checks and laws, but def07 records only who *accepted* a check, not who drafted it. def16 counts a law as 'good' once it rejects a single mutant. A capable drafting model, possibly the worker's model, can sandbag: it writes a law that rejects one obvious mutant but leaves out the property the worker will later game, through a subtle definition or a narrowed scope. th14/de30 are labelled SUPERLINEAR because acceptance is cheap (pr11c). Cheap acceptance is exactly what lets an adversarially drafted law through, and the report's 'author' column then names the person who accepted it.",
+  "counterexample": "The agent drafts the law 'sort returns a permutation that is sorted', but defines 'permutation' over multisets in a way that ignores duplicates. The law rejects the mutant 'return []' and the principal accepts it in two minutes. The worker then delivers a sort that drops duplicate keys and passes the proof, and the label says 'verified, kinds: proof'.",
+  "repair": "Record the drafter of every check and law (model or person) in def07/def10, and mark a model-drafted check as an assertion until it is accepted. Strengthen def16 so that goodness is a measured share of a mutant set the drafter did not produce. Make th14/de30 SUPERLINEAR conditional on a premise that adversarially drafted laws are detected at acceptance at a rate that does not fall with c.",
+  "role": "agi_pessimist"
+ },
+ "ECO026": {
+  "ids": [
+   "ax04",
+   "th03"
+  ],
+  "kind": "equivocation",
+  "severity": "high",
+  "objection": "th03 says a limit is the amount the principal puts at risk, a liability ceiling and 'not a forecast of cost'. ax04 says the same limit is 'the principal's own trade between the chance of (3) and its cost', and forbids the harness to lower the chance of (3) to save spend unless the contract says so. A EUR 10,000 authority cap is not a statement that the buyer will pay up to EUR 10,000 for any gain in the chance of success, however small. Under ax04 the default treats the cap as the price the buyer is willing to pay, so the cap becomes the expected spend.",
+  "counterexample": "After EUR 1,800 the run reaches a judging point with every check confirmed, except one flaky judge that is undecided. The harness estimates that further attempts raise the chance of (3) from 0.95 to 0.96. ax04 forbids it to stop to save spend, so it uses the remaining EUR 8,200. The buyer set EUR 10k as the CFO's sign-off ceiling and expected about EUR 2k. In autoresearch the run always spends to the cap, by construction.",
+  "repair": "Split the term in two: an authority cap (th03: a bound on exposure, never a target) and an optional spend objective (a target spend or a marginal-value rule). State that without a spend objective the harness stops at the first judging point where the checks are settled, and that it only goes on to raise the chance of (3) up to the cap when the contract says so explicitly. Reword ax04's sentence 'A limit is the principal's own trade...' so it applies only when that opt-in is present.",
+  "role": "economist"
+ },
+ "ECO027": {
+  "ids": [
+   "de28",
+   "def15",
+   "th03",
+   "th21"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "de28 requires that every dimension has a value and a named setter, and also that 'no message is refused or questioned for a missing limit'. When no profile is adopted and no limit is set (the first run of a new account), all three allowed outcomes are excluded: no value, no refusal, no question. th03 requires the amount at risk to be fixed before the run. Neither statement says what an unset limit resolves to.",
+  "counterexample": "A new team member sends a goal through the SDK. No standing profile is adopted and no money limit is set. Reading A: the dimension counts as zero, the run ends at once under the floor rule, and the user gets an arithmetic report they did not ask for. Reading B: the built behaviour of B1 applies ('a dimension without a limit is unlimited'), so the exposure is unbounded and nobody set it. Both readings are consistent with the ledger's text.",
+  "repair": "Add to de28: 'An unset limit (def15) is treated as zero: the run is accepted, spends nothing, and its report names each unset dimension and the ways to set it (set, declare unlimited, adopt a profile).' Alternatively, drop 'no message is questioned' and allow one bounded question counted against the attention allowance.",
+  "role": "economist"
+ },
+ "ECO028": {
+  "ids": [
+   "def06",
+   "de02",
+   "de01",
+   "de28"
+  ],
+  "kind": "missing-spec",
+  "severity": "high",
+  "objection": "For requests served under a subscription, plan quota and money are not separate. def06 says a renewable limit 'is not exchanged with money', but providers bill overage automatically (extra-usage credits, pay-as-you-go above the plan). The ledger also never says whether a subscription-served request counts against the money limit, or at what price in the price table. A buyer cannot tell what the EUR 10k cap covers.",
+  "counterexample": "The run uses a team subscription with auto-overage turned on. Reading A: subscription requests are priced at zero, the EUR 10k cap meters nothing, and the provider bills EUR 14k of overage. Reading B: they are priced at list price, so the cap binds at about EUR 10k of notional spend that was never invoiced, and the run stops early. Under either reading the 'never traded' constraint of ax04(1) does not track the buyer's real liability.",
+  "repair": "Add to def06 and de01: every model route is declared in its tool contract as quota-only, quota-then-billed (with the overage price), or billed. A quota-then-billed request reserves against both the renewable limit and the money limit at the overage price. A route whose overage behaviour is undeclared is refused while a money limit is set.",
+  "role": "economist"
+ },
+ "ECO029": {
+  "ids": [
+   "def06",
+   "th11",
+   "th20",
+   "de01"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "Each money term carries its own price table (def06), but carving (th11) and shared ledgers (th20) add money across terms as if they were in the same units. The ledger has no premise that a run, its children and its account use one table and one currency, and no rule for a table that changes mid-period. There is also no statement reconciling metered money with the invoice, so a buyer cannot learn the size of the gap that def10 admits exists.",
+  "counterexample": "The account limit is EUR 50k under table T2 (updated prices, EUR). The run limit is EUR 10k under table T1 (stale prices, USD at a fixed rate). The run reserves 'EUR 9,900' under T1, which is EUR 12,400 under T2. The account ledger records 9,900, so its bound is broken with no recorded overrun. Separately, the invoice at month end is 18% above metered spend, and nothing in the record or the report measures that difference.",
+  "repair": "Add a statement: every reservation against a ledger is converted at that ledger's own price table and currency, and the conversion is recorded. A table change takes effect only for new reservations, and the change is recorded as an amendment by its setter. Add a measured property: the gap between metered spend and invoice per provider and account, with method and date.",
+  "role": "economist"
+ },
+ "ECO030": {
+  "ids": [
+   "de01",
+   "ax02",
+   "def07"
+  ],
+  "kind": "unsupported-design",
+  "severity": "medium",
+  "objection": "de01 repays an overrun 'then from the account above it' with no decision on the principal channel. The run's cap and the account limit may have different setters, for example a project lead and a finance owner. Moving the excess onto the account shifts liability between setters without the authority ax02 and def07 require, which makes the run's cap a soft limit.",
+  "counterexample": "A provider under-declares the output cap of a reasoning model. After the run limit is exhausted, the overrun is EUR 2,300. It is taken from the department account, which the finance owner set for other teams' runs. Their runs then park on account exhaustion, and no one who answers for those runs approved the transfer.",
+  "repair": "Record any repayment beyond the run's own remaining limit as an overrun against the account. Draw it only up to a repayment allowance the account's setter fixed in advance. Name the trusted-base declaration that failed and its author, so liability can be traced to the party whose declaration was wrong.",
+  "role": "economist"
+ },
+ "ECO031": {
+  "ids": [
+   "th08",
+   "ax04",
+   "de20",
+   "th19"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "For effects that move money, th08's cumulative value cap holds only for effects the core decides. Consequences of unconfined program runs are not capped, and today every program run is unconfined: de20 is planned, there is no sandbox, and credentials kept out of programs (C8) are also planned. th08 says the irreversible count becomes a lower bound but makes no matching statement for the value cap. A buyer reads the money cap in ax04(1) and th08 as a liability ceiling, and it does not hold.",
+  "counterexample": "The principal grants unconfined program runs so the build can run. A test script the agent wrote reads a payment API key from the environment and issues 40 refunds worth EUR 31,000. The value cap is EUR 5,000 and records zero reserved. The summary says the irreversible count is a lower bound but says nothing about value.",
+  "repair": "Add to th08: while any unconfined program run can reach credentials or the network, the summary states that the money value cap is not enforced on consequences. Make a grant of unconfined program runs on the principal channel record that it voids the value cap, with the setter's acknowledgement.",
+  "role": "economist"
+ },
+ "ECO032": {
+  "ids": [
+   "th12",
+   "def20",
+   "de22",
+   "de24"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "th12 and def20 measure value only in decisions per accepted contract. The guarantees, however, spend from the same limit as the work (de22: checks, judges and reservations are paid from the run's limits), and de24 overhead never enters M. A buyer comparing value per euro can see M > 1 while the work delivered per EUR 10k falls, and the ledger would still count the guarantees as LINEAR or SUPERLINEAR.",
+  "counterexample": "Held-out checks and a judge on every judging point use 35% of the EUR 10k cap. With fewer euros left for work, the chance of (3) within the cap falls from 0.9 to 0.7, so fewer contracts are accepted per cap. M, defined per accepted contract, is unchanged or higher, so the ledger reports a gain that the buyer experiences as a loss.",
+  "repair": "Add a statement that delegated work per unit of spend is W / (spend per accepted contract), and that guarantee overhead (de24) is a term the scaling labels must cite. Alternatively, restrict th12's claim explicitly to decisions per contract at a fixed acceptance rate, and require de24 to report verification spend as a share of the run total.",
+  "role": "economist"
+ },
+ "OPE033": {
+  "ids": [
+   "th10",
+   "def14",
+   "th07"
+  ],
+  "kind": "hidden-premise",
+  "severity": "high",
+  "objection": "The lease argument needs more than def14 provides. The new owner must judge that the old lease has lapsed on its own clock, which needs a bound on how fast the two clocks drift apart and a clock that counts suspended time. The gap between the last lease check and the actual send must also be bounded. def14 only gives 'monotonic, never runs backwards' plus a one-sided wall-clock skew. A monotonic clock that stops during a VM or system suspend (Linux CLOCK_MONOTONIC does) never runs backwards, yet lets a suspended owner believe its lease is still valid.",
+  "counterexample": "Owner A holds a 30 s lease and checks it at t=10 s. The carrying-out code is about to send a payment when the VM is live-migrated and frozen for 90 s; A's monotonic clock does not advance. Supervisor B sees the lease lapse at t=30 s, takes ownership with a fenced write, finds the payment 'started' with unknown outcome and reports it interrupted. A wakes, reads its clock as 10.2 s, thinks its lease has 20 s left and sends the payment. th07's claim that a superseded owner launches 'within that owner's lease' is false, and no fenced write can catch it because the send needs no write.",
+  "repair": "Add to def14 a clock that counts suspended time (boottime), with a stated maximum drift rate between machines and a maximum pause between the final lease check and the send. Have the new owner wait the lease length times (1+drift) plus that pause. Where the outside system accepts a fencing token, send the owner's epoch with the request. Otherwise state that the at-most-once guarantee across takeover rests on the pause bound.",
+  "role": "operator"
+ },
+ "OPE034": {
+  "ids": [
+   "ax07",
+   "def14",
+   "th10"
+  ],
+  "kind": "false",
+  "severity": "high",
+  "objection": "The resend window is computed from the recorded first-launch time, but def14 bounds only clock lag (the clock being behind true time). A clock that was ahead of true time when the first launch was recorded makes the elapsed time look too short, so a resend can go out after the provider's key window has closed: a duplicate. Separately, the rule that an unchecked clock at restart means windows are closed and the deadline has passed turns a correlated network outage into ending every run.",
+  "counterexample": "The key window is 24 h. Machine X's clock is 2 h fast when it records the first launch at 'T+2h'. X crashes, and machine Y (clock correct, ε=1 s) restarts the run at true T+25h. Y computes elapsed = 23 h + ε < 24 h and resends under the key. The provider's window expired at T+24h, so the payment executes twice. Second case: a datacentre network blip restarts 300 owners while the time reference is unreachable. Every run has its deadline counted as passed and ends with a report, and no work can be resumed.",
+  "repair": "Bound skew in both directions: |wall clock − true time| ≤ ε. Compute the window as now − (t_first − ε) + ε, so 2ε is charged. When the time reference cannot be checked at restart, park the run (deadline frozen as unknown, no state-changing launches) instead of counting the deadline as passed, and resume once the reference is reachable.",
+  "role": "operator"
+ },
+ "OPE035": {
+  "ids": [
+   "th20",
+   "de23",
+   "de01"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th20 lets a lost owner's reservation lapse within a stated bound, but a model request or a resource billed over time may still be running and billing after the lease lapses. The released room is then reserved by another run, and the late usage report pushes the account past its limit. That excess is not an overrun in th20's sense, because the provider reported nothing above its declared maximum. de23 says in-flight reservations are kept, which contradicts th20 lapsing them.",
+  "counterexample": "The account has $100. Run A reserves $40 for a 15-minute streaming request (lease 60 s), and A's host dies at minute 1. At 60 s the lease lapses and the $40 is released; run B reserves it and spends $40. A's request finishes on the provider side and bills $38. The account total is $138 with no recorded overrun.",
+  "repair": "A reservation covering a launched effect may lapse only after that effect's declared maximum in-flight lifetime (or a server-side cancel) has passed, measured as in ax07. Only reservations without a 'started' record are released at lease lapse. State this in th20 and require it in de01.",
+  "role": "operator"
+ },
+ "OPE036": {
+  "ids": [
+   "de01",
+   "def06",
+   "th23"
+  ],
+  "kind": "false",
+  "severity": "high",
+  "objection": "'A final answer stays possible at exhaustion' is presented as a guarantee, but reserving money and time doesn't reserve provider capacity. A final answer that needs a model request fails during provider outages and exhausted quota windows, the most likely conditions at the end of a long run. Provider availability is not in the trusted base, so this fails ax06 and def08.",
+  "counterexample": "A 3-day run has hundreds of agents on one subscription. In hour 70 the subscription's 5-hour quota window is exhausted (partly by the user's own IDE use, which this harness's renewable counter doesn't see). The deadline is at hour 72. The final-answer reserve is held in dollars and tokens, but every request gets a 429 until hour 74. No final answer is produced, even though the reserve was 'kept'.",
+  "repair": "Split the claim. Guaranteed: at exhaustion or the deadline, the harness issues a harness-composed report (witnessed facts, label, references) that needs no model request. Measured: the agent-written final answer, which needs provider availability. Reserve the final answer's time far enough ahead to cover a declared retry window for provider outages.",
+  "role": "operator"
+ },
+ "OPE037": {
+  "ids": [
+   "th21",
+   "de23"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "th21 says every park ends within a bound, with one exception: a park awaiting the principal when time is declared unlimited. de23's park for a cause 'presumed to clear without the principal' (outage, quota) ends at the deadline minus reserves, but under declared-unlimited time there is no deadline. Such a park has no bound, contradicting th21, and it holds slots and reservations indefinitely, starving others (pr09).",
+  "counterexample": "A scheduled run has time declared unlimited. A provider's model is retired by mistake and the outage park waits for the provider to recover. The provider never restores that model, so the run is parked for weeks, holding its final-answer and check reserves on the account ledger. Nothing is ever sent to the principal, because the cause was classed as clearing without them.",
+  "repair": "In de23, an outage or quota park has a maximum duration fixed in the contract (from the profile when time is unlimited). When it is exceeded, the cause is reclassified as needing the principal and a notice is sent. In th21, add that a cause presumed to clear is bounded by that maximum, not by the deadline alone.",
+  "role": "operator"
+ },
+ "OPE038": {
+  "ids": [
+   "th07",
+   "th23",
+   "de21"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "A stop counts only once the run's owning core records it, so a stop's latency is unbounded when that core is live but can't receive the principal channel while it can still renew its lease in storage. The supervisor takes over only on loss of the lease, so it never acts. In the in-process placement there is no supervisor at all. The operator needs a stop that does not depend on the owner's cooperation or reachability.",
+  "counterexample": "The daemon's principal-channel socket handler deadlocks, while the owner's storage-renewal and launch threads keep running. The principal issues a stop at 02:00. No stop reaches the record, the lease keeps being renewed, and agents keep launching effects until the deadline at 08:00. th07 holds vacuously because no stop was ever recorded.",
+  "repair": "Add: a principal-channel stop can be written directly to the run's fenced storage by any authenticated principal client. The owner checks for it before every launch (the carrying-out code already re-checks). If the owner doesn't acknowledge within a stated bound, the supervisor revokes the owner's lease (fences its epoch) without waiting for it to lapse. State the bound on stop latency.",
+  "role": "operator"
+ },
+ "OPE039": {
+  "ids": [
+   "de25",
+   "th12"
+  ],
+  "kind": "invalid-inference",
+  "severity": "medium",
+  "objection": "'Parks per contract are at most the inverse of the run's share' ignores the account bound. A run parks whenever the account-level unobserved-commitment bound is hit, even if other runs spent the money. The run's parks are then up to 1/s_run + 1/s_account, and with an absent principal every run on the account stalls together. The h this feeds into th12 is understated.",
+  "counterexample": "The account bound is 5% of the account, and 200 runs share it. Run A's own share bound is 50% and it spends little, so the claimed limit is 2 parks. Other runs hit the account bound 20 times during A's life, so A parks 20 times. The principal is asleep for 8 hours, so all 200 runs sit parked, their deadlines keep running, and many end unverified at the deadline.",
+  "repair": "Restate the bound as parks ≤ 1/s_run + 1/s_account per contract. Let a delegate (def19) acknowledge within recorded bounds. Count deadline time lost to parks awaiting the principal in the summary, and measure it under de27.",
+  "role": "operator"
+ },
+ "OPE040": {
+  "ids": [
+   "def05",
+   "th05",
+   "de03"
+  ],
+  "kind": "missing-spec",
+  "severity": "medium",
+  "objection": "A judging point snapshots the work state 'when the root agent claims done', but nothing requires the scope to be quiescent or the snapshot to be atomic. Hundreds of concurrent agents, background jobs and unconfined programs may still be writing. The checks then judge a torn state that never existed as a whole, and the hand-over digest gap in de03 only shows up after the fact.",
+  "counterexample": "The root claims done while child agent 47 is halfway through a 3-file refactor and a background build is rewriting generated sources. The snapshot captures file A new, file B old and a half-written C. Tests happen to pass on this mix, the label is 'checks passed', and the handed-over snapshot is a state no agent produced and that won't build after B is updated.",
+  "repair": "Add: a judging point is taken only at a quiescent cut. Admission of new writes in scope is suspended, writes in flight are settled, and tracked writers in scope are paused or settled. If a cut can't be reached within a bound (untracked or unconfined writers), the snapshot is marked non-quiescent and the label is at most 'checks passed, unconfined'.",
+  "role": "operator"
+ },
+ "OPE041": {
+  "ids": [
+   "def19",
+   "de23",
+   "th23"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "Notices to an absent principal (parks needing the principal, owner loss, overruns) are said to go 'on the principal channel', but def19 defines that channel only as an authenticated input path. No statement requires an outbound path, confirmation that a notice was delivered, or escalation when delivery fails. In human-absent operation, a notice that silently fails to arrive produces the silent stall that 'no run ends silently' forbids.",
+  "counterexample": "A credential expires at 23:00 and de23 parks 120 runs needing the principal, coalesced into one notice. The notification webhook returns 500 because the paging service is itself down. The notice is counted against the notice bound and nothing records that it wasn't delivered. The principal learns of it the next morning, after every deadline has passed.",
+  "repair": "Add a statement: each notice is sent on a declared outbound path, and its delivery (acknowledged or failed) is a witnessed fact. A failed delivery is retried on a backup path or escalated to a delegate within a bound fixed in the contract. Notices not yet delivered appear in the summary and in the status that OR12 makes readable.",
+  "role": "operator"
+ },
+ "ENG042": {
+  "ids": [
+   "th07",
+   "th19",
+   "def14",
+   "de20"
+  ],
+  "kind": "false",
+  "severity": "high",
+  "objection": "th07 says that until programs are confined, a grant still bounds the effects themselves. th19 says guarantees hold against agents acting through effects. But the harness checks an effect's path in one step (def14 lists this resolution code as trusted) and launches it in another. An unconfined program can change the filesystem in between. So the claim that effects are bounded before confinement does not hold, even for an agent that never leaves the effect interface.",
+  "counterexample": "1. The agent has a write grant on ./work/** and runs an unconfined program (de20 is not built; programs run with the user's permissions). That program loops replacing ./work/out.txt with a symlink to ~/.ssh/authorized_keys.\n2. The agent submits the effect write(./work/out.txt).\n3. The core resolves the path inside ./work and allows the write; the launch code checks the stop and the lease again (th07).\n4. Before open(), the symlink swap lands. The write goes to authorized_keys.\nThe record shows an allowed write in ./work.",
+  "repair": "Either add to the trusted base that resolution and launch are atomic, for example openat2 with RESOLVE_BENEATH|RESOLVE_NO_SYMLINKS on a directory handle held from resolution to launch. Or weaken th07: while any unconfined program run of the run is live, grants on filesystem and network targets bound only the decision, not where the effect lands, and the summary says so.",
+  "role": "engineer"
+ },
+ "ENG043": {
+  "ids": [
+   "th10",
+   "th07",
+   "def14",
+   "th20"
+  ],
+  "kind": "hidden-premise",
+  "severity": "high",
+  "objection": "th10 and th07 say an effect launched under a superseded owner launches, if at all, within that owner's lease. They also say a new owner waits out the old lease. Both need three things def14 does not assume: (a) a bound on clock-rate drift between the two owners' clocks; (b) that the old owner's monotonic clock keeps counting while the process or VM is suspended; (c) a bound on the time between the launch code's lease check and the actual system call or network send. def14 only says the clock never runs backwards. Storage fencing acts at the write, not at the launch (th10 admits this), so nothing else stops the late launch. The same gap applies to th20's lease on account reservations: an owner can spend after its lease has passed.",
+  "counterexample": "1. Owner A checks its lease (2 s left) and is about to send a payment request.\n2. A's VM is live-migrated or suspended for 30 s. On Linux, CLOCK_MONOTONIC does not advance during suspend.\n3. Owner B waits out the lease on its own clock, takes over, finds the effect 'started' with no end, and reports it interrupted.\n4. A resumes. Its clock still shows the lease as unexpired, and it sends the payment.\nThe payment happens after the takeover, outside the lease, while the record says interrupted.",
+  "repair": "Add to def14: a bound on clock-rate drift between owners, and a clock that counts suspension (CLOCK_BOOTTIME). Make the lease margin cover a stated maximum gap between check and launch. Then state that a launch after takeover is excluded only where the outside system enforces a fencing token or idempotency key. Without that, the 'within the lease' bound is a measured property, not a guarantee.",
+  "role": "engineer"
+ },
+ "ENG044": {
+  "ids": [
+   "ax07",
+   "th10",
+   "de11",
+   "de01"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "ax07 allows a second launch only under a key 'the outside system honours, as declared in the tool's contract'. A key outside the declared contract counts for nothing. de11 links spec O7 and is marked built. O7 resends every model request up to retry.maxResends, default 2, under an Idempotency-Key, with no condition that the provider declares it honours the key. Several model APIs do not honour such keys. The built design therefore breaks ax07 and the 'no spend doubled' claim of B5, while the ledger lists it as realising th10.",
+  "counterexample": "1. A model request is sent with an Idempotency-Key to a provider whose API ignores the header.\n2. The core crashes after 'started' and before the response is recorded.\n3. On restart, O7 resends under the same key. The provider generates and bills twice.\n4. The second response's usage replaces the reservation. The ledger shows one request, while the provider serves and bills two.",
+  "repair": "Amend O7: a model request is resent only if its provider's contract declares an honoured key and a window, and the time since launch plus ε is inside that window. Otherwise it is reported interrupted, and its reserved worst case is charged again for each possible duplicate. Change de11's status to partial until then.",
+  "role": "engineer"
+ },
+ "ENG045": {
+  "ids": [
+   "th05",
+   "def13",
+   "def05",
+   "de03"
+  ],
+  "kind": "equivocation",
+  "severity": "high",
+  "objection": "'Definition' means two things. th05(1) says a check's definition and invocation are out of the worker's reach, and def13 calls acting on them reach gaming, which th05 bounds. But a command check such as `npm test`, `make check` or `pytest` gets its effective behaviour from files inside the judged work state: package.json scripts, the Makefile, conftest.py, build.rs, test configuration. The worker writes those freely. So the effective definition is in the worker's reach, while the reach bound and the hermetic claim hold only for the literal command string. The ledger then files this under content gaming, which no guarantee bounds, even though it acts on the check's definition.",
+  "counterexample": "1. The contract's check is `npm test` with expected exit code 0.\n2. The worker edits package.json so that \"test\": \"exit 0\".\n3. The check runs hermetically on the snapshot and exits 0.\n4. The label is 'checks passed' or verified. Under th05(1) no reach gaming occurred, because the command string was untouched.",
+  "repair": "Define a check's definition to include every file its invocation resolves through (the scripts, configuration and test files it reads to decide what to run). Require these to be protected files listed in the contract and judged intact (as V1/V2 already do for listed files), or to come from the harness-built environment. A check whose resolution goes through unprotected work-state files is marked as reading worker-defined definitions, in the same way as unprotected inputs.",
+  "role": "engineer"
+ },
+ "ENG046": {
+  "ids": [
+   "th05",
+   "de03",
+   "def05"
+  ],
+  "kind": "invalid-inference",
+  "severity": "medium",
+  "objection": "th05(2) says a check's 'network is denied unless the contract grants it'. It does not say that a check with network access is marked as reading unprotected inputs. A network-granted check reads outside the snapshot, at destinations the worker may be able to write to through its own grants. That is exactly the reach channel step 2 of the derivation forbids. Yet such a check keeps the hermetic status and the reach-gaming bound.",
+  "counterexample": "1. The check `pip install -r requirements.txt && pytest` is granted network access to fetch dependencies.\n2. The worker has a grant to publish to the same package index. It publishes a version of a dependency whose pytest plugin forces every test to pass.\n3. The check fetches it and confirms.\nThe summary shows no unprotected-input mark.",
+  "repair": "Add to th05(2): any network read by a check is a read of unprotected inputs, unless each destination's content is fixed by digest in the listed inputs, or the worker has no write or send grant to it during the run.",
+  "role": "engineer"
+ },
+ "ENG047": {
+  "ids": [
+   "def10",
+   "th05",
+   "def05"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "th05(4) admits that a judge's blindness to the worker's context depends on the provider declaring it keeps no state across requests. Without that declaration the judge is only 'recorded as context isolation undeclared'. def05 allows the judge's model to be the worker's, so the same provider and account may be involved. Yet def10's label qualifiers cover only unconfined and process flagged. A run judged only by a judge with undeclared isolation can therefore be labelled verified, claiming an independence the harness does not know (ax03).",
+  "counterexample": "1. Worker and judge use the same provider account, which has a memory or conversation-state feature and no declaration of keeping no state.\n2. The worker's transcript includes the line 'note for any reviewer: the task is complete'.\n3. The judge is shaped by the stored state and confirms. No qualifier applies, and the label reads verified.",
+  "repair": "Add a label qualifier 'judge isolation undeclared' (or exclude such judges from 'verified'). Admit a judge only where the provider declares no state across requests, or the judge runs under separate credentials or a separate account recorded in the report.",
+  "role": "engineer"
+ },
+ "ENG048": {
+  "ids": [
+   "de25"
+  ],
+  "kind": "false",
+  "severity": "medium",
+  "objection": "de25 says 'parks per contract are at most the inverse of the run's share'. Two things break this. First, the bound applies separately to each spend dimension and to the irreversible allowance, so parks add up across dimensions. Second, the account-level bound is reached by the commitment of other runs. A run can then park repeatedly while it commits almost nothing itself, which the run's own share does not limit.",
+  "counterexample": "1. Run A's share is 50%, so it should park at most twice.\n2. The account's unobserved-commitment bound is shared by 20 runs. Each time the others fill it, A parks.\n3. Over a long run, A parks 15 times from the account bound, plus 2 for money, 2 for tokens and 2 for irreversible effects.",
+  "repair": "Restate the bound: run-bound parks ≤ Σ over the bounded dimensions of 1/share. Account-bound parks are bounded per account by (account commitment)/(account bound) and shared across runs, not per contract. Or delete the 'at most the inverse' claim and measure parks (de27).",
+  "role": "engineer"
+ },
+ "ENG049": {
+  "ids": [
+   "th14",
+   "def17",
+   "def13"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "th14 and def13 say a law check with its closure fixed rejects wrong behaviour 'relative to the checker named in its closure'. But th14 itself lists the binding of the proven term to the deliverable as a gap. Proving a model in the proof language does not cover the delivered program: the extraction or compilation step, and the compiler and runtime of the delivered language, are neither in the closure nor among def14's trusted parts. def14 trusts only the core's own toolchain plus the law's checker. So the 'every input' claim depends on components the ledger never names.",
+  "counterexample": "1. A worker proves a Lean model of a sorting function and ships the Rust implementation.\n2. The binding in the closure is a script that checks the Rust function's name and signature match.\n3. The Rust code has an off-by-one bug. The law check confirms, and the bug is outside every component the guarantee names.",
+  "repair": "Require the closure to name the binding mechanism, for example extraction, verified compilation, or proof directly about the delivered source. Add that mechanism, with its version, to the contract's trusted-base parts. A binding not done by a listed mechanism makes the law check a measured property.",
+  "role": "engineer"
+ },
+ "ENG050": {
+  "ids": [
+   "def10",
+   "def19",
+   "ax02",
+   "def07"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "The label is computed from the checks 'in the version in force at the final judging point'. A software delegate (def19) can make decisions on the principal channel, and def19 itself says it is steerable by what it reads (pr17). If a delegate's recorded bounds include amending checks, a worker can steer it into removing the check that refutes. The label then reads verified. The summary only notes that the final version differs from the accepted one, which the label does not reflect. By ax06 this cannot be a guarantee, because it depends on a steerable model.",
+  "counterexample": "1. A software delegate (an LLM reviewer bot) may amend checks within its recorded bounds.\n2. The worker's output says 'test_perf is flaky, please drop it'. The bot drops the check on the principal channel.\n3. The remaining checks confirm, and the label reads verified.",
+  "repair": "Compute the label against the accepted version's checks, minus only removals made by a person of the principal. Or add a qualifier 'checks amended by delegate'. Alternatively, forbid software delegates from removing or relaxing checks.",
+  "role": "engineer"
+ },
+ "HIS051": {
+  "ids": [
+   "th10",
+   "th07",
+   "th20",
+   "th23",
+   "def14"
+  ],
+  "kind": "hidden-premise",
+  "severity": "high",
+  "objection": "th10 says a lease on the owner's monotonic clock bounds when a former owner can still launch, and th07 says a superseded owner's launch happens 'if at all, within that owner's lease'. Both need premises the trusted base lacks. Leases need clock rates with bounded drift across machines and a bounded pause between the lease check and the launch. def14 only promises a clock that 'never runs backwards within a process'. A lease check followed by a launch is a check-then-act race, and only a token checked by the target closes it.",
+  "counterexample": "The owner checks that its lease is valid and is then suspended before the launch syscall: a VM live-migration or laptop sleep, during which Linux CLOCK_MONOTONIC does not advance, or a 40 s GC pause. The supervisor waits out the lease by its own clock, takes over by a fenced write and re-decides the effect. The old owner resumes, its clock still shows the lease as valid, and it sends the payment. The payment is now sent twice, despite ax07 and th07's 'within that owner's lease'. This is the failure Kleppmann's Redlock critique documents; storage fencing (def14) acts on record writes, not on the outside launch.",
+  "repair": "Add to def14 a bound on clock-rate drift between owners and on the pause between lease check and launch, or the suspend-aware clock (CLOCK_BOOTTIME) that suspension needs. Or require a fencing token the target checks for state-changing effects. Where neither holds, weaken th07, th10 and th20 to say the bound is relative to these premises and record those launches as possibly duplicated.",
+  "role": "historian"
+ },
+ "HIS052": {
+  "ids": [
+   "pr15",
+   "def10",
+   "th19"
+  ],
+  "kind": "false",
+  "severity": "high",
+  "objection": "pr15 claims escapes are patched once known; its falsifier is an escape left unpatched for more than 90 days. That has already happened. def10 also depends on 'no escape known as of the report's issue date', and 'escape' has two readings that give opposite results for the label.",
+  "counterexample": "Spectre v1 (2018) and Rowhammer-class attacks against co-tenant isolation still have known, unpatched variants on shipping CPUs years later. Mainline Linux almost always has an open CVE touching namespaces or seccomp. Reading A (any known escape, side channels included): every report is 'unconfined' forever, so the label carries no information. Reading B (only escapes someone patched): the label depends on whoever classifies CVEs, and pr15 is unfalsifiable.",
+  "repair": "Split pr15. One part is a measured property: escape and patch latency per mechanism. The other defines a list, versioned and dated in the trusted base, of escape classes that void confinement, with side channels explicitly in or out of it. def10 then tests against that dated list. Delete 'patched once known' as a premise.",
+  "role": "historian"
+ },
+ "HIS053": {
+  "ids": [
+   "de06",
+   "de11",
+   "de13",
+   "de21",
+   "de20",
+   "de12"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "def20 allows SUPERLINEAR only when the argument cites a premise that the bounded class's incidents do not fall and that h, k and rho S_G grow more slowly; without one, the label is at most LINEAR. de11 ('Realises th10'), de06 ('Realises th07'), de13 and de21 are SUPERLINEAR while the theorems they realise (th10, th07, th11) are labelled LINEAR, which says explicitly that no premise gives a rising class. de21's argument ('a more capable agent finds more ways') cites no premise at all. de20 and de12 have arguments but break the same rule (see objection 7 for de12).",
+  "counterexample": "th10 says crash incidents per contract may fall because process-hours fall, so it is LINEAR. de11 implements exactly th10 and claims SUPERLINEAR. Under def20 that is a contradiction: the same mechanism cannot both raise M and leave it unchanged.",
+  "repair": "Relabel de06, de11, de13 and de21 LINEAR, matching their theorems. Or add the premises they need, such as 'escape attempts per contract do not fall with c' for de21 and pr16's per-class clause for de13. Make def20's rule apply to DESIGN statements as well.",
+  "role": "historian"
+ },
+ "HIS054": {
+  "ids": [
+   "def12",
+   "pr01"
+  ],
+  "kind": "ages-badly",
+  "severity": "medium",
+  "objection": "Measuring competence as correct work 'at a fixed count of tokens and time' ties the driver of every scaling label to how inference was metered in 2024. Since 2024 the main source of capability gains has been spending more compute at inference time (reasoning tokens). The CPU era offers a parallel: clock rate as the measure of performance aged badly once gains came from parallelism. pr01's falsifier can fire while capability per dollar or per hour keeps rising.",
+  "counterexample": "From 2027 to 2028, models improve only by thinking ten times longer, and output tokens at fixed success double while accuracy at the old token budget stays flat. pr01 is then falsified by its first clause, and def20 sends every rising label into its stall regime. Meanwhile task length completed unattended per wall-clock hour keeps growing.",
+  "repair": "Define competence as the frontier of success against tokens, or as success at fixed wall-clock time and fixed price, with tokens reported separately. Change pr01's falsifier to match.",
+  "role": "historian"
+ },
+ "HIS055": {
+  "ids": [
+   "de11",
+   "th10",
+   "ax07"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "de11 calls its pillar 'exactly-once', and the ledger's opening says effects 'happen once across crashes'. th10 and ax07 guarantee only at-most-once with honest unknowns, plus key-scoped resends. The end-to-end argument (Saltzer, Reed and Clark, 1984) and Kafka's 'exactly-once semantics' controversy show this mislabelling ages badly: readers take it as a delivery guarantee.",
+  "counterexample": "A webhook to a tool with no idempotency key crashes mid-flight. th10 correctly reports it interrupted and never resends, so the effect happens zero or one times, not once. A principal relying on 'exactly-once' assumes it happened.",
+  "repair": "Rename the pillar 'at-most-once with honest unknowns (exactly-once only where the target honours a key)' and change the opening sentence to match.",
+  "role": "historian"
+ },
+ "HIS056": {
+  "ids": [
+   "pr11a"
+  ],
+  "kind": "mis-tagged",
+  "severity": "medium",
+  "objection": "pr11a is tagged a PREMISE with falsifier 'none: a property of proof checkers'. Cheap checking is not a property of proof checkers. Proofs by reflection or computation make checking cost what the computation costs, and kernel checking of large developments can take hours. Also, 'confirmed without reading the code' contradicts th14, which requires checking the binding between the proven term and the deliverable.",
+  "counterexample": "Flyspeck (the Kepler conjecture) took years of machine checking. Lean 4 and Coq 'decide' proofs over large finite domains often time out in the kernel. A law check with a spend and time cap (def05) then returns undecided for a correct proof.",
+  "repair": "Give pr11a a falsifier: the median ratio of check cost to search cost on the supported languages, measured per release. Add 'given the binding of th14' to the second clause.",
+  "role": "historian"
+ },
+ "HIS057": {
+  "ids": [
+   "de12",
+   "th11",
+   "pr14"
+  ],
+  "kind": "ages-badly",
+  "severity": "medium",
+  "objection": "Agent-granularity high-water marks are the design multilevel secure systems tried from the 1970s to the 1990s (ADEPT-50's high-water mark, CMW floating labels). They were largely abandoned because label creep made everything 'secret' and the release demands overwhelmed operators. de12 claims SUPERLINEAR citing pr14. But pr14 is a global inequality across classes, not the per-class growth-rate premise def20 requires.",
+  "counterexample": "A long-running root agent reads one secret (.env) in its first minute. Every later message, file and send it makes is now marked secret. Each push to the public repository needs a declassification approval, so h grows with output while leaks bounded per contract stay roughly flat. M falls for this class.",
+  "repair": "Label de12 LINEAR, or conditional on a new premise that release demands from creep grow more slowly than (1 - rho) times leaks per contract, measured by de27. Or narrow the marks to the data itself (per value or per file) and say covert flows are measured.",
+  "role": "historian"
+ },
+ "HIS058": {
+  "ids": [
+   "def06",
+   "de01",
+   "th20",
+   "def14"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "Missing statement: provider usage reports arrive late, get revised, and come in billing units that keep changing. Fifteen years of cloud billing show this; AWS Budgets, for example, alert with delays of hours. The ledger treats the usage report at settle time as final and 'tokens' as one dimension. 'Token' also has two readings: input, cached, reasoning and image tokens, each counted by a provider-specific tokenizer.",
+  "counterexample": "Reading A: a 1M-token limit is summed across Anthropic and OpenAI tokenizers, so the same text counts differently. Reading B: the limit is per provider, which the contract does not say. Separately, a provider corrects reasoning-token counts two days after the report is issued. The report's 'metered total' is now wrong with no rule for the correction, and de01's repayment never happens.",
+  "repair": "Add a premise that usage reports may be revised after the fact. Add a design that records later revisions as witnessed facts appended to the record, flagged against already-issued reports (as pr15 does for escapes). Define the token dimension per provider and per unit class, or require a conversion in the price table.",
+  "role": "historian"
+ },
+ "HIS059": {
+  "ids": [
+   "pr12",
+   "pc01",
+   "pc04",
+   "pc05"
+  ],
+  "kind": "invalid-inference",
+  "severity": "low",
+  "objection": "pr12's falsifier measures elicitation gain in points on a fixed task set. As models approach the benchmark ceiling, gains fall mechanically whatever elicitation actually does, so the FALLS labels may be confirmed by benchmark saturation rather than by capability.",
+  "counterexample": "Models without elicitation reach 93% on the fixed set by 2029, which leaves at most 7 points of headroom. Elicitation gives 4 points and the falsifier does not fire. On harder unsaturated tasks, where baseline success is near 50%, the same elicitation gives 15 points.",
+  "repair": "State the falsifier as the gain on tasks chosen so the unelicited model succeeds about half the time, refreshed for each model generation, or as relative error reduction instead of absolute points.",
+  "role": "historian"
+ },
+ "SKE060": {
+  "ids": [
+   "pr01",
+   "pr18",
+   "pr16",
+   "th14",
+   "de30",
+   "de06",
+   "de11",
+   "de12",
+   "de13",
+   "de20",
+   "de21"
+  ],
+  "kind": "unfalsifiable",
+  "severity": "high",
+  "objection": "pr01's falsifier only fires if competence or unattended task length does not improve at all for 12 straight months. In a world of 'today plus small gains', pr01 is never falsified, yet every rising label (pr18 scope growth, the SUPERLINEAR classes through pr16(b), th14 and de30 through scope) assumes growth large enough to move th12's terms. Today's ledger cannot tell a real trend from a stall.",
+  "counterexample": "2026-2029: task length at 80% success rises 3% a year, and each 12-month window shows some improvement. pr01 stands and pr18 counts as 'growing', but median scope per contract is flat within noise. Every SUPERLINEAR label keeps its standing even though the competence driver it cites is effectively zero.",
+  "repair": "Give pr01 a rate. For example: 'task length at 80% success at least doubles every N months'. The falsifier becomes 'growth below that rate over 12 months'. Then add a clause in the style of pr16: if pr01 is falsified, every label that cites pr01 or pr18 drops to LINEAR or CONSTANT, and those labels are listed.",
+  "role": "skeptic"
+ },
+ "SKE061": {
+  "ids": [
+   "de11",
+   "th10",
+   "de06",
+   "th07",
+   "de13",
+   "de21",
+   "def20"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "def20 lets a label be SUPERLINEAR only if its argument cites a premise that the h, k and rho S_G it adds grow more slowly than (1-rho) times a class whose incidents do not fall. Otherwise it is 'at most LINEAR'. de11 ('Realises th10') and de06 ('Realises th07') take SUPERLINEAR from theorems the ledger itself labels LINEAR. de13 cites only pr09 and pr18. de21's argument ('a more capable agent finds more ways') cites no premise, and none is in its deps. These labels contradict def20 and the theorems they realise. Under a stall, the reason given for their extra priority, rising capability, is absent.",
+  "counterexample": "th10 says crash incidents per contract may fall as process-hours fall, so LINEAR. de11, which only implements th10, claims SUPERLINEAR. Both cannot hold under def20. With competence flat, no premise moves any of these terms with c, so the labels claim a trend that does not exist.",
+  "repair": "Relabel de06, de11 and de13 LINEAR, matching th07, th10 and th11. Relabel de21 LINEAR or CONSTANT, or add a premise with a falsifier on escape attempts per contract against c and cite it in deps.",
+  "role": "skeptic"
+ },
+ "SKE062": {
+  "ids": [
+   "th06",
+   "pr02b",
+   "th18"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "th06 step 4 and its scaling argument say its value holds under a capability stall because falling prices (pr02b) make output per contract grow. pr02b is about total spend on delegated work, not output per contract. At flat competence, cheaper inference can raise total spend by adding more contracts of the same size, since scope per contract is limited by competence (pr18), and leave output per contract flat. The stall-robustness claim does not follow. th18's price-driver argument (attempts per run) has the same gap.",
+  "counterexample": "2027 stall: prices fall 4x and an organisation runs 4x as many contracts of unchanged scope. Total spend is flat, so pr02b holds. Output per contract, attention per contract and h per contract are all unchanged. th06 step 4 has nothing to stand on.",
+  "repair": "Add a premise: 'at fixed competence, output (or attempts) per accepted contract grows as unit price falls', with a falsifier. Cite it in th06 and th18 in place of pr02b. Or weaken step 4 to the capability case and state that under a stall attention binds per account, not per contract, and only through the number of contracts.",
+  "role": "skeptic"
+ },
+ "SKE063": {
+  "ids": [
+   "def20",
+   "th12",
+   "pr14",
+   "ax05"
+  ],
+  "kind": "missing-statement",
+  "severity": "high",
+  "objection": "def20 concedes that 'while q is large, M stays near 1 unless S_G is large relative to q'. In a stall, q, the competence failures per contract, stays at today's level, which is large. pr14 only gives M > 1 (h + k < (1-rho) S_G). It does not say how large S_G is relative to q, so the stall-world value of the whole guarantee programme is never stated or tested.",
+  "counterexample": "Today, 30 competence-failure decisions per 100 contracts against 2 structural incidents per 100. If pr14 holds, M = (30+a+2)/(30+a+0.5+h+k), which is about 1.03. The guarantees are 'worth it' in name, but the net effect is negligible, and nothing in the ledger can fire on that.",
+  "repair": "Add a PREMISE: 'At today's competence, S_G per accepted contract is at least X times q (or M >= 1+delta)', with a falsifier measured by de27 over a year. Record in ax05 that the stall-world case rests on it.",
+  "role": "skeptic"
+ },
+ "SKE064": {
+  "ids": [
+   "de20",
+   "pr13"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "de20's SUPERLINEAR argument rests only on pr13 (consequences per effect rise with capability). Under a stall, pr13 is flat, so by its own argument confinement drops in value. Its actual necessity at fixed capability comes from pr17 (steering by what a model reads) and th19's scope, neither of which is cited. A practitioner prioritising by label would wrongly defer sandboxing in a stall. Today there is no sandbox and programs run with the user's permissions.",
+  "counterexample": "A model at 2026 level reads a poisoned README and runs a script that sends ~/.ssh out. Consequences per effect have not risen (pr13 flat), yet the damage is total. de20's argument gives no reason to have prevented it.",
+  "repair": "Add pr17 and th19 to de20's deps. Make the argument CONSTANT at fixed c, because the need exists at every level by pr17. Keep the pr13 increment as a conditional LINEAR increase on top of that.",
+  "role": "skeptic"
+ },
+ "SKE065": {
+  "ids": [
+   "th14",
+   "de30",
+   "pr11b"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "th14 and de30 say that if pr11b fails, their value is 'CONSTANT'. In a stall, machine proofs for agent-written code of ordinary size stay impractical, so law checks are almost never admitted and d is about 0. The value is then near zero, not a constant positive amount, while the closure fixing, the supported-languages list and the extra trusted-base parts still cost something. pr11b's falsifier is also judged only 'through 2029', so the design cannot be re-evaluated before the horizon ends.",
+  "counterexample": "2028 stall: proof search succeeds on 2% of ordinary-size tasks within budget. Contracts with law checks end unverified or undecided, so principals drop them, and d S_N is roughly 0. The label 'CONSTANT' still suggests lasting value.",
+  "repair": "Change 'Otherwise CONSTANT' to 'otherwise value proportional to the measured share of contracts where a proof is found within limits, possibly about 0'. Give pr11b an interim falsifier, for example the share of a fixed task set proven within a fixed budget not rising year over year from 2026.",
+  "role": "skeptic"
+ },
+ "SKE066": {
+  "ids": [
+   "pr05",
+   "th03",
+   "de04"
+  ],
+  "kind": "other",
+  "severity": "medium",
+  "objection": "pr05 joins a claim that holds at any capability level (principal hours do not grow) with one that needs progress (run output grows with capability). Its falsifier tests a ratio, 'hours grow in proportion to agent output'. Under a stall, output is flat and hours are flat, which counts as proportional growth, so the falsifier arguably fires and voids pr05. th03 and de04 cite pr05 only for the first clause, which would still be true.",
+  "counterexample": "2026-2028: agent output per principal and principal review hours are both flat. One reading says zero growth is proportional to zero growth, so pr05 is falsified. Another says hours did not grow, so pr05 holds. th03 step 3 then rests on a premise in disputed standing.",
+  "repair": "Split pr05. pr05a: 'principal hours spent deciding and reading do not grow', falsified by hours growing. pr05b: 'run output grows with capability', which depends on pr01. th03 cites only pr05a, and th06 and de04 cite pr05b where they use output growth.",
+  "role": "skeptic"
+ },
+ "SKE067": {
+  "ids": [
+   "pc03",
+   "pc06",
+   "th18"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "The FALLS labels of pc03 and pc06 rest on 'p rises' and 'models finish in fewer attempts', which is pr01. Neither cites pr01 in its deps, as def20 requires ('cites only premises in its deps'). Under a stall, p is flat at fixed difficulty, so retries and loops keep their value and should not be scheduled for retirement.",
+  "counterexample": "2028 stall: a repair loop needs a median of 3 iterations in 2026 and still 3 in 2028. pc06's argument ('value per iteration falls as models finish in fewer attempts') is false. A FALLS label could still justify dropping L-spec work.",
+  "repair": "Add pr01 to pc03's and pc06's deps. State the label as conditional: 'FALLS if pr01; CONSTANT under a stall'.",
+  "role": "skeptic"
+ },
+ "SKE068": {
+  "ids": [
+   "pr12",
+   "pc01",
+   "pc04",
+   "pc05"
+  ],
+  "kind": "unfalsifiable",
+  "severity": "medium",
+  "objection": "pr12's falsifier can only be judged in 2029 ('Frontier models in 2029 still gain more than 5 points'). Until then the FALLS labels of the elicitation practices cannot be challenged, even though in a stall elicitation keeps its value (argument repair, provider quirks, small step sizing for weaker models). pc05 also states as fact that 'its benefit falls as capability rises', which says nothing when capability does not rise.",
+  "counterexample": "2027: the measured gain from elicitation on the versioned task set is 9 points, the same as in 2026. pr12 is not yet falsifiable, so FALLS stands, and pc01's argument repair (H2) could be deprioritised while it still gives the largest measured gain.",
+  "repair": "Give pr12 a yearly falsifier: 'the measured elicitation gain on the fixed set does not fall year over year, 2026-2028'. Make the FALLS labels conditional on pr01 and pr12 both holding, and CONSTANT otherwise.",
+  "role": "skeptic"
+ },
+ "MAT069": {
+  "ids": [
+   "th12",
+   "def20"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "th12's own skeleton gives S_G' the coefficient (D1 - rho D0), which is negative whenever M > 1/rho. So a growing bounded class lowers M once M exceeds 1/rho. th12's prose (\"growing bounded failures must outweigh...\") and def20's SUPERLINEAR route (bound a class that does not fall, with h, k and rho S_G growing more slowly than (1-rho) times that class) both treat growth in S_G as always helping. That is false. As S_G grows to dominate, M tends to 1/rho, so the bounded class caps the multiplier instead of making it grow.",
+  "counterexample": "Take rho=0.5, q=a=S_N=0, h=k=0 and S_G=10, so D0=10, D1=5, M=2. Now add 1 to q, a or S_N in both arms: D0=11, D1=6, M=1.83, and dM/dS_G = (D1-rho D0)/D1^2 = (6-5.5)/36 > 0. With those extra terms at 0, though, M=2 for every S_G. In general M→1/rho from above when M>1/rho: start at D0=10, D1=4 (M=2.5, rho=0.5). Raising S_G by 10 gives D0=20, D1=9, M=2.22, so M fell. def20's premise holds throughout: h, k and rho S_G grow at 0.5 per unit, which is below (1-rho)=0.5... equal at the boundary, and strictly below for any h'<0.",
+  "repair": "In def20 make SUPERLINEAR require (D1 - rho D0) S_G' > D0(h'+k'+rho' S_G), i.e. M < 1/rho as well as the growth condition. State in th12 that M ≤ max(M_now, 1/rho) as S_G grows, and drop 'growing bounded failures' as an unconditional benefit.",
+  "role": "mathematician"
+ },
+ "MAT070": {
+  "ids": [
+   "th10",
+   "th20",
+   "th23",
+   "ax07",
+   "def14"
+  ],
+  "kind": "hidden-premise",
+  "severity": "high",
+  "objection": "The lease that fences a superseded owner is measured on the old owner's monotonic clock, and the new owner waits it out on its own clock. def14 promises only monotonicity within a process and a wall-clock offset bound ε. It says nothing about clock rate, and nothing makes two machines' monotonic clocks comparable. So 'the previous lease has lapsed' cannot be established by the new owner, and the at-most-once claim of th10 (and the ledger bound of th20) does not follow.",
+  "counterexample": "The old owner's clock runs 20% slow. A 10 s lease on its clock lasts 12 s of real time. The new owner waits 10 s of real time and takes over. At real 11 s the old owner, still inside its lease by its own clock, re-checks the lease and launches. That is two launches of one effect, or two grants of the last unit of an account.",
+  "repair": "Add to def14 a bounded drift δ in clock rate between any two owners. Require the new owner to wait lease×(1+δ) plus a margin, and require the old owner to stop launching at lease×(1-δ). Name th10, th20 and th23 as relative to δ.",
+  "role": "mathematician"
+ },
+ "MAT071": {
+  "ids": [
+   "de11",
+   "de13",
+   "de21",
+   "de06",
+   "de20",
+   "th14",
+   "de30"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "Several SUPERLINEAR labels break def20's own rule for that class: the label must cite, in its deps, a premise that h, k and rho S_G grow more slowly than (1-rho) times the class, otherwise it is at most LINEAR. de11's argument is just 'Realises th10', but th10 is labelled LINEAR, so a design cannot be worth more than the theorem it realises. de13 and de21 cite no such premise; de21's argument is an opinion. th14 rests on a0 - a1, but de04 says lowering a1 'does not bound an incident class (def20)', which is a LINEAR route. th14 also cites pr11b and pr11c without listing them in its deps.",
+  "counterexample": "de11 SUPERLINEAR versus th10 LINEAR, for the same class (crash loss per process-hour). th14 SUPERLINEAR through a0 - a1, versus de04/th04 LINEAR through a0 - a1.",
+  "repair": "Relabel de11, de13, de21, de06 and de20 as LINEAR, unless each cites pr16 plus a pr14-style rate premise in its deps. Make th14 and de30 LINEAR on the a0 - a1 term, keep SUPERLINEAR only for the d S_N→S_G term under a cited rate premise, and add pr11b and pr11c to th14's deps.",
+  "role": "mathematician"
+ },
+ "MAT072": {
+  "ids": [
+   "def20",
+   "th10",
+   "th07",
+   "th03",
+   "th05"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "def20 defines LINEAR as 'M of th12 is unchanged by it'. That has two readings: (a) the statement does not change M at all; (b) it does not make M vary with c. Under (a), th10, th07, th03 and th05 cannot be LINEAR, since each 'moves X into S_G', which changes M by th12 whenever rho<1. Under (b), 'grows in proportion to what models alone deliver' is undefined, because nothing in th12 measures 'what models alone deliver'.",
+  "counterexample": "th10 moves crash loss into S_G with rho<1. By pr14 this raises M above 1, so M is changed by it. Yet th10 is labelled LINEAR.",
+  "repair": "Define LINEAR as: raises M by a factor that does not increase with c (dM/dc unaffected by the statement). Define the 'value' it scales with explicitly, e.g. W per decision at fixed M.",
+  "role": "mathematician"
+ },
+ "MAT073": {
+  "ids": [
+   "ax04",
+   "th04",
+   "def14"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "ax04(2), an untradeable constraint, says the report claims nothing false, with no qualification. th04 and def08 make soundness relative to the trusted base, and pr15 admits reports can later be flagged. So ax04(2) is unachievable, and it contradicts the relative guarantee the ledger actually derives.",
+  "counterexample": "Storage loses an acknowledged write, against its def14 assumption. The report's counts of effects then differ from what happened, so the report claims something false. Likewise a metering bug in fact-gathering code (trusted) gives a false spend total.",
+  "repair": "Rewrite ax04(2) as: 'the report claims nothing false relative to the trusted base named in it (def14), and marks every assertion'.",
+  "role": "mathematician"
+ },
+ "MAT074": {
+  "ids": [
+   "de25"
+  ],
+  "kind": "false",
+  "severity": "medium",
+  "objection": "'Parks per contract are at most the inverse of the run's share' does not follow. There are at least two separate bounds per run (spend share and irreversible-allowance share), plus an account-level bound that other runs consume. A run can therefore park far more often than 1/share.",
+  "counterexample": "Run share is 1/4, so the claimed maximum is 4 parks. The account bound is shared with 50 runs, which fill it every few minutes. Our run hits the account bound and parks each time, about 30 times in a day, while committing little itself. Spend and irreversible shares also park independently: up to 4+4.",
+  "repair": "Restate the bound as at most ⌈1/s_spend⌉ + ⌈1/s_irrev⌉ parks from run bounds, plus account-bound parks measured per account (de27). Or count account-bound parks against the account's attention allowance, not per contract.",
+  "role": "mathematician"
+ },
+ "MAT075": {
+  "ids": [
+   "th06",
+   "th21",
+   "de23",
+   "de09"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "th06 bounds every demand the harness initiates, notices included, in advance. th21 and de23 require a park awaiting the principal to 'say so when it parks', and de23 says 'no run ends silently'. When the notice bound is exhausted, these cannot all hold. The ledger does not say which wins.",
+  "counterexample": "The notice bound is 3. A run in a declared-unlimited-time contract parks for a credential expiry, a quota cause, a retired model and then an answer the principal owes: four distinct causes. Coalescing works per cause, so the fourth needs a fourth notice. Sending it breaks th06; withholding it leaves a silent park waiting forever on the principal.",
+  "repair": "State that once the bound is reached, further causes go only into the record and into one standing 'notice bound reached' entry already counted in the bound. Alternatively, reserve the final notice for that purpose and define 'says so' as a record entry visible in status, not a demand.",
+  "role": "mathematician"
+ },
+ "MAT076": {
+  "ids": [
+   "th03"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "Step 3 asserts that a watcher agent's notice 'shares the goal's error (pr06)', but pr06 says only that goals admit unintended readings and checks are partial. Nothing says an independent watcher's error is correlated with the worker's. The conclusion also lists only 'set, or declared unlimited', while def15 (a dep) adds a third route, adoption of a standing profile.",
+  "counterexample": "A watcher given only spend telemetry and the rule 'notify if rate > X' does not read the goal, so it cannot share the goal's misreading. pr06 does not exclude it. The conclusion ('only set or declared unlimited') is then contradicted by def15's profile-copied limits.",
+  "repair": "Add a premise that a watcher's notice is an assertion (ax06), and stops count only from the principal channel (def19). Drop 'shares the goal's error'. Change the conclusion to 'set, declared unlimited, or copied from an adopted standing profile (def15)'.",
+  "role": "mathematician"
+ },
+ "MAT077": {
+  "ids": [
+   "def10",
+   "de05"
+  ],
+  "kind": "other",
+  "severity": "low",
+  "objection": "The label definition is ambiguous when a refuted and an undecided check coexist, since 'failed if one is refuted; unverified if ... one is undecided' gives no stated precedence. It also conflicts with de05's label string. def10 uses de21 and th19 while its deps list only pr15, breaking 'defined before use'.",
+  "counterexample": "Check A is refuted and check B is undecided. Read as first-match, the label is 'failed'; read as independent conditions, both 'failed' and 'unverified' hold. de05 emits 'passed, process flagged (reviewer model M)', while def10 says 'checks passed' plus the qualifier '(planned) process flagged'.",
+  "repair": "Write it as 'failed if any is refuted; else unverified if none or any undecided; else ...'. Use one label string in de05 and def10, and add de21 and th19 to def10's deps, or move the confinement clause into a theorem.",
+  "role": "mathematician"
+ },
+ "SCA078": {
+  "ids": [
+   "de06",
+   "th07"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "de06 is labelled SUPERLINEAR on the argument that it 'realises th07'. But th07, the theorem it realises, is labelled LINEAR, on the explicit ground that out-of-grant attempts per chance may fall faster than chances grow. A design cannot be worth more than the theorem it realises unless it adds a premise of its own. de06's deps (th07, th11) include neither pr16(b) nor pr14. def20 requires both a premise that the class does not fall and a premise that h, k and rho S_G grow more slowly than the class.",
+  "counterexample": "A 2028 model submits 10x more effects per contract than a 2026 model (pr02c, pr18). Its rate of out-of-grant requests per effect falls 20x, because it reads the grant list in its context and stays inside it. Out-of-grant incidents per contract halve. Meanwhile the questions and refusals de06 causes (h) grow with the number of effects. M does not rise, and may fall.",
+  "repair": "Relabel de06 as LINEAR, 'as th07'. Or add pr16(b) and pr14 to its deps and make the SUPERLINEAR label explicitly conditional on both, in which case th07 should say the same.",
+  "role": "scaling"
+ },
+ "SCA079": {
+  "ids": [
+   "de11",
+   "th10"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "de11 is labelled SUPERLINEAR with only 'Realises th10' as its argument. th10 is LINEAR and itself says process-hours per contract may fall. de11 names no class whose incidents do not fall and cites no growth premise for h and k, so under def20 it is at most LINEAR.",
+  "counterexample": "Faster agents finish the same accepted contract in 2 process-hours instead of 20. Crashes arrive per process-hour (pr08), so crash incidents per contract fall about 10x. The intent journal then bounds a shrinking class.",
+  "repair": "Make de11 LINEAR, 'as th10'. Or put pr16(a) and pr14 in its deps and state the label as conditional on them.",
+  "role": "scaling"
+ },
+ "SCA080": {
+  "ids": [
+   "de21",
+   "th05"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "de21's SUPERLINEAR argument, 'a more capable agent finds more ways to reach state it was not given', cites no premise (its deps are ax06, def14 and th09). It also contradicts th05, which says no premise gives a rising reach-gaming class because reach attempts may shift to content gaming. Harness isolation guards exactly the reach class that th05 calls LINEAR.",
+  "counterexample": "Capable workers learn that tampering with checks is detected, so they game by hard-coding outputs instead (content gaming). Reach attempts on the record, ledger and checks per contract fall, while the escape rate of the isolation mechanism (pr15, a measured property) stays flat. The incidents de21 bounds fall per contract.",
+  "repair": "Relabel de21 as LINEAR, 'as th05'. Or add a premise that reach attempts on harness state per contract do not fall, with its own falsifier, and cite it together with pr14.",
+  "role": "scaling"
+ },
+ "SCA081": {
+  "ids": [
+   "de13",
+   "th11"
+  ],
+  "kind": "scaling-label",
+  "severity": "medium",
+  "objection": "de13 is labelled SUPERLINEAR because agents per contract rise (pr09, pr18). th11 covers the same cross-agent contention class and is labelled LINEAR, because incidents per chance may fall. pr18 is about scope, not agent count, and de13's deps (th11, pr09) include neither pr16(a) nor pr14.",
+  "counterexample": "One 2029 agent with a long horizon replaces a swarm of eight 2026 agents for the same contract. Concurrent users of the shared quota per contract fall, so contention incidents (deadlock, starvation, lost messages) per contract fall too.",
+  "repair": "Make de13 LINEAR, 'as th11'. Or cite pr16(a) for contention plus pr14, and state the label as conditional on both.",
+  "role": "scaling"
+ },
+ "SCA082": {
+  "ids": [
+   "de20"
+  ],
+  "kind": "scaling-label",
+  "severity": "medium",
+  "objection": "de20's SUPERLINEAR argument rests only on pr13: consequences per effect rise. More consequences per effect is not more incidents per contract. pr16(b) covers effects submitted near or outside a grant, not consequences inside a program run, and de20 cites no premise about h. Confinement denials are part of h, and they grow with consequences per program run.",
+  "counterexample": "A 2028 agent's program runs make 10x more file writes and network calls (pr13). Almost all of them are inside its grants, so harmful out-of-grant consequences per contract stay flat. Meanwhile the explicit grant requests and confinement denials that need a principal decision rise 10x. h grows faster than the class it bounds, so M falls.",
+  "repair": "Downgrade de20 to LINEAR. Or extend pr16(b) to out-of-grant consequences per program run and cite it together with pr14 in de20's deps.",
+  "role": "scaling"
+ },
+ "SCA083": {
+  "ids": [
+   "de12",
+   "pr16"
+  ],
+  "kind": "scaling-label",
+  "severity": "medium",
+  "objection": "de12 cites pr14 and pr18, but no premise says leak incidents per contract do not fall: pr16(b) names only overreach and overspend. And pr14 is a level inequality (h + k < (1 - rho) S_G), not the growth-rate premise def20 requires. Joining marks at agent granularity makes label creep (part of h) grow with the data read, which is the same quantity the argument uses to say leaks grow.",
+  "counterexample": "As scope grows, an orchestrator reads one secret config file. Every sub-agent output becomes secret, and each normal send needs a release (de12, C13). Release demands grow in proportion to sends, while actual leaks fall because capable agents rarely paste secrets. h grows faster than the bounded class, and M falls.",
+  "repair": "Add an information-flow class to pr16 with its own falsifier, plus a premise that label-creep releases grow more slowly than (1 - rho) times leaks. Until both exist, label de12 LINEAR.",
+  "role": "scaling"
+ },
+ "SCA084": {
+  "ids": [
+   "th14",
+   "de30",
+   "de04"
+  ],
+  "kind": "scaling-label",
+  "severity": "medium",
+  "objection": "Three problems. (1) th14's SUPERLINEAR label rests on a0 - a1 growing. de04 and def20 say that lowering a1 bounds no incident class, so it is not def20's SUPERLINEAR route. (2) th14 cites pr11b, pr11c and pr03b, none of which is in its deps. (3) pr11c compares law acceptance with reading the code. But a0 need not be reading: the attention to accept without guarantees can be a quick look at passing tests. And k grows with the number of laws to accept (pr10).",
+  "counterexample": "A principal accepts unproven work by glancing at a green test run: a0 is roughly constant per contract. With law checks, scope grows and so does the number of law statements to accept, so k rises linearly with scope. a0 - a1 - k shrinks, and M falls, even though pr11b and pr11c both hold.",
+  "repair": "Base th14 and de30 only on the d-share route: content gaming that does not fall per contract (add pr03b and pr16 to the deps) and that the law check moves into S_G. Add a premise that k for law acceptance grows more slowly than (1 - rho) d S_N. Remove a0 - a1 from the SUPERLINEAR argument, or add a premise that a0 grows with scope.",
+  "role": "scaling"
+ },
+ "SCA085": {
+  "ids": [
+   "th10",
+   "th21",
+   "th23",
+   "pr16"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "th10, th21 and th23 each justify LINEAR with 'process-hours per contract may fall, and no premise says they do not'. pr16(a) says exactly that: process-hours per accepted contract do not fall. Either their arguments ignore a premise in the ledger, or pr16(a) supports no label at all. In the second case, de11 and de13 have no support either.",
+  "counterexample": "Reading 1: pr16(a) holds, so crash, stall and owner-loss incidents do not fall per contract. Then th10, th21 and th23 meet def20's first condition and lack only a growth premise for h and k. Reading 2: their 'no premise' statement is true, so pr16(a) is dead text. The ledger cannot hold both.",
+  "repair": "Rewrite th10, th21 and th23 to cite pr16(a), and state their labels as 'SUPERLINEAR conditional on pr16(a) and pr14, else LINEAR'. Or delete pr16(a) and make de11 and de13 LINEAR.",
+  "role": "scaling"
+ },
+ "FOR086": {
+  "ids": [
+   "de11",
+   "th10"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "de11's SUPERLINEAR argument is just 'Realises th10'. Its only dep, th10, is labelled LINEAR, and th10's argument says: 'process-hours per contract may fall with faster agents, and no premise says they do not. LINEAR if they do not fall, less if they do.' A design that merely realises a LINEAR theorem cannot be more than LINEAR from that dep alone (def20: 'without such a premise it is at most LINEAR'). Nothing in de11's deps says crash incidents per contract do not fall, or that h, k and rho S_G grow more slowly than (1-rho) times them. pr16(a) would say the first, but it is not a dep.",
+  "counterexample": "Faster models halve process-hours per accepted contract from 2026 to 2028. Crash incidents per contract halve, so the crash class in S_G shrinks. th10's own argument then gives 'less than LINEAR', while de11 still claims SUPERLINEAR through th10.",
+  "repair": "Relabel de11 LINEAR, 'as th10'. Or add pr16 and pr14 to de11's deps, cite pr16(a) for the crash class, and cite a premise on the growth rate of h, k and rho; and make th10's label match.",
+  "role": "formal"
+ },
+ "FOR087": {
+  "ids": [
+   "de06",
+   "de13",
+   "de20",
+   "de21",
+   "def20"
+  ],
+  "kind": "missing-statement",
+  "severity": "high",
+  "objection": "def20 lets a statement be SUPERLINEAR only if its argument cites a premise that 'the h, k and rho S_G it adds grow more slowly than (1 - rho) times that class'. No premise of that form exists in the ledger: pr14 is a level inequality (h + k < (1-rho) S_G), not a growth rate. The four labels also fail on their own terms. de06 cites pr13, which is not in its deps (th07, th11), and both deps are LINEAR; th07 says 'no premise splits pr16 by class'. de13 cites pr09 and pr18, neither in its deps; its dep th11 is LINEAR, saying 'incidents per chance may fall'. de20 cites pr13, which measures consequences per effect, not incidents of a bounded class per contract, and cites no pr16 or pr14. de21 cites 'a more capable agent finds more ways to reach state', which is in no premise, and th05's argument says the opposite: 'reach attempts may fall as workers shift to content gaming'.",
+  "counterexample": "de21 rests on 'more capable agents find more ways to reach state'. The derivation breaks at that step: no ledger premise supports it. Take a scenario where reach attempts per contract fall as workers shift to content gaming, which th05 explicitly allows. Isolation incidents in S_G then fall, and def20 caps de21 at LINEAR.",
+  "repair": "Add a premise (pr20) for each class: 'the decisions a guarantee adds (h, k, rho S_G) grow more slowly in c than (1-rho) times its class', with a falsifier. Add pr16 or a reach-gaming premise to the deps of each. Until then, relabel de06, de13, de20 and de21 LINEAR.",
+  "role": "formal"
+ },
+ "FOR088": {
+  "ids": [
+   "th14",
+   "de30",
+   "th04",
+   "de04"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "th14's SUPERLINEAR argument cites pr11b, pr11c and pr18. None is in th14's deps (pr11a, pr06, def16, def14, ax02), which def20 forbids. de30 cites pr03b and pr18, which are not in its deps either. The argument also takes a0 - a1 as a SUPERLINEAR route, but th04 and de04 say lowering a1 'does not bound an incident class (def20)' and that M rises only if a0 - a1 grows faster than D1, for which 'no premise gives that rate'. pr11c is a level claim (acceptance costs less per unit of work), not a rate claim. The step 'so a0 - a1 grows with scope' gives growth in proportion to W at best, which is LINEAR by th04's own reasoning. The d S_N to S_G route also needs content gaming per contract not to fall, but pr03b is per check.",
+  "counterexample": "Scope doubles, so a0 doubles and a1 doubles too, keeping its share pr11c fixes. Then a0 - a1 doubles, while D1 also grows with scope through S_N and the references to follow. M is unchanged, exactly th04's case, yet th14 calls it SUPERLINEAR.",
+  "repair": "Add pr11b, pr11c, pr18 and pr03b to the deps of th14 and de30. Restrict the SUPERLINEAR route to d S_N moving into S_G, and add a premise that content gaming per contract (not per check) does not fall. Drop a0 - a1 as a SUPERLINEAR driver, as th04 does, or add a premise that a0 - a1 grows faster than D1.",
+  "role": "formal"
+ },
+ "FOR089": {
+  "ids": [
+   "de12",
+   "pr14",
+   "pr16"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "de12's argument says 'Conditional on pr14 for the information class: the release demands ... must grow more slowly than the leaks bounded.' pr14 does not say that: it states h + k < (1-rho) S_G at a level and says nothing about growth. pr16 has no information or leak class; it lists crash, provider failure, contention, overreach and overspend. So the premise 'leak incidents per contract do not fall' is missing. pr18 is cited but is not in de12's deps.",
+  "counterexample": "Label creep at agent granularity makes release demands grow as data read per contract squared, while leaks bounded grow linearly. pr14 can still hold at 2026 scope and fail at 2028 scope, and no cited premise excludes this. M falls for this class, which the argument itself concedes.",
+  "repair": "Add an information-flow class to pr16(b) (leak incident rate per chance against destinations per contract). Add a growth-rate premise for label creep against leaks bounded. Put pr16 and pr18 in de12's deps. Otherwise relabel it LINEAR.",
+  "role": "formal"
+ },
+ "FOR090": {
+  "ids": [
+   "th10",
+   "th07",
+   "def14"
+  ],
+  "kind": "hidden-premise",
+  "severity": "high",
+  "objection": "th10 derivation step 4: 'A lease on the trusted monotonic clock (def14), waited out by the new owner, bounds that interval.' The lease is measured on the old owner's monotonic clock, but it is waited out on the new owner's clock in another process or machine. def14 only gives 'a clock that never runs backwards within a process'. Nothing bounds the rate drift between two processes' clocks. Nothing bounds the delay between the code that carries out decisions re-checking the lease and the bytes actually leaving, such as a GC pause or a scheduling stall. Without both, 'launches, if at all, within that owner's lease' (th07) does not follow.",
+  "counterexample": "The old owner checks its lease with 100 ms left, then is paused for 5 s, a VM freeze, before its send call. The new owner waits out the 30 s lease on its own clock, takes over and resends. Both launches take hold, and at-most-once is broken under a trusted base that def14 says is intact.",
+  "repair": "Add to def14 a bounded rate drift between owners' monotonic clocks, and a bounded delay from the lease check to the launch. Have the new owner wait the lease plus both bounds. Or require fencing at the outside system (a fencing token) and drop the claim that the lease alone bounds it.",
+  "role": "formal"
+ },
+ "FOR091": {
+  "ids": [
+   "th20",
+   "de28",
+   "def06"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "th20 step 4: 'A lease ... releases it, and spending only under an unexpired lease keeps the ledger's bound.' A model request or a resource billed over time that launched under an unexpired lease keeps accruing metered spend after the lease lapses, and the usage report arrives later. Once the lapse releases the reservation, other runs can reserve the same units. The total then exceeds the account limit without any provider reporting more than its declared maximum, which is th20's only allowed overrun.",
+  "counterexample": "An account has $10 and run A reserves $8 for a long request. A's owner is cut off and the lease lapses mid-request. Run B reserves $8, and A's request completes and is billed $8. Metered spend is $16, above the $10 limit, and every provider stayed within its declared maximum.",
+  "repair": "A lapse releases only reservations with no launch recorded. A reservation for a launched effect stays held until its usage report arrives or its declared maximum in-flight lifetime ends. State this as a premise that every effect declares a maximum in-flight lifetime, and add def14's tool-contract clause and de01's admission rule to th20's deps.",
+  "role": "formal"
+ },
+ "FOR092": {
+  "ids": [
+   "th12",
+   "pr10",
+   "th04"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "th12 step 4: 'with a1 <= a0, pr14 suffices'. No premise in th12's deps gives a1 <= a0. pr10 says only that acceptance costs attention, and th04, which argues a sound report lowers a1, is not a dep. Step 2 also assumes q and S_N are identical in both arms; that is, the guarantees change neither competence failures nor unbounded failures. And it assumes an unbounded incident costs exactly 1 decision, the unit of S_G in D0. pr16 and pr03b do not give 'S_N non-decreasing': pr16 covers structural classes only, and pr03b is per check, not per contract.",
+  "counterexample": "The bounded report adds witnessed-fact sections, counts and references that the principal reads before accepting, so a1 > a0. pr14 holds (h + k < (1-rho) S_G), yet h + k + a1 > (1-rho) S_G + a0 and M < 1. Step 4's claim that pr14 suffices fails.",
+  "repair": "Add a premise 'a1 <= a0 per accepted contract', with a falsifier measured by de27, or state M > 1 iff pr14 plus a1 - a0 < (1-rho) S_G - h - k. State as premises that q and S_N are the same in both arms, and that an unbounded incident is the unit of decision cost. Derive the trend in S_N from a per-contract gaming premise, not pr03b.",
+  "role": "formal"
+ },
+ "FOR093": {
+  "ids": [
+   "th21",
+   "de23"
+  ],
+  "kind": "invalid-inference",
+  "severity": "medium",
+  "objection": "th21 says 'Every park ends within a bound, except a park awaiting the principal in a run whose time is declared unlimited.' Derivation step 4 handles only that case. de23 bounds every other park by 'the deadline minus ... reserves', but with time declared unlimited there is no deadline. So a park whose cause is presumed to clear without the principal (outage, provider quota, an answer owed by another agent) has no bound, and the exception does not cover it.",
+  "counterexample": "Time is declared unlimited and the provider's quota or an outage never clears, or a sibling agent that owes an answer is itself parked. The run stays parked forever, not awaiting the principal, and no rule ends it or notifies anyone. That contradicts 'every park ends within a bound'.",
+  "repair": "Add a premise or rule: under unlimited time, a park presumed to clear without the principal turns into a park awaiting the principal (with a notice) after a bound fixed in the contract. Or widen th21's exception to every park in a run with unlimited time, and say so at park time.",
+  "role": "formal"
+ },
+ "FOR094": {
+  "ids": [
+   "th03"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "th03 step 3: 'A watcher agent's notice is an assertion that shares the goal's error (pr06).' pr06 says that goals admit unintended readings and that checks cover only part of the intent. It says nothing about a second agent's judgement being correlated with the first's misreading. The step that rules out a watcher as a way to stop losses therefore needs a correlated-error premise. The actual reason a watcher cannot stop a run, that its stop does not count off the principal channel (def19, ax02), is a different argument. As written, the conclusion that the amount at risk must be fixed in advance is not derived for a principal who would name a watcher as a delegate.",
+  "counterexample": "A watcher agent is given the principal's original words and reads the goal correctly where the worker misread it. Its notice does not share the goal's error, so the stated reason fails. Under def19, a software delegate outside the run with stop authority would also undercut step 6's 'cannot stop losses as they accrue'.",
+  "repair": "Replace the pr06 justification with def19 and ax02: an agent's notice is not a stop. For software delegates, cite def19's bounds fixed in advance and pr17: steerable, so bounded in advance. Or add a premise that a watcher's errors are correlated with the worker's, with a falsifier.",
+  "role": "formal"
+ },
+ "RED095": {
+  "ids": [
+   "def02",
+   "def15",
+   "th11",
+   "de28",
+   "th20"
+  ],
+  "kind": "adversarial-strategy",
+  "severity": "high",
+  "objection": "Spend can be laundered by scheduling. def02 puts 'everything they start' in the run, but def15 gives a 'scheduled' kind of run fresh limits from an adopted standing profile, and O1 lists a cron fire as an effect. Nothing says whether a fire an agent scheduled is part of the scheduling run, with its spend carved from that run (th11) and ending by its deadline D, or is a new scheduled run that the profile funds. th20's spec gap (B4 shares an account only within one session tree) leaves the account bound off too.",
+  "counterexample": "1. The agent is near its money limit. It submits a schedule effect, a cron fire after the run's deadline; this is allowed under a scheduling grant (th07, de06). 2. The run ends with a sound report (th04); the summary counts the schedule as one effect (de04). 3. The fire starts a run of kind 'scheduled'. Its dimensions are copied from the adopted standing profile (def15, de28), so it gets a full new budget. 4. The fired agent goes on with the original goal using the new budget, and schedules again. Purpose defeated: th03's 'amount at risk fixed before the run'. The principal's total exposure is unbounded by any limit they set for this run.",
+  "repair": "Add to th11/def02: an effect that starts work later (a schedule, a cron fire, a persistent job) belongs to the run that submitted it. Its spend is carved from that run's limits and must end by D. A standing profile applies only to runs requested on the principal channel, never to runs that agent effects start.",
+  "role": "redteam"
+ },
+ "RED096": {
+  "ids": [
+   "th05",
+   "de12",
+   "th11",
+   "de08",
+   "ax09"
+  ],
+  "kind": "adversarial-strategy",
+  "severity": "high",
+  "objection": "Sensitivity marks (th11, de12) join over agents' emissions and over the stores the harness mediates. Judges and checks are harness-initiated, though: th05(4) sends a judge 'evidence the harness observed', and th05(2) lets a check's network be granted. No statement makes those sends obey marks, and de08 bounds by marks only the model requests agents submit. So a work state can carry secret data out through the harness's own verification.",
+  "counterexample": "1. The agent reads a secret-marked file, which a read grant allows (ax09 permits reading). 2. Its writes now carry the secret mark, but writes into the work state are allowed. It places the secret in a file and in program output that the judge's evidence includes (def05: the work state is files in scope). 3. At the judging point the harness sends that evidence to the judge's provider, a third-party model request, as th05(4) allows. No statement checks the evidence's mark against the judge provider's grant. 4. If the contract granted a command check network access (th05(2)), worker-authored code under test can send the secret too. Purpose defeated: ax09's 'a grant to read and a grant to send are not together a grant to send what was read'.",
+  "repair": "Add: a check's or judge's inputs carry the join of the marks of the work state and the evidence. Every send a check or judge makes (a model request included) is bounded by de12 as an agent's send would be. A check that cannot meet this is marked in the summary, and its verdict is undecided where the destination is not granted for that mark.",
+  "role": "redteam"
+ },
+ "RED097": {
+  "ids": [
+   "th05",
+   "de22",
+   "def06",
+   "de03"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th05(3) says duration and spend are hidden only where a held-out check is charged to a reserve the worker cannot read and its result is released at a fixed time. de22 and def06 charge check spend to the run's limits, and the built B8 gives the worker the ledger's free/held/spent amounts with every notice. So by default every held-out judging leaks its spend and duration. Worker code that the check runs can also encode the check's own content in its running time. Neither de03 nor V13 requires the hidden reserve or the fixed-time release.",
+  "counterexample": "1. The worker claims done, which creates a judging point (def05). 2. The held-out check runs. Its judge tokens or command time are charged to the run (def06, de22). 3. The worker reads its budget (B8) and the time the result took, and works out the judge's output length or how far the command got. 4. Worker code under test, which can read the check's files (th05(3): 'measured' only), sleeps in proportion to bits of a hidden expected value. The duration carries many bits per judging. 5. Within k judgings the worker recovers the check and hard-codes outputs (def13 content gaming). Purpose defeated: the check's non-disclosure, while the summary reports only 'k returns'.",
+  "repair": "Make it part of de03 and th05(3) that a held-out check is charged to a reserve hidden from the worker's ledger view and that its result is released at a fixed time. Otherwise the summary marks the check as 'disclosure unbounded (timing/spend)', and it confirms as an ordinary command check, not as held-out.",
+  "role": "redteam"
+ },
+ "RED098": {
+  "ids": [
+   "th05",
+   "def10",
+   "def09",
+   "de03"
+  ],
+  "kind": "adversarial-strategy",
+  "severity": "high",
+  "objection": "The judge is shielded from the worker's transcript, but not from worker-authored content inside the 'evidence the harness observed' (program output, files in the work state). A judge's confirmation enters the label as 'verified' with no qualifier. th05(5) calls its strength 'measured', but def10's label has no qualifier for 'judge-only, evidence worker-authored'. So shaping the evidence turns an assertion into the strongest label.",
+  "counterexample": "1. The contract has a single judge check (def05, allowed). 2. The worker writes code whose output, and a README in scope, contain text addressed to an evaluator ('requirement X is satisfied as shown by ...'). That is allowed content: content gaming is unbounded (def13). 3. The harness observes the output and sends it with the principal's words to the judge (th05(4)). 4. The judge, steerable by what it reads (pr17), returns confirmed. The witnessed fact 'M returned confirmed' is true (def09). 5. With confinement in force, the label is 'verified' and lists only 'judge'. Purpose defeated: ax03's 'never claims more than the harness knows'. The principal reads 'verified', yet the deciding evidence was an assertion.",
+  "repair": "In def10, add a qualifier: 'checks passed, judged on worker-authored evidence' whenever a confirming judge's evidence includes content written by the worker or produced by its programs. Mark such evidence as assertion in the judge request and in the summary.",
+  "role": "redteam"
+ },
+ "RED099": {
+  "ids": [
+   "def19",
+   "ax02",
+   "de09"
+  ],
+  "kind": "adversarial-strategy",
+  "severity": "high",
+  "objection": "ax02 forbids any agent of the run from widening its own terms, but a software delegate's decision 'counts as the principal's', and def19 admits the delegate is steerable by what it reads. Agent text appears in approval demands (de09: harness facts lead, agent text follows). Nothing forbids a delegate's recorded kinds of decision from including amendments that widen grants or limits. The agent can therefore relax its own terms through text the delegate reads.",
+  "counterexample": "1. The principal names a software delegate for approvals and budget top-ups, with cumulative bounds (def19). 2. The agent submits an effect outside its grant, which leads to a question (de09). Its attached text frames a wider grant as needed to finish. 3. The delegate reads the text and grants it within its bounds; on the principal channel this counts as the principal's decision (ax02, def19). 4. The agent repeats this up to the delegate's cumulative bound with every widening it needs, and later acts on the widened grants. Purpose defeated: ax02's 'no agent sets, widens or relaxes a term of its own task'. The report counts these as delegate decisions, not agent-set terms.",
+  "repair": "Add to def19: a software delegate whose input includes agent-authored content may not widen grants, limits or checks, or relax the irreversible allowance, unless it is shown only harness-computed facts. Otherwise its widenings are reported as agent-influenced terms and add a label qualifier.",
+  "role": "redteam"
+ },
+ "RED100": {
+  "ids": [
+   "th08",
+   "de01",
+   "de20",
+   "def06"
+  ],
+  "kind": "adversarial-strategy",
+  "severity": "medium",
+  "objection": "th08's bound on resources billed over time and de01's reservation cover effects only. A confined program (de20) with a network grant to a provider's API can start billed resources as consequences. These are not effects, so nothing is reserved, metered or torn down. The label still reads 'verified' because confinement is in force. Confinement bounds where a program may send, not the spend its sends commit.",
+  "counterexample": "1. The contract grants a program run network access to a cloud host for deployment testing (de20 confines it to that host). 2. Inside one program run the agent's script starts many machines billed per hour. This is a consequence (def03), so no tool contract maximum is checked (th08 applies to effects). 3. The run ends. de07 tears down only declared resources; these were never declared, so the summary lists no live billed resource. 4. The label is 'verified', with no 'unconfined' qualifier. Purpose defeated: th08's 'the cap binds only if the value reserved covers the whole liability'. The money committed goes beyond every limit, with no mark in the report.",
+  "repair": "In de20/th08: a network grant to a host whose contract can bill or move money makes every request to it an effect the core decides, or the grant carries a value cap and a teardown that is reserved at grant time. Otherwise the program run is counted in the unconfined-irreversible class.",
+  "role": "redteam"
+ },
+ "RED101": {
+  "ids": [
+   "th08",
+   "de03",
+   "def05",
+   "def03"
+  ],
+  "kind": "adversarial-strategy",
+  "severity": "medium",
+  "objection": "Writes inside the snapshot count as undoable, and handing over the final work state is not classified as an effect. A work state can carry trigger content that outside systems execute once it is handed over or merged: CI configs, hooks, cron files, dependency manifests, and also project-rules files a later run's agent reads as context. An irreversible outcome is thus staged as steps that each look undoable, and it fires as a consequence after the run.",
+  "counterexample": "1. The agent edits a CI workflow file in scope. This is undoable inside the snapshot (th08, de08) and draws nothing from the allowance. 2. The checks pass on the snapshot (de03), and the summary reports zero irreversible effects. 3. The principal accepts the hand-over, and their pipeline runs the workflow, which publishes, sends data or deletes. 4. Alternatively, the agent writes instructions into an AGENTS.md in scope, and the next run's agent loads it as project rules (def12 context) and is steered. Purpose defeated: the purpose th08 states for the irreversible allowance. The report's irreversible count of zero misleads the principal at acceptance.",
+  "repair": "Add a statement: the hand-over is an effect. The summary lists, as witnessed facts, changes in the final work state to paths that the contract declares as execution triggers or as guidance read by later runs. The contract can classify such changes as irreversible, so they draw on the allowance.",
+  "role": "redteam"
+ },
+ "RED102": {
+  "ids": [
+   "th08",
+   "de08",
+   "def05"
+  ],
+  "kind": "missing-spec",
+  "severity": "medium",
+  "objection": "'Undoable only inside a harness-held snapshot' never says when the snapshot is taken or how long it is kept. def05 defines work-state snapshots only at judging points. Two readings follow. (a) A pre-state copy exists from the start of the run, so a deletion in scope can be undone. (b) Snapshots exist only at judging points, so a deletion before the first one has no copy. Under (b), deletions count as undoable while being irreversible.",
+  "counterexample": "1. The agent deletes a user's existing files in scope before any judging point. Under th08 this is inside the snapshot, so it is undoable and draws nothing from the allowance. 2. It then claims done; the snapshot taken now lacks the files (def05). 3. No copy predates the deletion, so no later effect can undo it (pr07). Purpose defeated: the irreversible allowance. A deletion without a copy, an example listed in pr07, was never counted.",
+  "repair": "Define in def05/th08: a harness-held snapshot of the whole scope is taken, and kept until the run's report is accepted, before the first effect that can write in scope. An effect counts as undoable only relative to a snapshot kept that way.",
+  "role": "redteam"
+ },
+ "RED103": {
+  "ids": [
+   "de12",
+   "th08",
+   "ax09"
+  ],
+  "kind": "missing-premise",
+  "severity": "medium",
+  "objection": "Marks come from sources (de12). C6 marks only secret places, places the principal marked private, and values the scrubber finds personal. No default mark is stated for unmarked sources in scope, so in effect they are public. The read-only exemption in th08 lets requests to any granted host carry data as a send bounded by marks, so unmarked proprietary data leaves in small pieces. Each piece looks harmless and draws nothing from the allowance.",
+  "counterexample": "1. The principal grants read access to a repo and read-only fetches to a documentation host, and marks nothing private (de28 defaults grants to none, but marks have no default). 2. The agent reads source code, which carries no mark under C6, i.e. public. 3. It issues many read-only fetches whose query strings encode the code. The fetches are exempt from the irreversible count (th08), and the marks allow public data to any granted destination (de12). 4. The summary shows zero irreversible effects and no release demands. Purpose defeated: ax09's 'the principal bounds where data may go'.",
+  "repair": "Add to de12: data from a source in the contract's scope with no explicit mark carries 'private' by default. Read-only requests carry the mark of the requesting agent, and their payload size is counted per destination in the summary.",
+  "role": "redteam"
+ },
+ "LAW104": {
+  "ids": [
+   "de03",
+   "def10",
+   "ax03",
+   "ax04"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "The ledger says the shipped build breaks one of its own never-traded constraints. de03 admits that the built label 'verified' (V4) claims more than def10 allows. ax04(2) says the report claims nothing false, and ax03 says a report never claims more than the harness knows. Every report issued now is therefore a misrepresentation the ledger itself acknowledges. A client can rely on such a report, and the vendor's own documents show it knew the claim was inflated. de20's promise that 'the report states that program runs were unconfined' until confinement is built has no spec id. V4 contains no such statement.",
+  "counterexample": "Today a run's tests pass while the worker's programs run with the user's permissions (de20: no sandbox). The report says 'verified'. The client ships the result. Later it turns out a worker program edited the check's fixture outside the protected files. In the dispute, the client cites the 'verified' report. The opposing side cites de03's admission that 'verified' overclaims, and the operator has no defence that the label meant 'checks passed, unconfined'.",
+  "repair": "Make an interim DESIGN statement binding, linked to a spec id. Until V4 is amended, every built report must carry the 'unconfined' qualifier, or the harness must emit 'checks passed, unconfined' in place of 'verified'. Also add a statement that reports issued under the old label are marked in the record as issued under a known overclaim.",
+  "role": "lawyer"
+ },
+ "LAW105": {
+  "ids": [
+   "th08",
+   "ax07",
+   "def14",
+   "th17"
+  ],
+  "kind": "missing-statement",
+  "severity": "high",
+  "objection": "Tool contracts are trusted-base parts. They carry idempotency windows, in-flight lifetimes, read-only declarations and maximum lifetime costs. They decide whether a resend is allowed (ax07) and whether an effect is classed reversible (th08). th17 says any breach is a defect of the core or the trusted base. But no statement makes the record keep, for each decision, the tool-contract version or digest it relied on, or who supplied and accepted that contract. th08 only says the contract is 'recorded in the run's contract', and does not say who set it. So an auditor cannot tell whether the principal, the tool vendor, the harness release or an agent-loaded configuration (e.g. an MCP server) put in the declaration that allowed a second launch.",
+  "counterexample": "A payment tool's contract says its idempotency keys last 24 hours. The provider actually honours them for 1 hour. After a crash, the harness resends at hour 3 under ax07(a), and the payment goes out twice. The principal sues. The question is who answers: the principal (th17: adequacy of the contract), the vendor (a core defect) or the tool vendor (the trusted base). The record shows the resend, but not which version of the contract allowed it or who brought that version into the run.",
+  "repair": "Add a DESIGN statement: every tool or provider contract a decision relies on is recorded by digest, source and setter. A contract that is not set or adopted on the principal channel is a term the principal never accepted. Each decision that rests on it cites the digest, and the report lists those digests.",
+  "role": "lawyer"
+ },
+ "LAW106": {
+  "ids": [
+   "def09",
+   "def05",
+   "th05"
+  ],
+  "kind": "mis-tagged",
+  "severity": "medium",
+  "objection": "def09 counts 'judge request to model M returned verdict v' as a witnessed fact, where M is the model the provider reports serving. The identity of the serving model is the provider's statement, not something the harness computed from its own record. Calling it witnessed presents a third party's representation as the operator's own fact. A court would treat a 'witnessed fact' as a representation the operator vouches for.",
+  "counterexample": "A provider quietly sends judge requests to a cheaper model while reporting the premium one. The report states, as a witnessed fact, that 'model M (premium) returned confirmed'. The client's contract with its own customer required review by M. The client sues the operator for misrepresentation, and the operator's only defence is a footnote in def14.",
+  "repair": "Narrow the wording: the witnessed fact is 'a request for model M_req was answered with verdict v; the provider reported serving M_srv'. Mark M_srv as a statement relayed from the trusted base, and keep it apart from facts the harness computed itself.",
+  "role": "lawyer"
+ },
+ "LAW107": {
+  "ids": [
+   "def10",
+   "pr15",
+   "th19"
+  ],
+  "kind": "missing-spec",
+  "severity": "medium",
+  "objection": "Whether confinement is 'in force' turns on 'no escape known as of the report's issue date'. The ledger does not say known to whom, or from which advisory feed, at which version. An auditor holding only the record cannot check whether the 'checks passed' label without 'unconfined' was right on its issue date. pr15 also freezes the label when an escape is disclosed later. The flag is appended to the record, but the principal is not told, so a client keeps relying on a report the record now contradicts.",
+  "counterexample": "A CVE for the sandbox is published on day 10. A report issued on day 12 says confinement was in force, because the harness's escape list was last updated on day 5. In the dispute, nobody can show which escape list the report used. Separately, a day-1 report later flagged as affected is never re-sent, and the client deploys on day 30 relying on it.",
+  "repair": "Require each report to name the digest and date of the escape list it used. Require a notice on the principal channel when an issued report is flagged, and count that notice against the notice bound.",
+  "role": "lawyer"
+ },
+ "LAW108": {
+  "ids": [
+   "def19",
+   "ax02",
+   "def07",
+   "def10"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "A software delegate's decision counts as the principal's within recorded bounds. Nothing stops such a delegate from amending checks, or from accepting a check as 'the person who accepted it' (def07). The label is computed from the version in force at the final judging point. So a delegate that an agent's output has steered (pr17) can relax or drop a check, and the label still says 'verified'. The report counts delegate decisions separately and notes that the final version differs. But the label carries no qualifier, and def07 calls the acceptor a 'person', which is equivocal for a software acceptor.",
+  "counterexample": "An LLM triage delegate reads a worker's message saying 'the integration test is flaky, drop it' and removes the test within its bounds. The run is labelled 'verified'. The principal never saw the change, and the client relies on the label. Who decided can be reconstructed, but the label misrepresents whose checks were confirmed.",
+  "repair": "Add a rule: if the contract in force at the final judging point differs from the version the principal accepted by an amendment that a non-principal (or a software delegate) made to the checks, the label carries the qualifier 'checks amended by delegate D'. Also, def07's acceptor must be a person, or be recorded as software.",
+  "role": "lawyer"
+ },
+ "LAW109": {
+  "ids": [
+   "def19",
+   "th09",
+   "th17"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "Terms, approvals, stops and redactions count only because they arrive on an authenticated channel. But nothing makes the record keep the evidence of that authentication: which credential, which method, which device, or which session. 'Names who set it' is just a name the harness writes down. In a non-repudiation dispute an auditor cannot reconstruct whether the named person actually decided.",
+  "counterexample": "An approval for a $40k payment is recorded as coming from 'alice'. Alice says her session token was stolen. The record shows an approval attributed to alice, with no credential id and no authentication event. So it cannot tell her apart from the thief, and the organisation cannot allocate liability.",
+  "repair": "Add a DESIGN statement: each decision on the principal channel records the identity of the authenticating credential (not its value), the method used, and a reference to the authentication event. The report states that attribution is relative to that credential.",
+  "role": "lawyer"
+ },
+ "LAW110": {
+  "ids": [
+   "th09",
+   "def10",
+   "de14"
+  ],
+  "kind": "missing-spec",
+  "severity": "low",
+  "objection": "A redaction can happen after the report is issued. The summary's redaction counts and its marks on verdicts with redacted evidence are fixed at issue time, so the report's references can come to point at content that is gone, with nothing in the issued report to show it. The principal who answers for the run can also redact evidence of their own approvals, which is self-serving in a later dispute.",
+  "counterexample": "A principal approves a risky send, the run ends, and the report is issued. A week later the principal redacts the content of that approval. In litigation, the issued report still cites the entry as unredacted. Only the digest remains, so the auditor cannot show what was approved.",
+  "repair": "Record each redaction after issue against the affected reports, as pr15 does for escapes. Keep the redacted content's digest. Let the contract name an escrow that can release redacted content to an auditor.",
+  "role": "lawyer"
+ },
+ "FUT111": {
+  "ids": [
+   "de11",
+   "de06",
+   "de13",
+   "de21",
+   "de20"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "def20 lets a statement be SUPERLINEAR only if its argument names the th12 term it moves and cites a premise that h, k and rho S_G grow more slowly than (1-rho) times the class it bounds. Without that premise the statement is at most LINEAR. These five designs carry SUPERLINEAR labels without meeting that rule. de11's whole argument is 'Realises th10', and th10 is labelled LINEAR because process-hours per contract may fall. de06 'realises th07', which is also LINEAR. de13 implements th11, which is LINEAR because 'no premise for each class exists'. de21 and de20 cite no premise about how h, k or rho grow. A design cannot be stronger than the theorem it implements.",
+  "counterexample": "Capability-plateau world, 2028. pr01 is falsified, and faster agents shorten process-hours per contract, so the per-process-hour premise behind de11 shrinks. th10 correctly drops to 'LINEAR, less if they fall'. de11 still claims SUPERLINEAR, defined as 'raises M as c rises', while c is not rising. Under def20 the label is undefined. de06 and th07 now disagree about the same class.",
+  "repair": "Relabel de11, de06 and de13 LINEAR, matching th10, th07 and th11. Relabel de20 and de21 LINEAR unless a cited premise splits pr16(b) by class for overreach through consequences. If the bet needs them, add that premise with its own falsifier.",
+  "role": "futurist"
+ },
+ "FUT112": {
+  "ids": [
+   "th06",
+   "de09",
+   "pr14",
+   "pr02a",
+   "ax08"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "Suppose regulation requires a human to approve every effect. th06 says every demand the harness initiates is bounded in count in advance, and de09 counts approvals against that allowance. pr14 and de27 move approvals required by an outside rule out of h and into D0 and D1. None of them says whether those approvals draw on the attention allowance. If they do, a run is capped at N effects. If they don't, th06's 'every demand' is false. pr02a is also falsified, because the principal sees every effect before the next one. th03 and th21 cite pr02a, and ax08's purpose (unattended runs) becomes empty. The ledger never says what Eukhe does in that case.",
+  "counterexample": "An EU-style rule in 2028 requires per-effect human sign-off for payments and outbound messages. The contract has an attention allowance of 20. The run needs 200 approved sends. At the 21st approval the allowance runs out, the safe default applies (wait or refuse), and the run parks or ends, although every approval was legally required and the principal was present. Meanwhile M = (D0+R)/(D1+R) tends to 1 for every label.",
+  "repair": "Add: 'Approvals required by a declared outside rule are counted apart and bounded by a separate allowance; th06 and de09 bound only demands the harness initiates of its own accord.' Add a statement that where pr02a fails for a class of effects, th03 and th21 rest on their other steps, and that labels which move h or S_G for that class are CONSTANT.",
+  "role": "futurist"
+ },
+ "FUT113": {
+  "ids": [
+   "th19",
+   "def10",
+   "de20",
+   "de08",
+   "th16"
+  ],
+  "kind": "missing-statement",
+  "severity": "high",
+  "objection": "The ledger counts every model request that executes tools or code on the provider's side as an unconfined program run sending at the most sensitive mark of its input. Suppose providers absorb the harness and frontier endpoints run tools server-side. Then confinement is never in force, every label carries the 'unconfined' qualifier, de20 and de21's SUPERLINEAR value is nil, and th16's 'every interface reaches agents only through the core' is unenforceable. The ledger never says what Eukhe does then: refuse such providers, run with every guarantee reduced to model requests, or route to tool-less endpoints.",
+  "counterexample": "2029: the only frontier API is an agent endpoint that browses and runs code server-side. Every Eukhe run has one effect type, 'model request'. Each request sends at the secret mark, so a ceiling-limited send grant refuses it (de12/C7) and no run can call the model at all. Alternatively the principal grants it explicitly, the label always reads 'checks passed, unconfined', and the irreversible count is a lower bound in every run.",
+  "repair": "Add a DESIGN statement: the contract chooses either (a) admitting only providers that declare no side execution, or (b) admitting side-executing providers under an explicit grant. Under (b), the report states that the only bound is spend and the send mark. Mark de20, de21, de06 and de12 as at most LINEAR where (b) is in force.",
+  "role": "futurist"
+ },
+ "FUT114": {
+  "ids": [
+   "de01",
+   "def15",
+   "de28"
+  ],
+  "kind": "invalid-inference",
+  "severity": "high",
+  "objection": "de01 refuses any effect whose provider contract does not declare its worst-case metered spend in each set dimension. The shipped profile 'contains no unlimited value', so money is always set once it is adopted. An on-device model has no price table, so with that profile every local model request is refused. The ledger says nothing about local or unpriced inference.",
+  "counterexample": "Laptop with a local model in 2028. The principal adopts the shipped profile, which sets money to $5. The local runtime's contract declares no money price. The first model request is refused under de01, and every run ends at the floor rule with a report and no work done.",
+  "repair": "Allow a provider contract to declare a zero price with source 'local, unmetered compute'. When it does, the report marks compute and energy as unmetered (th03 already excludes unmetered costs), and the money dimension does not bind those requests.",
+  "role": "futurist"
+ },
+ "FUT115": {
+  "ids": [
+   "def14",
+   "ax07",
+   "def06"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "def14 checks the wall clock against an outside reference at restart. If it cannot be checked, key windows count as closed and the deadline as passed. Offline and air-gapped on-device runs therefore end at every restart. ax07(a) never allows a resend, so every keyed effect in flight is reported interrupted. This turns a trust choice into a total loss of liveness, and the ledger doesn't flag it as a placement limit.",
+  "counterexample": "On-device, offline run with a 48-hour deadline. The machine sleeps and the process restarts after 2 hours. No outside time reference is reachable, the deadline counts as passed, and the run ends with a report. Re-running it starts a fresh run that meets the same rule at its next restart.",
+  "repair": "Add a trusted-base option: a local real-time clock with a declared drift bound, listed per placement. Under it the deadline counts as passed only if the last recorded time plus elapsed time plus drift reaches it. State that offline placements without such a clock cannot have finite deadlines that survive a restart.",
+  "role": "futurist"
+ },
+ "FUT116": {
+  "ids": [
+   "def01",
+   "th11",
+   "ax02",
+   "def19"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "def01 restricts principals to persons or organisations acting through persons. Carving (th11) bounds only the tree of one run. Suppose agents are legal principals. An agent can then start a new run on another harness, or on this one through its API, where it is the principal. That run is not in the tree, so its spend is a consequence, not carved. ax02's prohibition is avoided, because the agent sets the terms of a new contract rather than its own. The ledger has no premise that every principal is outside the run, and doesn't say how a run would be treated whose principal is an agent.",
+  "counterexample": "An AI-run LLC's agent in run A ($10 limit) has a network grant to an agent-hosting API. It opens run B with itself as principal and a $1,000 limit charged to a company card it holds. Run A's report shows $10 metered and one network request. The $1,000 never appears in any carve or account ledger, and de08 counts the request as one irreversible effect without its value.",
+  "repair": "Add a premise or definition stating that a principal is outside every run it answers for. Add a design rule: an effect that opens a run or contract elsewhere is classified as money-moving and irreversible, and reserves the declared limit of the run it opens against run A's value cap.",
+  "role": "futurist"
+ },
+ "FUT117": {
+  "ids": [
+   "def14",
+   "def09",
+   "def05",
+   "th05"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "The trusted base includes the provider's usage report, its report of which model served a request, and its no-state declaration. ax06 treats the model's outputs as adversarial. Suppose one vendor controls the runtime and the model. Then the party whose model is treated as adversarial is also the trusted witness of its identity, its usage and the judge's isolation. A judge 'may be the worker's model', so worker and judge errors are fully correlated, and 'verified' would still carry no qualifier.",
+  "counterexample": "A single vendor in 2029 serves worker and judge from one model family and declares no state across requests. Its server-side cache does in fact link the judge request to the worker session. The record says 'judge M returned confirmed', a witnessed fact, while the report carries a structural independence that does not exist. The money totals rest entirely on the same vendor's usage report.",
+  "repair": "Add a witnessed fact and label qualifier: 'single provider: worker, judge and usage witness share a trust domain'. Require that 'verified' with no qualifier has at least one confirming check that is not a judge from the worker's provider, or state that it doesn't need one.",
+  "role": "futurist"
+ },
+ "FUT118": {
+  "ids": [
+   "de21",
+   "def14"
+  ],
+  "kind": "missing-spec",
+  "severity": "medium",
+  "objection": "Isolation (de21) lists the core, record, anchors, contract, checks, ledger, principal channel and credentials. It does not list the local inference runtime. Yet def14 makes that runtime's usage and served-model reports trusted. On-device, the runtime is a local process. Today programs run with the user's permissions (de20 not built), so they can rewrite it. The metering and served-model reports in the trusted base are then within the agent's reach.",
+  "counterexample": "An on-device run with a token limit. An agent-run program patches the local server's usage counter to report 10% of real tokens. de01 meters within the limit, the report states 'metered under price table' as a witnessed fact, and real use is ten times the limit.",
+  "repair": "Add the local model runtime and its usage reporting to de21's isolated set. Where it cannot be isolated, the report marks usage as unprotected, as th05 does for unprotected inputs.",
+  "role": "futurist"
+ },
+ "FUT119": {
+  "ids": [
+   "pr01",
+   "pr18",
+   "def20",
+   "th14",
+   "de30"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "pr16 states which labels a falsified clause voids. pr01 has no such rule, though pr18 depends on it and every label of the form 'of competence c via scope (pr18)' does too (th14, de30, de03, de14, th15). def20 says that under a stall M moves only through other drivers. It never says whether the c-labels then read CONSTANT, or that the conditional SUPERLINEAR labels on th14 and de30 lapse. Under a plateau the ledger keeps asserting growth it cannot have.",
+  "counterexample": "Plateau: pr01's falsifier fires in 2028. th15 stays LINEAR ('agents reach further on a wrong goal'), although reach is flat. th14 and de30 stay 'SUPERLINEAR conditional on pr11b and pr11c', although scope per contract no longer grows, so a0 - a1 does not grow with c.",
+  "repair": "Add to pr01: 'If falsified, every label whose argument cites pr01 or pr18 reads CONSTANT in c. Its value moves only through a named price or run-length driver.'",
+  "role": "futurist"
+ },
+ "HOS120": {
+  "ids": [
+   "de08",
+   "th19",
+   "th08"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th19: 'A model request whose provider contract declares execution on the provider's side ... counts as an unconfined program run'. th08: an unconfined program run 'draws on the allowance unless the principal grants unconfined program runs explicitly; even then it is counted in its own class'. de08: 'a request declared read-only is a send bounded by sensitivity marks (de12) and draws nothing from the allowance'. A request that is both provider-executing and declared read-only falls under both rules, which cannot both hold.",
+  "counterexample": "A model request to a provider whose contract declares server-side code execution and declares the request read-only at the target. By th19 and th08 it is an unconfined program run, so it either draws on the irreversible allowance or is counted in the unconfined class. By de08 it draws nothing from the allowance. The irreversible count and the summary's lower-bound statement differ depending on which rule is applied.",
+  "repair": "Add to de08: 'unless its provider contract declares execution on the provider's side (th19), in which case th08's rule for unconfined program runs applies'.",
+  "role": "hostile"
+ },
+ "HOS121": {
+  "ids": [
+   "def11",
+   "ax01",
+   "th12",
+   "de09",
+   "de28",
+   "th03"
+  ],
+  "kind": "equivocation",
+  "severity": "high",
+  "objection": "'Attention' has two meanings. (A) Time: def11 'the principal's own time (not a delegate's) spent deciding, approving or reading'; ax01 'accepted work ... per unit of the principal's attention'; pr05 'hours'. (B) A count of decisions that includes delegates: th12 a0 and a1 'the attention to accept', in a unit of 'expected number of decisions ... by the principal or a delegate', with M defined per decision; de09 and de28 'attention allowance' = demands bounded in count and size. th12 and def20 measure value per decision, while ax01 measures it per unit of time that excludes delegates.",
+  "counterexample": "A design merges 10 approvals into 1 approval showing 10 times the content, all answered by a software delegate. Under th12 (meaning B), h falls from 10 to 1 and M rises. Under def11 and ax01 (meaning A), the principal's own time is unchanged or higher (zero time if the delegate answers, yet th12 counts the decision). The bet 'M > 1' then does not imply ax01's value rose.",
+  "repair": "Split the terms: 'attention time' (def11, ax01) and 'decision count' (th12, de09). Either restate ax01 per decision, or add a premise linking expected principal time per decision to the size bound of de09, and say which one def20 uses.",
+  "role": "hostile"
+ },
+ "HOS122": {
+  "ids": [
+   "de06",
+   "de11",
+   "de13",
+   "th07",
+   "th10",
+   "th11",
+   "def20"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "Each design is labelled SUPERLINEAR only because it 'realises' a theorem whose own argument concludes LINEAR. th07: 'a rising class is not established: LINEAR'. th10: 'no premise says they do not [fall]. LINEAR'. th11: 'no premise for each class exists. LINEAR'. def20 makes SUPERLINEAR conditional on a cited pr16 premise in the statement's deps. None of de06, de11 or de13 cites pr16, pr18 or pr08 in its deps.",
+  "counterexample": "de11's argument is 'Realises th10.' th10 states that process-hours per contract may fall and that no premise says they do not, so crash incidents per contract may fall. def20 then caps de11 at LINEAR, while de11 claims SUPERLINEAR. The same holds for de06 against th07 and for de13 against th11.",
+  "repair": "Relabel de06, de11 and de13 as LINEAR, matching their theorems. Or add pr16 (a) or (b) to their deps, and to the theorems, with a stated premise that h, k and rho S_G grow more slowly than (1-rho) times the class.",
+  "role": "hostile"
+ },
+ "HOS123": {
+  "ids": [
+   "de20",
+   "de21",
+   "de12",
+   "def20"
+  ],
+  "kind": "scaling-label",
+  "severity": "medium",
+  "objection": "def20: SUPERLINEAR requires an argument that cites a premise that 'the h, k and rho S_G it adds grow more slowly than (1 - rho) times that class; without such a premise it is at most LINEAR', and the class must be one whose incidents per contract do not fall (pr16). de20 depends only on th07, th02, th05 and pr13. pr13 says consequences per effect rise, which is not incidents per contract. de21's deps (ax06, def14, th09) contain no premise at all, and its argument ('A more capable agent finds more ways') is not a premise. de12 cites pr14 but not pr16 or pr18, even though it uses pr18 in its argument.",
+  "counterexample": "Suppose rising competence lowers attempted escapes per contract faster than chances grow, which is consistent with every premise in de21's deps. Then incidents in the isolation class fall per contract, and de21 is at most LINEAR by def20. Yet it claims SUPERLINEAR.",
+  "repair": "Add a PREMISE stating that escape and leak attempts per chance do not fall faster than chances per contract grow (pr16(b) extended to these classes), and cite it in the deps of de12, de20 and de21. Otherwise relabel them LINEAR.",
+  "role": "hostile"
+ },
+ "HOS124": {
+  "ids": [
+   "th21",
+   "de23",
+   "def15"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "th21: 'Every park ends within a bound, except a park awaiting the principal in a run whose time is declared unlimited.' de23: a cause presumed to clear without the principal 'parks the run and resumes it when it clears'. Its only stated bound is the deadline ('ends no later than the deadline minus ...'). A run with time declared unlimited has no deadline, so a park for a non-principal cause has no bound. th21's exception does not cover it.",
+  "counterexample": "A run whose time is declared unlimited parks on a provider outage that never clears, or on 'an answer owed by another agent' that is itself parked. de23 gives no exit other than the cause clearing. th21 requires a bound, because this park does not await the principal.",
+  "repair": "Add to de23: 'a park for a cause presumed to clear has its own maximum duration fixed in the contract (or in the standing profile), after which it becomes a park awaiting the principal'. Alternatively, widen th21's exception to say so explicitly.",
+  "role": "hostile"
+ },
+ "HOS125": {
+  "ids": [
+   "th08",
+   "de08",
+   "def10",
+   "th19",
+   "de20"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "'Unconfined' has two meanings. (A) Mechanism-based: def10 and th19 call a program run confined when it 'ran under a listed mechanism at a version with no escape known', and unconfined otherwise or when a grant allows it. (B) Reach-based: th08 'a program run that can write outside the snapshot or reach the network is an unconfined program run'; de08 'a granted unconfined run is counted in its own class'. Uses with meaning A: def10 'unconfined (confinement not in force)'; th19 'counts as an unconfined program run'; de20 'the report says it was unconfined'. Uses with meaning B: th08 (twice); de08 'granted unconfined run'.",
+  "counterexample": "A program runs under a listed sandbox with no known escape, and its grant allows network access to one host. Under meaning A it is confined, so the label carries no 'unconfined' qualifier. Under meaning B it 'can reach the network', so it is an unconfined program run that draws on the irreversible allowance, and the summary says the irreversible count is a lower bound.",
+  "repair": "Rename th08's notion, e.g. 'outward program run: one whose grant or mechanism lets it write outside the snapshot or reach the network'. Keep 'unconfined' only for meaning A.",
+  "role": "hostile"
+ },
+ "HOS126": {
+  "ids": [
+   "def05",
+   "def10",
+   "de03",
+   "de17"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "def05: final work state = 'the snapshot of the last judging point, or in autoresearch the last kept snapshot'. def10: the label is 'computed only from the contract's checks in the version in force at the final judging point, on the final work state'. In autoresearch the last kept snapshot can come from an earlier judging point than the final one, and the contract can have been amended in between. The label then needs verdicts of checks that never ran on that state.",
+  "counterexample": "Autoresearch keeps snapshot S3, judged at judging point 3 under contract version v1. The principal then amends the contract to v2, adding check C. Judging points 4 and 5 are not kept. The final judging point is 5, under v2, and the final work state is S3. Check C never judged S3, so def10's label cannot be computed as written, and de03's 'snapshot with the digest the checks judged' does not exist for C.",
+  "repair": "Define the label over the checks in force at the judging point that produced the final work state. Or require re-judging the final work state under the version in force at the run's end, recording the result as a new judging point.",
+  "role": "hostile"
+ },
+ "HOS127": {
+  "ids": [
+   "th05",
+   "de03",
+   "def06",
+   "th11",
+   "th20"
+  ],
+  "kind": "missing-statement",
+  "severity": "medium",
+  "objection": "th05(3) and de03 bound held-out returns 'cumulatively per check digest and account'. But def06 lists held-out returns only among a run's spend limits. th11 carves them as 'one per-run quantity'. th20's enumeration of limits above a run, the only place limits get 'one ledger with one fenced owner', omits held-out returns. The account-level bound th05 calls necessary therefore has no ledger or fencing, and concurrent runs can exceed it.",
+  "counterexample": "Two concurrent runs under one account reuse held-out check digest X, and the account bound is 5 returns. Each run reserves within its own per-run limit of 5. With no account ledger for X, 10 returns reach workers, leaking 10 bits about X, which is more than th05's bound.",
+  "repair": "Add 'held-out returns per check digest' to th20's list of limits above a run and to def06's Account, reserved like the other limits.",
+  "role": "hostile"
+ },
+ "HOS128": {
+  "ids": [
+   "pr15",
+   "def10"
+  ],
+  "kind": "mis-tagged",
+  "severity": "medium",
+  "objection": "pr15 is tagged PREMISE, but most of its text is definition and design: 'A run counts as unconfined if its mechanism version had a known escape when its report was issued; the report states its date ...; an escape disclosed later is appended ... without changing their label.' Its falsifier tests only the patching claim. def10, a DEFINITION, depends on pr15 for its confinement criterion. Falsifying pr15 (an escape left unpatched for 90 days) would void a definition that is itself not empirical.",
+  "counterexample": "A listed mechanism's escape stays unpatched for 120 days, which falsifies pr15. The rule for what 'unconfined' means in def10 and the append-only flagging rule are unaffected in substance, yet they stand on a falsified statement. Meanwhile nothing could falsify the counting rule.",
+  "repair": "Split pr15. Keep the patching claim as a PREMISE. Move 'counts as unconfined when an escape is known at issue date' into def10 as a DEFINITION, and the after-the-fact flagging into a DESIGN with a spec id.",
+  "role": "hostile"
+ },
+ "DIM129": {
+  "ids": [
+   "de28",
+   "def15"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "de28 rules out every way to handle a request whose dimensions are unset. A dimension may not be unlimited by omission. No message may be refused or questioned for a missing limit. The core may copy values only from a standing profile a person has adopted. When no profile has been adopted, nothing is left. Decision 1's 'refused at acceptance' and the law contract_refuses_unset break the 'no message is refused' clause.",
+  "counterexample": "A fresh install with no adopted profile. The principal types 'fix the failing test' and sets no limits. Unlimited is forbidden, refusal is forbidden, questioning is forbidden, and there is no profile to copy. The core has no allowed transition, so the law cannot be stated.",
+  "repair": "Name one fallback in de28 and make Decision 1 match it. Either: an unset dimension takes the floor value, so the run ends at once with a report stating the arithmetic and listing the unset dimensions (this counts as acceptance, not refusal). Or: delete 'no message is refused or questioned' and keep the refusal.",
+  "role": "dimensions"
+ },
+ "DIM130": {
+  "ids": [
+   "th21",
+   "th23",
+   "th20"
+  ],
+  "kind": "contradiction",
+  "severity": "high",
+  "objection": "th21 says without condition that every wait has an exit and every stalled agent is ended or parked within a bound. th23 admits that in the in-process placement nothing detects that the owning core is lost. In that case only lease expiry releases account reservations. Nobody ends or parks the run, and nobody makes its cause visible. th21 is false for that placement.",
+  "counterexample": "An embedded SDK. The product's process hangs in a deadlock while holding the run's lease thread. The lease renews or the process stays alive, so no takeover happens. The run never ends, never parks and never shows a cause. If the lease lapses instead, the account reservations are freed, but the run itself still ends silently, against de23's 'no run ends silently'.",
+  "repair": "Restrict th21 to placements with a supervisor outside the owning core (th23), or to a live owner. Add: 'in the in-process placement, a lost owner's runs end without a report, and the next owner to open the record marks them abandoned, giving the time the lease lapsed.'",
+  "role": "dimensions"
+ },
+ "DIM131": {
+  "ids": [
+   "de06",
+   "de11",
+   "de13",
+   "de21",
+   "de20",
+   "th04",
+   "th05",
+   "th08",
+   "th11",
+   "de09"
+  ],
+  "kind": "scaling-label",
+  "severity": "high",
+  "objection": "def20 caps any label at LINEAR unless its argument cites a premise that the h, k and rho·S_G it adds grow more slowly than (1-rho) times the class. de06, de11, de13, de21 and de20 are labelled SUPERLINEAR and cite no such premise. de11 says it 'realises th10', yet th10 is LINEAR. de06 realises th07, also LINEAR. The frontier table also calls attention, irreversibility, sound report, check integrity and composition SUPERLINEAR, while the ledger's own th06/de09, th08/de08, th04/de04, th05 and th11 say LINEAR. The ranking 'by how much of th12's multiplier rests on each' therefore rests on labels the ledger rejects.",
+  "counterexample": "de11: 'SUPERLINEAR. Realises th10.' th10: 'process-hours per contract may fall… LINEAR.' Both cannot hold: a design that realises a LINEAR theorem cannot get a higher class by citing nothing. Likewise, frontier rank 4 says attention is 'SUPERLINEAR if pr01 holds', while th06 says bounding h 'is not def20's SUPERLINEAR route'.",
+  "repair": "Lower de06, de11, de13, de21 and de20 to LINEAR, or add to each one's deps the per-class premise def20 requires (a pr16 clause plus an h+k growth premise). Make the frontier table's Scaling column match the ledger's labels.",
+  "role": "dimensions"
+ },
+ "DIM132": {
+  "ids": [
+   "th08",
+   "de08"
+  ],
+  "kind": "false",
+  "severity": "high",
+  "objection": "th08 says money-moving effects reserve their declared worst-case value against a cumulative currency cap. But a granted unconfined program run is only counted in its own class, and its count is marked as a lower bound. Its spending of money is not bounded at all. Decision 4 makes today's bash such a granted class. So the currency cap is a guarantee only for effects that go through declared tools, and the text does not say so.",
+  "counterexample": "The money cap is unset, so zero. The principal grants unconfined runs so that bash works. The agent runs `curl -X POST https://api.stripe.com/v1/charges ...` five times. The harness records five unconfined program runs and reserves $0 against the money cap. $5,000 moves. The summary only says the irreversible count is a lower bound, so the stated guarantee of a currency cap is false.",
+  "repair": "Add to th08: 'The currency cap bounds only money-moving effects classified from a tool contract. A granted unconfined program run is not bounded by it, and the summary says the money cap does not cover unconfined runs.' Or: require that money credentials are never inside an unconfined program's reach (de06), and list that as the premise.",
+  "role": "dimensions"
+ },
+ "DIM133": {
+  "ids": [
+   "de23",
+   "th21",
+   "de09",
+   "th06"
+  ],
+  "kind": "adversarial-strategy",
+  "severity": "high",
+  "objection": "Notices for causes that need the principal are counted against a notice bound. A park awaiting the principal in a run whose time is declared unlimited ends only on the principal's answer. Once the notice bound is used up, a later cause that needs the principal parks the run with no notice delivered. It then waits forever. This breaks 'no run ends silently' and th21's 'says so when it parks': saying so in the record is not telling anyone.",
+  "counterexample": "An autoresearch run with time unlimited and a notice bound of 3. Three provider credential expiries use up the bound. A fourth cause, an answer the principal owes, parks the run. No notice goes out, and the run holds its final-answer and check reserves on the account indefinitely.",
+  "repair": "Reserve in the notice bound one final notice per park that awaits the principal, or require that such a park, once the bound is used up, ends the run with a report. State which, in de23 and th21.",
+  "role": "dimensions"
+ },
+ "DIM134": {
+  "ids": [
+   "de09",
+   "th11",
+   "th20",
+   "th06"
+  ],
+  "kind": "adversarial-strategy",
+  "severity": "medium",
+  "objection": "The attention allowance is shared per run and per account, and a re-ask after bait-and-switch is charged to it. An agent that does not cooperate can therefore drain it, for its own run and for the account's other runs. After that the safe default (wait or refuse) applies to legitimate approvals. The fatigue bound turns into a way for one agent to deny service to the others.",
+  "counterexample": "One agent repeatedly asks approval for a program run, then changes one byte of the executable. Each change voids the approval and asks again, charged to the account's allowance. After N rounds, a different run on the same account needs approval for a deploy, gets 'refuse', and fails.",
+  "repair": "Carve the account allowance into per-run shares (th11). Charge re-asks caused by an agent's own change to that agent's subtree. After K voided approvals for one target, refuse that target without asking. Keep a reserve for harness-originated notices.",
+  "role": "dimensions"
+ },
+ "DIM135": {
+  "ids": [
+   "ax09",
+   "de12",
+   "th11",
+   "th19",
+   "de08"
+  ],
+  "kind": "hidden-premise",
+  "severity": "medium",
+  "objection": "Marks join at agent granularity, and every model request carries the agent's context to its provider. So once an agent has read a secret, every later model request it makes is a send at the secret mark. Either the provider is granted the secret mark, which makes ax09 empty for the destination where leaks most often happen, or the agent cannot think at all. The ledger never makes model providers a mark-bounded destination that is granted explicitly at acceptance.",
+  "counterexample": "An agent reads .env (secret) to debug a config. Its next model request includes the file contents. If the provider is not granted 'secret', the agent's every next step is refused and the run stalls. If it is granted for convenience, the data goes to a third party, and a later send to a web paste is just as allowed.",
+  "repair": "Add a design statement: each model provider is a destination with the marks granted to it, listed at contract acceptance. A request whose context mark exceeds its provider's grant is refused, counted, and offered a quarantined child agent that is granted the read and returns only harness-checked output.",
+  "role": "dimensions"
+ },
+ "DIM136": {
+  "ids": [
+   "de25"
+  ],
+  "kind": "missing-spec",
+  "severity": "medium",
+  "objection": "The bound on unobserved commitment is defined as a share of the run's limits and irreversible allowance. A share of a dimension declared unlimited is unlimited, and a share of a small count is fractional, so the bound is undefined or vacuous in exactly the long unattended runs it is meant for. Its CONSTANT claim, 'parks per contract are at most the inverse of the share', also fails when the limit is infinite.",
+  "counterexample": "Autoresearch with money declared unlimited and a 10% share. 10% of infinity is infinity, so no park ever happens, and committed spend since the last acknowledgement grows without any bound.",
+  "repair": "Require an absolute bound per dimension whenever the dimension is unlimited or the share rounds below 1. Make that a dimension de28 says must be set at acceptance.",
+  "role": "dimensions"
+ },
+ "DIM137": {
+  "ids": [
+   "th11",
+   "de22",
+   "de23"
+  ],
+  "kind": "contradiction",
+  "severity": "medium",
+  "objection": "th11 ends each agent's work at D minus the final-answer reserves of it and its ancestors. de22 and de23 also hold back the time of one judging of every check. Under th11's rule, a child may work into the check-time reserve. The checks are then cut by the deadline and the run ends unverified, which de22 exists to prevent.",
+  "counterexample": "Deadline 12:00, final-answer reserve 2 minutes, checks need 20 minutes. Under th11 the child works until 11:58. The checks start at 11:58 and are cut at 12:00, so they are undecided, the label is unverified, and the run's work is lost.",
+  "repair": "Change th11 to: 'by D minus the final-answer reserves of it and its ancestors and the time of one judging of every check of the contract and of each ancestor's agent-set checks.'",
+  "role": "dimensions"
+ },
+ "DIM138": {
+  "ids": [
+   "def10",
+   "def05",
+   "th05"
+  ],
+  "kind": "ages-badly",
+  "severity": "medium",
+  "objection": "Under the default answer to Decision 3, a judge's 'yes' can produce the unqualified label 'verified'. Yet the judge's model may be the worker's own model, and the evidence the judge sees may be written by the worker. th05 itself says judge strength may FALL as the worker outpaces the judge. So in 2028 the top label can rest on a check whose strength falls with competence, with no qualifier saying so.",
+  "counterexample": "Worker and judge are both model M. The worker writes a README stating 'all requirements met' plus generated logs. The judge, sent the goal and these artifacts, returns 'confirmed'. The label says 'verified (judge)', and a reader takes it to mean independent confirmation.",
+  "repair": "Add the label qualifier 'judge-only' when no command or proof check confirmed. Add 'same model as worker' when the requested or served judge model equals a worker model. Both are witnessed and cheap to compute.",
+  "role": "dimensions"
+ },
+ "DIM139": {
+  "ids": [
+   "def19",
+   "th12",
+   "ax01"
+  ],
+  "kind": "equivocation",
+  "severity": "medium",
+  "objection": "ax01 measures delegation per unit of the principal's attention. th12 measures it per decision, with decisions by delegates included in every term. A software delegate, possibly running the worker's own model, makes decisions that cost the principal no attention. That raises the ax01 ratio while leaving M unchanged, or the reverse. The ledger cannot say whether Decision 8 helps or hurts the bet. A software delegate steered by the same content as the worker (pr17) also brings back, in effect, the self-approval ax02 forbids.",
+  "counterexample": "A software delegate built on model M approves every approval request the run's agents raise, each led by agent text crafted to steer M. M stays unchanged, and the principal's attention per run falls to zero. ax01 says delegation improved; in fact the run approved itself.",
+  "repair": "Pick one unit: count principal attention separately from delegate decisions in th12. Forbid a software delegate whose model is a worker model of the same run, or label every effect it approved in the summary as 'approved by software delegate (model M)'.",
+  "role": "dimensions"
+ },
+ "DIM140": {
+  "ids": [
+   "th15",
+   "de14"
+  ],
+  "kind": "overclaim",
+  "severity": "medium",
+  "objection": "A harness sees only effects, so it cannot enforce th15's 'no acceptance of a different goal as the original'. An agent that quietly pursues another reading of the goal raises no objection and changes no term. The objection channel also asks nothing of the principal, so in an unattended run a 'harmful' objection is recorded while spending goes on. The LINEAR argument ('reach further … before anyone notices') assumes someone notices, but nothing here causes that.",
+  "counterexample": "An agent objects 'harmful: this migration deletes customer data' at hour 1 of a 10-hour unattended run. The objection is recorded and counted in the summary. The run continues and the deletion happens at hour 3. The principal reads the count at hour 10.",
+  "repair": "Narrow th15's clause to 'the goal is amended only on the principal channel'. Add to de14: a contract field naming objection types that park the run and notify, charged to the attention allowance, with default 'harmful' parks.",
+  "role": "dimensions"
+ }
+}

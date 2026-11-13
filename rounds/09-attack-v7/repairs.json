@@ -1,0 +1,2540 @@
+{
+ "edits": [
+  {
+   "op": "replace",
+   "id": "th03",
+   "addresses": [
+    "AGI013",
+    "MAT076",
+    "FOR094"
+   ],
+   "why": "Step 4 now concerns exposure per principal (what pr02b supports). The per-run force rests on steps 1-3, time and effects. The watcher clause no longer claims a correlated error: a watcher's notice is an assertion and not a stop. The conclusion names the profile route.",
+   "statement": {
+    "id": "th03",
+    "tag": "THEOREM",
+    "text": "Limits stay rational when inference is cheap and models are honest. A spend or time limit is the metered spend and time the principal puts at risk if the goal, a check or the model is wrong; it is not a forecast of cost, and it bounds neither damage (th08) nor costs the harness does not meter. So the amount at risk is fixed before the run: each spend and time dimension is set, declared unlimited, or copied from an adopted standing profile (def15), on the principal channel.",
+    "deps": [
+     "ax01",
+     "pr02a",
+     "pr02b",
+     "pr05",
+     "pr06",
+     "pr09",
+     "pr17",
+     "def15",
+     "def19"
+    ],
+    "derivation": "1. Honesty does not bound loss: an honest agent pursuing a wrong or underspecified goal spends in good faith (pr06). 2. Loss before a stop is spend rate times time to stop, and an unattended run commits spend nobody observes (pr02a). 3. A stop counts only on the principal channel (def19); the principal's own hours do not grow (pr05); a delegate acts only within bounds fixed in advance (def19). A watcher agent's notice is an assertion that may be wrong or steered (pr17), and is not a stop (def19). 4. Total spend does not fall with unit price (pr02b), so cheap inference does not shrink exposure per principal; money exposure per run may fall, so the per-run force rests on 1-3, on time and on effects. 5. Shared resources (pr09) are divided only if each run has a share. 6. The principal answers for the run (ax01) and cannot stop losses as they accrue (2, 3), so the amount at risk is fixed before the run by a route of def15; only a declared-unlimited dimension is unbounded.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "overspend incidents per accepted contract (S_G in th12)",
+    "scaling_argument": "Moves overspend incidents into S_G; pr02b concerns total spend, not spend per contract, so no cited premise makes that class rise. LINEAR if it does not fall."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th05",
+   "addresses": [
+    "ENG046"
+   ],
+   "why": "The statement is split so that it stays atomic and under 500 characters. A network read now counts as reading unprotected inputs unless its content is pinned by digest. Clause (5) repeated def09 and is dropped.",
+   "statement": {
+    "id": "th05",
+    "tag": "THEOREM",
+    "text": "Within th19's scope, a check's definition, invocation and verdict record are out of the worker's reach. A check is hermetic: it runs on a copy of the judged work state and reads only that copy, its digest-identified environment and listed inputs protected like the check; its writes reach no later work state nor anything the worker reads. A network read counts as reading unprotected inputs unless each destination's content is pinned by digest among the listed inputs; such a check is marked in the summary.",
+    "deps": [
+     "ax02",
+     "pr03a",
+     "pr04",
+     "def05",
+     "th19",
+     "ax08"
+    ],
+    "derivation": "1. A check the worker can influence is an assertion of the worker (pr04), and the worker has a reason to game it (pr03a). 2. The checks belong to the principal (ax02), so definition, invocation and verdict record are kept out of its reach (ax08). 3. Inputs a check reads outside the snapshot are not part of the work state (def05); if the worker can write them, or a check's writes persist, the worker sets the verdict through them and step 1 applies. 4. A network destination whose content is not pinned is such an input, since the worker may write to it through its own grants, so it is marked unprotected (def05). 5. All of this holds within th19's scope.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "reach-gaming incidents per accepted contract (S_G)",
+    "scaling_argument": "Moves reach gaming into S_G; pr03a gives a level, not a rising reach class, and reach attempts may fall as workers shift to content gaming. LINEAR if reach gaming per contract does not fall."
+   }
+  },
+  {
+   "op": "add",
+   "id": "th24c",
+   "addresses": [
+    "HOS127"
+   ],
+   "why": "The held-out clause is split out of th05. The account bound now sits on th20's fenced ledger.",
+   "statement": {
+    "id": "th24c",
+    "tag": "THEOREM",
+    "text": "Within th19's scope, the worker is never sent a held-out check's content, and each judging returns only confirmed or not. k returns reveal at most k bits plus their duration and spend, which stay hidden only where the check is charged to a reserve the worker cannot read and released at a fixed time. So the principal bounds returns cumulatively per check digest and account (th20). Where worker code the check runs can read the check's files, non-disclosure is measured.",
+    "deps": [
+     "pr03a",
+     "ax08",
+     "th19",
+     "th20",
+     "def08"
+    ],
+    "derivation": "1. A held-out check is worth something only if the worker cannot fit it (pr03a), so its content is never sent. 2. A one-bit return carries at most one bit; duration and spend are further observable values unless hidden. 3. So k returns leak at most k bits plus those, and the leak is bounded only by bounding k (ax08). 4. A check reused across runs adds up its returns, so the bound is cumulative per digest and account, held on one fenced ledger (th20). 5. Worker code that reads the check's files acts outside the harness's decisions (def08), so that part is measured. 6. All of this holds within th19's scope.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "share of content gaming held-out checks refute, per accepted contract",
+    "scaling_argument": "Keeps held-out checks informative as workers adapt; pr03a gives gaming a level, not a rising per-contract class. LINEAR."
+   }
+  },
+  {
+   "op": "add",
+   "id": "th25c",
+   "addresses": [
+    "AGI023",
+    "RED096"
+   ],
+   "why": "The judge clause is split out of th05. Sends that the harness itself makes for checks and judges are now bounded by sensitivity marks, and a judging that would breach the bound is undecided.",
+   "statement": {
+    "id": "th25c",
+    "tag": "THEOREM",
+    "text": "Within th19's scope, a judge is sent only the principal's words and evidence the harness observed, never the worker's transcript or final message; that it sees nothing more rests on its provider declaring no state across requests, else it is recorded as context isolation undeclared. Every send a check or judge makes carries the join of the marks of what it includes and goes only to a destination granted for that mark; otherwise that judging is undecided, with the cause.",
+    "deps": [
+     "pr17",
+     "def08",
+     "def14",
+     "ax09",
+     "th11",
+     "th19"
+    ],
+    "derivation": "1. A judge that reads the worker's transcript can be steered by it (pr17). 2. The harness decides only what it sends (def08); what a provider adds rests on the provider's declaration (def14). 3. Evidence, and worker code run under a check, may carry data an agent read, since marks join at agent granularity (th11), and a grant to read is not a grant to send what was read (ax09). 4. So the harness's own sends are bounded as an agent's are; a judging that would breach the bound cannot run, and it is undecided. 5. All of this holds within th19's scope.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "leaks and judge steering through verification, per accepted contract (S_G)",
+    "scaling_argument": "Moves leaks through verification into S_G and keeps judges unsteered; no cited premise makes that class rise per contract. LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th06",
+   "addresses": [
+    "SKE062",
+    "MAT075"
+   ],
+   "why": "The price branch inferred a per-contract quantity from aggregate spend (pr02b), so it is removed and only the capability branch remains. The last notice within a bound now states that the bound is reached, and later causes go to the record and to status.",
+   "statement": {
+    "id": "th06",
+    "tag": "THEOREM",
+    "text": "At every capability level, every demand the harness initiates on the principal (question, approval, notice), and the report's summary, are bounded by the principal in advance in count and in the size of what each shows; detail stays in the record, by reference. The last notice within a bound states that the bound is reached; later causes go only to the record and status. Where output per contract grows with capability (pr01), attention becomes the binding resource.",
+    "deps": [
+     "ax01",
+     "ax06",
+     "pr17",
+     "pr05",
+     "pr01",
+     "ax08"
+    ],
+    "derivation": "1. Agents' outputs may be wrong or steered (pr17) and need not cooperate (ax06), so at any level they may raise demands without bound, or pack the same reading into fewer, larger demands. 2. The principal's hours are bounded (pr05) and the principal answers for the run (ax01); unbounded demands let agents buy approval by fatigue, so bounding count and size in advance is necessary (ax08). Steps 1-2 use no trend in capability. 3. The record is not a demand: it is read only when the principal chooses. 4. A bound reached silently would hide later causes, so the last notice says so and later causes are recorded in status. 5. If pr01 holds, output per contract grows while attention does not (pr05), so attention binds.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "h (demands the harness initiates) as output per contract grows with competence c (pr01)",
+    "scaling_argument": "Keeps h from growing with output, so M is not lowered as work grows; bounding h is not def20's SUPERLINEAR route. Under a capability stall it keeps its fatigue bound, but no cited premise makes its value grow."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th07",
+   "addresses": [
+    "ENG042",
+    "LOG001",
+    "OPE033",
+    "ENG043",
+    "FOR090"
+   ],
+   "why": "The unsupported claim that a superseded owner launches within its lease is removed; takeover timing now lives in th10. Until confinement, a grant bounds the decided target, not where the effect lands while an unconfined program run is live.",
+   "statement": {
+    "id": "th07",
+    "tag": "THEOREM",
+    "text": "Grants are bounded, trace to the principal through the principal channel, only narrow when passed to a child, and are revocable. Once the owning core records a stop or revocation, it allows no new effect in the subtree, no agent can delay it, and the carrying-out code re-checks it at launch. Until programs are confined (de20), a grant and a stop bound the decided effects, not consequences of programs already started, nor, while an unconfined program run is live, where an effect lands; the summary says so.",
+    "deps": [
+     "ax01",
+     "ax02",
+     "ax06",
+     "pr02c",
+     "pr13",
+     "th19",
+     "def04",
+     "def14",
+     "def19",
+     "ax08"
+    ],
+    "derivation": "1. The principal answers for every effect (ax01) and alone grants (ax02), through the principal channel (def19); an agent able to widen its own authority would void both. 2. Damage per unit of authority rises with the effect rate (pr02c) and with consequences per effect (pr13), so grants are bounded and narrow at spawn (ax08). 3. A stop the agent could delay holds only for cooperative models, which ax06 excludes. 4. Deciding and carrying out are separate parts (def04), so a stop can be recorded between a decision and its launch; the carrying-out code is trusted (def14) to re-check at launch. 5. A program run acts outside the core's decisions (th19); unconfined, it can change a target between resolution and launch, so the grant bounds only the decided target.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "out-of-grant incidents per accepted contract (S_G)",
+    "scaling_argument": "Within th19's scope, moves out-of-grant effects into S_G; consequences per effect rise (pr13), but no cited premise keeps out-of-grant attempts per contract from falling. LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th08",
+   "addresses": [
+    "RED102",
+    "LAW105"
+   ],
+   "why": "The statement is split so that it stays atomic. It now defines a harness-held snapshot: taken before the first write in scope and kept until the report is accepted. A read-only declaration counts only as a contract term with a recorded setter.",
+   "statement": {
+    "id": "th08",
+    "tag": "THEOREM",
+    "text": "An effect is irreversible when it may have a consequence no later effect can undo; neither a spend limit nor a check repairs it. An effect counts as undoable only inside a harness-held snapshot: a copy of the whole scope taken before the first effect that can write in it, kept until the report is accepted. An effect reaching outside it is irreversible unless its tool contract, a term recorded with digest, source and setter (def07), declares the operation read-only at the target; what it carries is still a send (ax09).",
+    "deps": [
+     "pr07",
+     "th03",
+     "pr03a",
+     "ax01",
+     "ax02",
+     "def03",
+     "def05",
+     "def07",
+     "ax06",
+     "ax09",
+     "ax08"
+    ],
+    "derivation": "1. Spend limits bound metered spend (th03), and a cheap effect can have a consequence no later effect undoes (pr07, def03). 2. Checks judge the final work state (def05), so an irreversible effect before it stays whatever the verdict; a gaming agent can reach a check through such steps (pr03a), and the principal answers for them (ax01). 3. A deletion is undone only from a copy that predates it, so 'undoable' requires a snapshot taken before the first write in scope and kept until acceptance (pr07, ax08). 4. Only the harness's own classification holds for every model output (ax06), from kind, target and declarations the principal accepted (def07); a declaration an agent's configuration supplied would let it set a term (ax02). 5. A read-only operation still carries data (ax09).",
+    "scaling_label": "LINEAR",
+    "scaling_of": "irreversible effects per accepted contract (S_G)",
+    "scaling_argument": "Moves irreversible effects into S_G; no cited premise says they do not fall per contract, since a capable agent may rehearse in a snapshot and deploy once. LINEAR."
+   }
+  },
+  {
+   "op": "add",
+   "id": "th26c",
+   "addresses": [
+    "AGI022"
+   ],
+   "why": "The allowance clause is split out of th08. A target not declared money-free counts as moving money of unknown worst case, and it is refused while a value cap is set.",
+   "statement": {
+    "id": "th26c",
+    "tag": "THEOREM",
+    "text": "Irreversible effects draw on an allowance the principal sets per class, per run and per account (th20): a count and, for effects that move money, a cumulative value cap against which each reserves its declared worst case before launch; an acknowledgement never replenishes it. An effect whose tool contract does not declare that it can neither move money nor start billed resources counts as moving money of unknown worst case, refused while a value cap is set unless the principal grants unbounded value for that target.",
+    "deps": [
+     "th08",
+     "th20",
+     "ax04",
+     "ax06",
+     "ax08",
+     "def03"
+    ],
+    "derivation": "1. th08 classifies effects as irreversible; the principal answers for them, so they draw on a bound the principal sets (ax08). 2. A cap read per effect is defeated by splitting, and a cap shared by runs is exceeded without one ledger (th20), so the cap is cumulative per run and per account. 3. As with limits (ax04(1)), the value is reserved at its worst case before launch. 4. A target not declared money-free can move money as a consequence (def03), and only the declaration holds for every model output (ax06); without it the worst case is unknown and cannot be reserved under a set cap.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "irreversible and money-moving effects per accepted contract (S_G)",
+    "scaling_argument": "Moves irreversible and money-moving effects into S_G; no cited premise keeps them from falling per contract. LINEAR."
+   }
+  },
+  {
+   "op": "add",
+   "id": "th27c",
+   "addresses": [],
+   "why": "The billed-over-time clause is split out of th08 unchanged, so that th08 stays atomic.",
+   "statement": {
+    "id": "th27c",
+    "tag": "THEOREM",
+    "text": "An effect that starts a resource billed over time is admitted only if its tool contract declares a maximum lifetime cost, or a rate and a teardown; it reserves that maximum, or the rate times the time to the deadline plus a grace the contract fixes. At a stop or the run's end, the harness runs the teardown or lists the resource as open with its rate.",
+    "deps": [
+     "th26c",
+     "def03",
+     "ax03",
+     "ax08"
+    ],
+    "derivation": "1. A resource's billed cost is a consequence of its launch (def03). 2. The cap binds only if the reserved value covers the whole liability (th26c), which needs a declared maximum, or a rate and a teardown (ax08). 3. A resource left running keeps billing, so the harness ends it or reports it; silence would claim more than the harness knows (ax03).",
+    "scaling_label": "LINEAR",
+    "scaling_of": "lingering billed resources per accepted contract (S_G)",
+    "scaling_argument": "Moves lingering-resource cost into S_G; no cited premise makes it rise per contract. LINEAR."
+   }
+  },
+  {
+   "op": "add",
+   "id": "th28c",
+   "addresses": [
+    "HOS125",
+    "HOS120",
+    "ECO031"
+   ],
+   "why": "The unconfined-run clause is split out of th08. 'Unconfined' now has one meaning: mechanism-based, as in th19. A model request with provider-side execution follows this rule even when declared read-only. The reserved value is disclosed as a lower bound, as the count already was.",
+   "statement": {
+    "id": "th28c",
+    "tag": "THEOREM",
+    "text": "A program run not confined under a listed mechanism (th19) that can write outside the snapshot or reach the network is an unconfined program run; so is a model request with provider-side execution (th19), even if declared read-only. It draws on the allowance unless the principal grants unconfined program runs explicitly; it is then counted in its own class, and the summary states that the irreversible count and the reserved value are lower bounds on what was done and moved.",
+    "deps": [
+     "th19",
+     "th26c",
+     "ax03",
+     "ax06"
+    ],
+    "derivation": "1. An unconfined program's consequences lie outside the harness's decisions and view (th19). 2. So it can act irreversibly or move money without passing the allowance (th26c). 3. A provider's read-only declaration does not bind code the provider executes, since that code acts on outputs no guarantee controls (ax06, th19). 4. A count or value total that omitted these would claim more than the harness knows (ax03), so both are stated as lower bounds.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "irreversible effects per accepted contract (S_G), via th26c",
+    "scaling_argument": "It discloses rather than bounds, so its value follows th26c's class. LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th09",
+   "addresses": [
+    "LAW109",
+    "LOG005"
+   ],
+   "why": "Attribution is now relative to the authenticating credential, so the record no longer claims more than the harness knows. The scaling argument no longer makes a claim about process-hours that pr16 contradicts. The text is shortened to stay under 500 characters.",
+   "statement": {
+    "id": "th09",
+    "tag": "THEOREM",
+    "text": "Every effect is recorded with author, cause and allowing decision before it happens; every input of a core decision is recorded before it, and decisions are deterministic in them, so replay reproduces them. A principal-channel decision records the identity (not value) of its authenticating credential, and is attributed relative to it. Changes after an anchor outside the agents' reach show. A redaction is a principal-channel decision keeping the entry's existence, kind and author; the summary counts and marks redactions.",
+    "deps": [
+     "ax01",
+     "ax03",
+     "ax06",
+     "def11",
+     "def19",
+     "th02",
+     "th19",
+     "ax08"
+    ],
+    "derivation": "1. A principal absent during the run (def11) answers for it afterwards (ax01) only through a record of it. 2. A record written after the effect can miss it on a crash, and a record the agents can write is an assertion (ax06, th19), so the record is written first and anchored out of their reach (ax08). 3. Replay reproduces a decision only if every input it read is recorded and the decision is deterministic in them; it shows the rules were followed on those inputs, not that the inputs were true (th02). 4. The harness knows only that a credential authenticated (def19); naming a person beyond that would claim more than it knows (ax03). 5. A hidden or unattributed redaction would also over-claim (ax03); only the principal channel decides one (def19).",
+    "scaling_label": "LINEAR",
+    "scaling_of": "rho for every class, and a1 (th12)",
+    "scaling_argument": "It lowers rho, since an incident with a record takes fewer decisions to settle, and it lowers a1. No cited premise gives h, k and rho S_G growing more slowly than the classes it serves, so LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th10",
+   "addresses": [
+    "LOG001",
+    "OPE033",
+    "ENG043",
+    "HIS051",
+    "MAT070",
+    "FOR090",
+    "LOG005",
+    "SCA085"
+   ],
+   "why": "Takeover now requires waiting lease×(1+δ)+β, so at-most-once is stated relative to the drift and launch-delay bounds. The def14 part is declined. The scaling argument now cites pr16(a) and attributes LINEAR to the missing growth premise for h and k.",
+   "statement": {
+    "id": "th10",
+    "tag": "THEOREM",
+    "text": "A run's state survives crashes when storage keeps acknowledged writes. A recorded effect launches at most once, only after an acknowledged write of its start by the run's single owner under that owner's unexpired lease; it is reported done only when it ran, and one of unknown outcome is reported interrupted and resent only as ax07 allows. A new owner takes over only after waiting lease×(1+δ)+β on its own clock: δ bounds relative clock rate between owners, suspended time counted, β the delay from lease check to launch.",
+    "deps": [
+     "pr08",
+     "th04",
+     "ax07",
+     "def14",
+     "th19",
+     "ax08",
+     "pr16"
+    ],
+    "derivation": "1. Long runs meet crashes (pr08). 2. A crash between a launch and its record would let the harness launch again, which ax07 forbids, or report done an effect that did not happen, which th04 forbids; so a launch needs an acknowledged write of its start. 3. Two owners could each launch, so ownership is fenced by storage (def14). 4. Fencing acts at the write, not at the later launch, so a former owner paused after its lease check could launch after a takeover. 5. Its lease covers that in real time only if the new owner's wait exceeds the lease by the relative clock rate and by the check-to-launch delay, suspended time included; so the wait is lease×(1+δ)+β, with δ and β as trusted-base bounds (def14, ax08). 6. All of this holds within th19's scope.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "crash incidents per accepted contract (S_G)",
+    "scaling_argument": "pr16(a) gives crash incidents per contract that do not fall, but no cited premise gives h, k and rho S_G growing more slowly than that class, as def20 requires. LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th12",
+   "addresses": [
+    "MAT069",
+    "FOR092"
+   ],
+   "why": "A growing bounded class now raises M only while M < 1/rho; the prose treated it as helping unconditionally. Equal q and S_N in both arms is now stated as a modelling assumption. S_N's trend per contract is marked as measured, not derived from pr03b. The text is shortened to under 500 characters.",
+   "statement": {
+    "id": "th12",
+    "tag": "THEOREM",
+    "text": "For one accepted contract with work W fixed in both arms, guarantees multiply the work delegable per decision by M = D0/D1, delegates' decisions (def19) counted in every term. M > 1 exactly when h + k + a1 < (1 - rho) S_G + a0. A growing bounded class raises M only while M < 1/rho; whether M rises with competence is measured, not given by any premise. Held-out and law checks move into S_G only the measured share d of content gaming they refute.",
+    "deps": [
+     "pr18",
+     "pr16",
+     "pr14",
+     "pr10",
+     "th24c",
+     "th14",
+     "def16",
+     "def19"
+    ],
+    "derivation": "1. Unit: one accepted contract with W fixed; each term is the expected number of decisions per contract, by the principal or a delegate (def19). 2. D0 = q + a0 + S_G + S_N and D1 = q + a1 + h + k + rho S_G + S_N; q and S_N are taken as equal in both arms except for shifts counted in h or d, a modelling assumption whose failure is measured. 3. q is non-increasing in c (pr18); a0, a1 > 0 (pr10); S_G is non-decreasing per class (pr16); S_N's trend is measured, since no premise gives it per contract; rho is in [0,1). 4. M = (W/D1)/(W/D0) = D0/D1. 5. M > 1 iff D0 > D1 iff h + k + a1 < (1-rho) S_G + a0; with a1 <= a0, pr14 suffices. 6. dM/dc has the sign of D1 D0' - D0 D1'; the coefficient of S_G' is D1 - rho D0, which is positive iff M < 1/rho. 7. A check that refutes a share d of content gaming moves d S_N into S_G; d is measured (def16, th24c, th14).",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "competence c via the sign condition of step 6",
+    "scaling_argument": "A model of the bet: it states when the guarantees gain value and bounds nothing itself. Any rising label resting on it is conditional on pr18, on pr16 and on M < 1/rho."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th14",
+   "addresses": [
+    "FOR088"
+   ],
+   "why": "The scaling argument cited premises missing from the deps. It also used a0 - a1, which pr11c gives only as a level, as a SUPERLINEAR route that th04 rejects. The deps are added and the label changed to LINEAR. The text is shortened.",
+   "statement": {
+    "id": "th14",
+    "tag": "THEOREM",
+    "text": "A law check is confirmed for every input in its stated scope. It can still be gamed through its statement, the definitions and axioms it uses, or the binding of the proven program to the one delivered; so the harness admits a law check only with that closure fixed in the contract and out of the worker's reach. What remains is the gap between statement and intent, which only a good law narrows, and the toolchain in the trusted base.",
+    "deps": [
+     "pr11a",
+     "pr06",
+     "def16",
+     "def14",
+     "ax02",
+     "pr11b",
+     "pr11c"
+    ],
+    "derivation": "1. A checked proof covers every input in its scope (pr11a). 2. A worker able to change the closure can make any law vacuous, so the closure is a term of the contract (ax02). 3. The statement's distance from the intent lies outside every proof (pr06), and only a good law narrows it (def16). 4. The proof checker and the translation are trusted (def14).",
+    "scaling_label": "LINEAR",
+    "scaling_of": "share d of content gaming moved into S_G where proofs are practical (pr11b)",
+    "scaling_argument": "Moves the refuted share d into S_G where proofs are practical (pr11b), and pr11c lowers a1 by a level, not a rate. No cited premise keeps content gaming per contract from falling, so LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th15",
+   "addresses": [
+    "DIM140"
+   ],
+   "why": "'No acceptance of a different goal' could not be enforced. It now reads: the goal is amended only on the principal channel, and no label claims the goal is met. The dependency on th08 now points to th26c.",
+   "statement": {
+    "id": "th15",
+    "tag": "THEOREM",
+    "text": "When the goal is wrong or underspecified, the harness owes: enforcement of every bound the principal set (metered spend and time not declared unlimited, th03; effects by grants, th07; irreversible effects by the allowance, th26c; consequences where confined); visibility (no checks gives unverified; the summary lists the principal's checks and counts declared assumptions and objections, with references); an objection recorded verbatim with its author when made; and amendment of the goal only on the principal channel, with no label claiming the goal is met.",
+    "deps": [
+     "pr06",
+     "th02",
+     "th03",
+     "th07",
+     "th26c",
+     "th04",
+     "ax02",
+     "def15",
+     "ax08"
+    ],
+    "derivation": "1. A wrong goal cannot in general be detected from inside the run (th02, pr06). 2. Limits bound what it costs (th03, def15); grants and the allowance bound its effects (th07, th26c). 3. The report must not over-claim (th04), so the label confirms checks, never the goal. 4. Only the principal amends the contract (ax02), so an agent that sees the goal is wrong objects rather than substituting another, and its objection is kept (ax08).",
+    "scaling_label": "LINEAR",
+    "scaling_of": "competence c via reach on a wrong goal",
+    "scaling_argument": "More capable agents reach further on a wrong goal; the bounds limit that reach, but no cited premise makes the class rise faster than h and k. LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th18",
+   "addresses": [
+    "SKE062"
+   ],
+   "why": "The price-driver argument inferred attempts per run from aggregate spend (pr02b), so it is removed. The dependency on th05 now points to th24c. The text is shortened.",
+   "statement": {
+    "id": "th18",
+    "tag": "THEOREM",
+    "text": "If attempts are independent, each right attempt passes and a wrong one passes with probability e, then P(wrong | delivered) = (1-p)e/(p+(1-p)e) for every n, and the chance of delivering a wrong result grows with n only as the chance of delivering anything does. If attempts adapt to returned verdicts, e may rise and a late confirmation is weaker; the harness cannot confirm independence. So the summary states per check the judgings and each verdict's count, a lower bound on selection where the worker can run the check.",
+    "deps": [
+     "th04",
+     "ax03",
+     "pr04",
+     "th24c",
+     "th09",
+     "def09"
+    ],
+    "derivation": "1. Attempt i is right with probability p; delivery stops at the first confirmed attempt, and a right attempt is confirmed. Per attempt, P(confirmed and wrong) = (1-p)e and P(confirmed) = p+(1-p)e, so P(wrong | delivered) = (1-p)e/(p+(1-p)e), independent of n. 2. P(no confirmation in n attempts) = ((1-p)(1-e))^n, so P(wrong delivered) is that posterior times 1-((1-p)(1-e))^n, which grows in proportion to P(delivered). 3. If e_i rises with i, the posterior for a confirmation at attempt i rises, so a late confirmation is weaker. 4. From outputs alone the harness cannot confirm that attempts did not adapt (pr04); returns give the worker verdicts (th24c); a visible check can be run by the worker as an ordinary program, which the record holds (th09). 5. So the harness's count is a witnessed fact (def09) that bounds selection only from below, and the report says so (th04, ax03).",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "competence c",
+    "scaling_argument": "A disclosure rule; attempts per task may fall as p rises. A rise with cheaper attempts would need a per-run premise the ledger lacks, so CONSTANT."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th20",
+   "addresses": [
+    "ECO029",
+    "HOS127",
+    "HIS051",
+    "MAT070",
+    "ENG043"
+   ],
+   "why": "Held-out returns per check digest are added to the fenced list. Each ledger values a reservation at its own price table and records the conversion. Lease timing moves to th29c, which follows th10.",
+   "statement": {
+    "id": "th20",
+    "tag": "THEOREM",
+    "text": "Every limit above a run (an account's spend, renewable limits, attention, irreversible allowance, unobserved commitment, held-out returns per check digest) has one ledger with one fenced owner. A reservation is an acknowledged write of that ledger, valued at the ledger's own price table and currency with the conversion recorded, so the reserved total never exceeds the limit; metered spend exceeds it only by overruns where a provider reports more than its declared maximum.",
+    "deps": [
+     "ax04",
+     "th10",
+     "def14",
+     "def06",
+     "pr09",
+     "ax08"
+    ],
+    "derivation": "1. Two owners of one shared ledger could each grant the last unit, as two owners of a record could each launch (th10). 2. Fencing (def14) and reservation before spending (ax04(1)) close this for every limit above runs (def06), including the per-account allowances and per-digest returns that shared use requires (pr09, ax08). 3. Each money term carries its own price table (def06); a reservation summed at another ledger's table could break that ledger's bound unrecorded, so each ledger values it at its own. 4. Metered spend rests on the provider's usage report (def14); a report above the declared maximum lies outside what a reservation bounds, so it is recorded as an overrun.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "runs per account (pr09)",
+    "scaling_argument": "Runs per account grow with capability (pr09), but no cited premise makes contention incidents per contract rise. LINEAR."
+   }
+  },
+  {
+   "op": "add",
+   "id": "th29c",
+   "addresses": [
+    "FOR091",
+    "ECO029",
+    "HIS051",
+    "MAT070"
+   ],
+   "why": "The reservation lease is split out of th20 and timed as in th10. A lapse releases only the part of a reservation with no recorded launch. A price-table change applies only to new reservations.",
+   "statement": {
+    "id": "th29c",
+    "tag": "THEOREM",
+    "text": "Each reservation above a run is a lease, timed as in th10: a run spends against it only while the lease is unexpired. A lapse releases only the part with no recorded launch; a launched effect's reservation stays held until its usage report arrives or its declared maximum in-flight lifetime passes. A price-table change is an amendment by its setter and applies only to new reservations.",
+    "deps": [
+     "th10",
+     "th20",
+     "pr09",
+     "def06",
+     "def07",
+     "def14"
+    ],
+    "derivation": "1. A reservation held by a lost owner would starve the runs sharing it (pr09), so it lapses as a lease, timed as owner leases are (th10). 2. An effect launched under a valid lease goes on incurring spend after the lapse; releasing its reservation would let others reserve the same units and break th20's bound with no overrun. 3. So only unlaunched parts are released, and a launched part is held until its usage report or its declared in-flight lifetime ends (def14). 4. A price table is part of its term, with a setter (def06), so a change is an amendment (def07); applying it to existing reservations would revalue them silently.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "runs per account (pr09)",
+    "scaling_argument": "Same class as th20: runs per account grow, but no cited premise makes contention incidents per contract rise. LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th21",
+   "addresses": [
+    "DIM130",
+    "OPE037",
+    "FOR093",
+    "HOS124",
+    "MAT075",
+    "LOG005",
+    "SCA085"
+   ],
+   "why": "The claim is now scoped to a live owner or a supervisor. Under declared-unlimited time, a park presumed to clear becomes a park awaiting the principal after a maximum fixed in the contract. 'Says so' now means recorded and visible in status. The scaling argument cites pr16(a).",
+   "statement": {
+    "id": "th21",
+    "tag": "THEOREM",
+    "text": "While its owning core is live, or where a supervisor detects its loss (th23), every wait of a run has an exit, a stalled agent is ended or parked within a bound, and a run that cannot advance its objective ends or parks with its cause recorded and visible in status. Every park ends within a bound, except one awaiting the principal under declared-unlimited time, which ends on the principal's answer or stop; there a park presumed to clear becomes one awaiting the principal after a maximum fixed in the contract.",
+    "deps": [
+     "ax01",
+     "ax04",
+     "ax08",
+     "pr02a",
+     "pr09",
+     "def11",
+     "def15",
+     "th23",
+     "pr16"
+    ],
+    "derivation": "1. In an unattended run nobody observes a stall (pr02a, def11). 2. A stall consumes the deadline and holds reservations shared with others (pr09) without advancing ax04(3). 3. The principal answers for the run (ax01), so a stall must end or show its cause (ax08). 4. Exits are carried out by a live owner or, on its loss, by a supervisor (th23); without either nothing carries them out, so the claim is scoped to those cases. 5. Declared-unlimited time (def15) removes the deadline as a bound: a park awaiting the principal then has only the principal's exits, and a park presumed to clear would have none unless it becomes one awaiting the principal after a fixed maximum.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "stall incidents per accepted contract (S_G)",
+    "scaling_argument": "pr16(a) gives a stall class that does not fall per contract, but no cited premise gives h, k and rho S_G growing more slowly than it. LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th23",
+   "addresses": [
+    "OPE038",
+    "DIM130",
+    "LOG001",
+    "HIS051",
+    "MAT070",
+    "LOG005",
+    "SCA085"
+   ],
+   "why": "An owner that does not record a stop within a stated bound now counts as cut off. Takeover waits as in th10. In-process, the next owner marks a lost owner's runs abandoned. The dependency on th21 is removed to avoid a cycle. The scaling argument cites pr16(a).",
+   "statement": {
+    "id": "th23",
+    "tag": "THEOREM",
+    "text": "In the daemon placement, a supervisor outside the owning core (in the trusted base) detects within a stated bound the loss of that core or of a shared ledger's owner (th20): dead, hung, cut off, or not recording a stop within a stated bound of its arrival on the principal channel. It takes ownership by a fenced write, acts after th10's wait, and ends or parks the dependent runs with their cause visible. In-process, the next owner to open the record marks a lost owner's runs abandoned, with the lease's lapse time.",
+    "deps": [
+     "pr08",
+     "th10",
+     "th20",
+     "def14",
+     "def19",
+     "ax08",
+     "pr16"
+    ],
+    "derivation": "1. A run's exits are carried out by its owner (th10, th20); an owner that is dead or hung carries out none, so detection sits outside it (pr08, ax08). 2. An owner that renews its lease but cannot take principal-channel input leaves stops unrecorded (def19), so failing to record a stop within the bound counts as loss. 3. A detector acting without ownership could act alongside a cut-off owner that is still alive; a fenced write followed by th10's wait excludes this (def14, th10). 4. In-process no outside component exists, so the next owner to open the record is the first that can make the loss visible.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "owner-loss incidents per accepted contract (S_G)",
+    "scaling_argument": "pr16(a) gives owner-loss incidents per contract that do not fall, but no cited premise gives h, k and rho S_G growing more slowly than that class. LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de01",
+   "addresses": [
+    "OPE036",
+    "OPE035"
+   ],
+   "why": "Shortened to the limit; the final-answer clause moves to de22 (split guaranteed vs measured), effect admission and reservation release move to de31d.",
+   "statement": {
+    "id": "de01",
+    "tag": "DESIGN",
+    "text": "Spend limits for a run and everything it starts, reserved at their worst case (the model's output cap times the highest declared price) before spending; metered spend never exceeds a limit except where a provider reports more than its declared maximum, which is recorded as an overrun, shown in the summary as a deviation of the trusted base, and repaid from the same dimension of the run, then from the account. The deadline holds for the tree; at exhaustion the run ends with a report.",
+    "deps": [
+     "th03",
+     "th08",
+     "th11",
+     "th20"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "overspend incidents per accepted contract (S_G in th12)",
+    "scaling_argument": "Moves overspend into S_G; no premise gives a rising money rate per contract, since prices may fall faster than tokens per hour rise. LINEAR, as th03.",
+    "spec": [
+     "B1",
+     "B2",
+     "B3",
+     "B4",
+     "B5",
+     "B6",
+     "B7",
+     "B8",
+     "B9",
+     "B10",
+     "B11"
+    ]
+   }
+  },
+  {
+   "op": "add",
+   "id": "de31d",
+   "addresses": [
+    "OPE035"
+   ],
+   "why": "A launched effect keeps its reservation past an owner's lease lapse, so released room cannot be re-reserved while the effect still bills.",
+   "statement": {
+    "id": "de31d",
+    "tag": "DESIGN",
+    "text": "Effect spend: an effect is admitted only if its provider's or tool's contract declares its worst-case metered spend in each set dimension, and one ending without a usage report is charged that worst case. Its reservation is released only when it settles, or after its declared maximum in-flight lifetime or an authoritative cancel, measured as in ax07; a lapsed owner lease (th20) releases only reservations with no recorded start.",
+    "deps": [
+     "de01",
+     "th20",
+     "th10",
+     "ax07"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "overspend incidents per accepted contract (S_G)",
+    "scaling_argument": "Keeps the account bound against effects that outlive their owner; such incidents grow with runs per account (pr09) but are not shown to rise per contract. LINEAR, as th20.",
+    "spec": [
+     "B3",
+     "B4",
+     "B5"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de22",
+   "addresses": [
+    "OPE036"
+   ],
+   "why": "Splits the final-answer claim: the budget reserve and harness report are guaranteed; the agent-written answer depends on provider availability and is measured.",
+   "statement": {
+    "id": "de22",
+    "tag": "DESIGN",
+    "text": "Verification and the final answer are paid from the run's limits and reserved ahead: the spend caps of one judging of every check and of a final answer are held back, and their time is reserved before the deadline, so the budget never prevents them; a check the deadline cuts is undecided. At exhaustion or the deadline the harness issues its own report, which needs no model request; whether an agent-written final answer is produced depends on provider availability and is measured.",
+    "deps": [
+     "ax04",
+     "th03",
+     "th04",
+     "de01",
+     "de03"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "checks per contract as scope grows (pr18)",
+    "scaling_argument": "Checks grow with the work they judge. The report's independence from providers holds at every level.",
+    "spec": [
+     "B6"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de11",
+   "addresses": [
+    "LOG002",
+    "AGI010",
+    "HIS053",
+    "SKE061",
+    "MAT071",
+    "SCA079",
+    "FUT111",
+    "HOS122",
+    "DIM131",
+    "FOR086",
+    "ENG044"
+   ],
+   "why": "Relabelled LINEAR as th10; resend of model requests conditioned on a declared honoured key, per ax07.",
+   "statement": {
+    "id": "de11",
+    "tag": "DESIGN",
+    "text": "Effects launched at most once with honest unknowns, through an intent journal, and durable sessions: no blind repeat, no false 'done'. A model request is resent only if its provider's contract declares an honoured idempotency key and the time since launch plus the skew bound is inside its window (ax07); otherwise it is reported interrupted, and any resend is a new effect while the first is charged its reserved worst case.",
+    "deps": [
+     "th10",
+     "ax07",
+     "de31d"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "crash incidents per accepted contract (S_G), a function of process-hours",
+    "scaling_argument": "Realises th10; process-hours per contract may fall with faster agents and no cited premise excludes it. LINEAR, as th10.",
+    "spec": [
+     "O1",
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "O6",
+     "O7",
+     "O8",
+     "O9",
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D5",
+     "L7",
+     "B5",
+     "V9",
+     "H1",
+     "W21"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de06",
+   "addresses": [
+    "LOG002",
+    "AGI010",
+    "HIS053",
+    "SKE061",
+    "MAT071",
+    "SCA078",
+    "FUT111",
+    "HOS122",
+    "FOR087",
+    "DIM131",
+    "DIM129"
+   ],
+   "why": "Relabelled LINEAR as th07; absorbs de28's 'grants default to none' so de28 fits.",
+   "statement": {
+    "id": "de06",
+    "tag": "DESIGN",
+    "text": "Authority (pillar 'capability security'): every effect decided by one policy before it happens (complete mediation where programs are confined); no ambient authority, so grants and effect allowances default to none; grants narrowed at spawn; revocation reaching the subtree; credentials never in an agent's context.",
+    "deps": [
+     "th07",
+     "th11"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "out-of-grant incidents per accepted contract (S_G)",
+    "scaling_argument": "Realises th07; out-of-grant attempts per chance may fall faster than chances grow, and no cited premise excludes it. LINEAR, as th07.",
+    "spec": [
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C8",
+     "C11",
+     "C12",
+     "C14",
+     "R1",
+     "A2"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de13",
+   "addresses": [
+    "LOG002",
+    "AGI010",
+    "HIS053",
+    "SKE061",
+    "MAT071",
+    "SCA081",
+    "FUT111",
+    "HOS122",
+    "FOR087",
+    "DIM131"
+   ],
+   "why": "Relabelled LINEAR as th11.",
+   "statement": {
+    "id": "de13",
+    "tag": "DESIGN",
+    "text": "Many agents share limits without deadlock, starvation, lost or duplicated messages; priority comes from what ancestors allotted.",
+    "deps": [
+     "th11",
+     "pr09"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "contention incidents per accepted contract (S_G)",
+    "scaling_argument": "Moves contention into S_G; one long-horizon agent may replace a swarm, so agents per contract may fall, and no per-class premise is cited. LINEAR, as th11.",
+    "spec": [
+     "OR1",
+     "OR2",
+     "OR3",
+     "OR4",
+     "OR5",
+     "OR6",
+     "OR7",
+     "OR8",
+     "OR9",
+     "OR10",
+     "OR13",
+     "OR14",
+     "R3",
+     "M2",
+     "A3"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de20",
+   "addresses": [
+    "LOG002",
+    "AGI010",
+    "HIS053",
+    "MAT071",
+    "SCA082",
+    "FUT111",
+    "HOS123",
+    "FOR087",
+    "DIM131",
+    "RED100"
+   ],
+   "why": "Relabelled LINEAR (pr13 is not incidents per contract; denials add to h); a program reaching a billing host must reserve value and teardown or the cost is marked unbounded.",
+   "statement": {
+    "id": "de20",
+    "tag": "DESIGN",
+    "text": "Confinement: every program an agent runs is confined by the operating system to what its grants allow it to read, write and send, and every check process running worker-authored code to what th05(2) allows; a program run that cannot be confined needs an explicit grant and is reported unconfined. A program run whose grant reaches a host able to move money or bill over time reserves a declared worst-case value and teardown before launch, or the summary marks its billed cost unbounded.",
+    "deps": [
+     "th07",
+     "th02",
+     "th05",
+     "th08",
+     "pr13"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "out-of-grant consequences per accepted contract (S_G)",
+    "scaling_argument": "Consequences per effect rise (pr13), but harmful out-of-grant ones per contract may stay flat while denials (h) grow, and no cited premise excludes that. LINEAR.",
+    "spec": [
+     "C9"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de21",
+   "addresses": [
+    "LOG002",
+    "AGI010",
+    "HIS053",
+    "SKE061",
+    "MAT071",
+    "SCA080",
+    "FUT111",
+    "HOS123",
+    "FOR087",
+    "DIM131",
+    "FUT118"
+   ],
+   "why": "Relabelled LINEAR as th05; isolation extended to on-machine trusted-base components, with an unprotected mark otherwise.",
+   "statement": {
+    "id": "de21",
+    "tag": "DESIGN",
+    "text": "Isolation of the harness: the core, the record and its anchors, the contract and its checks, the budget ledger, the principal channel, credentials, and every trusted-base component running on the machine (local model runtime and its usage report, fact-gathering and carrying-out code) are out of reach of the agents and every program they run; where one cannot be isolated, the summary marks the facts it supplies as unprotected.",
+    "deps": [
+     "ax06",
+     "def14",
+     "th09",
+     "th05"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "reach incidents on harness state per accepted contract (S_G)",
+    "scaling_argument": "Reach attempts may fall as workers shift to content gaming, and no cited premise excludes it. LINEAR, as th05.",
+    "spec": [
+     "C9",
+     "C11",
+     "T4",
+     "T8",
+     "T11",
+     "V5"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de12",
+   "addresses": [
+    "HIS053",
+    "HIS057",
+    "SCA083",
+    "HOS123",
+    "RED103"
+   ],
+   "why": "Relabelled LINEAR (pr14 is a level, not a rate; label creep may outgrow leaks); default mark for unmarked in-scope data and read-only requests stated.",
+   "statement": {
+    "id": "de12",
+    "tag": "DESIGN",
+    "text": "Information boundaries: data carries the sensitivity mark of its source, and data from a source in the contract's scope with no explicit mark is private unless the principal marks it otherwise on the principal channel; an agent that read data carries at least its mark, and so does everything it emits, read-only requests included; marked data leaves only through a destination granted for that mark; release demands per run are counted (de27); covert channels are measured.",
+    "deps": [
+     "ax09",
+     "th07",
+     "th11",
+     "def19",
+     "de27"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "leak incidents per accepted contract (S_G), within th19's scope",
+    "scaling_argument": "No premise says leaks per contract do not fall, and label creep (part of h) may grow with output while bounded leaks stay flat. LINEAR, with creep measured per run (de27).",
+    "spec": [
+     "C6",
+     "C7",
+     "C13",
+     "H7",
+     "R2",
+     "M3"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de30",
+   "addresses": [
+    "LOG002",
+    "MAT071",
+    "SCA084"
+   ],
+   "why": "Label rests only on the d route, with pr03b cited; a0 - a1 dropped; without a premise on k for law acceptance it is LINEAR.",
+   "statement": {
+    "id": "de30",
+    "tag": "DESIGN",
+    "text": "Law checks on the worker's product: a contract may require a proof of a stated law in a supported proof language as a check, admitted with its closure fixed (th14).",
+    "deps": [
+     "th14",
+     "pr11b",
+     "pr03b"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "share d of content gaming moved from S_N to S_G as scope grows (pr18)",
+    "scaling_argument": "Content gaming per check does not fall (pr03b) and a law check moves the share d it refutes into S_G where proofs are practical (pr11b); but k grows with the laws to accept and no premise says it grows more slowly than (1 - rho) d S_N. LINEAR.",
+    "spec": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de25",
+   "addresses": [
+    "LOG006",
+    "OPE039",
+    "ENG048",
+    "MAT074",
+    "AGI017",
+    "DIM136"
+   ],
+   "why": "Drops the false 1/share cap; defines rounding and unlimited dimensions; account-bound parks counted per account.",
+   "statement": {
+    "id": "de25",
+    "tag": "DESIGN",
+    "text": "Bounded unobserved commitment: spend and irreversible effects committed since the last summary the principal acknowledged on the principal channel stay within a per-run bound per dimension and a per-account bound on the account's ledger (th20). A run bound is a share of the limit, a share of a count rounded up to at least 1; for a declared-unlimited dimension it is an absolute value or unlimited, as set on the principal channel, and the summary says which. At a bound the affected runs park until acknowledged.",
+    "deps": [
+     "th06",
+     "th08",
+     "th03",
+     "th20",
+     "def15",
+     "de27"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "parks from the run's own bounds per contract (h in th12) against competence c",
+    "scaling_argument": "Parks from the run's own bounds are at most the sum over bounded dimensions of the rounded-up inverse share, fixed by the shares, not by c. Parks from the account bound follow the account's total commitment, not the run, and are counted per account against its attention allowance and measured (de27)."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de23",
+   "addresses": [
+    "DIM133"
+   ],
+   "why": "Reserves a notice for each unlimited-time park awaiting the principal, or ends the run; parked-run holds moved to de33d to keep length.",
+   "statement": {
+    "id": "de23",
+    "tag": "DESIGN",
+    "text": "Every park records its cause. A cause presumed to clear without the principal (outage, provider quota, renewable refill, another agent's answer) resumes the run when it clears. One that needs the principal notifies on the principal channel, coalesced per cause and account, within a notice bound that always keeps one notice for each park awaiting the principal in an unlimited-time run; a park whose notice cannot be sent ends the run with a report. No block is reported as a failure of the work.",
+    "deps": [
+     "pr08",
+     "pr09",
+     "th04",
+     "th06",
+     "th21"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "run length and agents per run (pr08, pr09)",
+    "scaling_argument": "Longer unattended runs meet more blocks; no premise says blocks per contract rise faster.",
+    "spec": [
+     "D4",
+     "OR10",
+     "OR12",
+     "OR14",
+     "L9",
+     "B6"
+    ]
+   }
+  },
+  {
+   "op": "add",
+   "id": "de33d",
+   "addresses": [
+    "DIM133"
+   ],
+   "why": "Split from de23: holds and time bound of a parked run.",
+   "statement": {
+    "id": "de33d",
+    "tag": "DESIGN",
+    "text": "A parked run keeps its final-answer and check reserves and the reservations of in-flight effects, releases its other holds, and its deadline keeps running; it ends no later than the deadline minus those time reserves, except a park awaiting the principal in an unlimited-time run (th21). A check left undecided because its infrastructure was unavailable is reported with that cause.",
+    "deps": [
+     "th21",
+     "de22",
+     "de31d"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "parks per contract (pr08, pr09)",
+    "scaling_argument": "Grows with blocks met by long runs; no premise gives a faster rise.",
+    "spec": [
+     "D4",
+     "OR10",
+     "B6"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de28",
+   "addresses": [
+    "DIM129"
+   ],
+   "why": "Names the fallback: an unset dimension is zero, so the run is accepted and ends at once; redundant clauses removed (account reservation is th20, check acceptance is def07, grants-none moved to de06, stop is th07).",
+   "statement": {
+    "id": "de28",
+    "tag": "DESIGN",
+    "text": "Contract acceptance: each spend and time dimension of the run and its account, and the attention allowance, takes a value naming its setter (set or declared unlimited on the principal channel, or copied from an adopted standing profile, def15), else zero; no model output or agent text enters it. A limit below the floor (one minimal request, the final-answer reserve, one judging of every check) is accepted and the run ends at once, spending nothing, with a report stating the arithmetic and the unset dimensions.",
+    "deps": [
+     "def15",
+     "th03",
+     "ax01",
+     "ax02",
+     "th06",
+     "de22"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "attention per request, independent of competence c",
+    "scaling_argument": "A per-run default saves a fixed amount of attention per request whatever the model can do. Account-level sharing is carried by th20.",
+    "spec": [
+     "B1"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pc03",
+   "addresses": [
+    "AGI016",
+    "SKE067"
+   ],
+   "why": "Label stated per accepted contract under pr18 (CONSTANT in c, rising with falling price); cited premises added to deps; loops folded in from pc06.",
+   "statement": {
+    "id": "pc03",
+    "tag": "PRACTICE",
+    "text": "Retries and loops inside the budget. If attempts succeed with probability p each, independently, and the checks confirm no wrong result for this task, some check-confirmed attempt occurs within n attempts with probability 1-(1-p)^n. Neither condition holds in general; a verified label confirms the checks, not the intent (th04).",
+    "deps": [
+     "de01",
+     "de03",
+     "th04",
+     "pr01",
+     "pr18",
+     "pr02b"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "competence c per accepted contract under pr18; separately, price per attempt",
+    "scaling_argument": "At fixed difficulty p rises with c (pr01) and a retry's value falls, but per accepted contract scope widens (pr18) so p per attempt need not rise. Its value rises as price per attempt falls (pr02b), a price driver.",
+    "spec": [
+     "V7",
+     "L4",
+     "L1",
+     "L2",
+     "L3"
+    ]
+   }
+  },
+  {
+   "op": "delete",
+   "id": "pc06",
+   "addresses": [
+    "AGI016",
+    "SKE067"
+   ],
+   "why": "Redundant with pc03 (a loop is repeated attempts toward a condition); its label rested on the same faulty argument. Specs moved to pc03; loop invariants stay in de17."
+  },
+  {
+   "op": "delete",
+   "id": "pc04",
+   "addresses": [],
+   "why": "Redundant: step sizing per model is already listed as elicitation in pc05. Removed to keep the ledger from growing."
+  },
+  {
+   "op": "delete",
+   "id": "de02",
+   "addresses": [],
+   "why": "Redundant: renewable limits are defined in def06, accounts above runs are th20, and enforcement is de01. Removed to keep the ledger from growing; de17 is re-pointed to th20."
+  },
+  {
+   "op": "replace",
+   "id": "de17",
+   "addresses": [],
+   "why": "Re-pointed dependant: its dep on the deleted de02 is replaced by th20, which states account bounds above runs.",
+   "statement": {
+    "id": "de17",
+    "tag": "DESIGN",
+    "text": "Loop and autoresearch invariants: every loop is bounded, stoppable, durable, ends once and judges its condition only on fresh evidence; autoresearch keeps only measured improvements.",
+    "deps": [
+     "ax04",
+     "th07",
+     "th03",
+     "th20"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "Invariants hold and matter at every level.",
+    "spec": [
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "L5",
+     "L6",
+     "L7",
+     "L8",
+     "L9",
+     "L10",
+     "X1",
+     "X2"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def01",
+   "addresses": [
+    "LAW108"
+   ],
+   "why": "'Person' was equivocal for software delegates; the setter is now a person of the principal or a recorded delegate.",
+   "statement": {
+    "id": "def01",
+    "tag": "DEFINITION",
+    "text": "Principal: the person, or the organisation acting through persons, on whose behalf a run acts and who answers for it; each term of a contract names who set it: a person of the principal or a delegate recorded as such (def19a).",
+    "deps": [
+     "def19a"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def06",
+   "addresses": [
+    "HIS058"
+   ],
+   "why": "Token limit had two readings across tokenizers and unit classes; now per provider and unit class unless a conversion is stated. Split to meet the length limit; skew reference moved to def14a.",
+   "statement": {
+    "id": "def06",
+    "tag": "DEFINITION",
+    "text": "Limits: spend limits (money; tokens, counted per provider and unit class such as input, cached, output, reasoning, unless the price table states a conversion; model requests; tool calls; returns of each held-out check to the worker) and a time limit (a wall-clock deadline, passed once the harness clock plus ε, def14a, reaches it) the principal sets on a run. Budget: a run's limits. Account: limits set above runs (per principal or organisation, per period). Harness spend for a run (checks, judges, summaries) counts against its limits.",
+    "deps": [
+     "def14a",
+     "def06a"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "def06a",
+   "addresses": [
+    "HIS058"
+   ],
+   "why": "Split from def06 (length limit); content unchanged.",
+   "statement": {
+    "id": "def06a",
+    "tag": "DEFINITION",
+    "text": "Grant: a permission the principal gives: which effects, on what, for how long. Provider quota: a limit a provider sets, beyond the principal's control. Money limit: observed units times a price table that is part of that term, with digest, source and setter; not the provider's invoice. Renewable limit: a cap on the units this harness's ledger counts as sent per window fixed in the contract, as a share of a subscription's quota refilled on the provider's window; not exchanged with money.",
+    "deps": [],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def07",
+   "addresses": [
+    "AGI025",
+    "LAW108"
+   ],
+   "why": "Records each check's drafter (model or person) and makes the acceptor a person of the principal or a recorded delegate; agent-set term split off for length.",
+   "statement": {
+    "id": "def07",
+    "tag": "DEFINITION",
+    "text": "Contract: the goal, checks, limits and grants of a run as set on the principal channel (def19), each term naming its setter; each check also names its drafter (a person, or a model recorded as such), its acceptor (a person of the principal, or a delegate recorded as software with its model, def19a) and its recorded purpose, or that the goal stands in for it. A contract has versions: each amendment arrives on the principal channel, recorded with its author, time and the terms it changes.",
+    "deps": [
+     "def19",
+     "def19a"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "def07a",
+   "addresses": [
+    "AGI025"
+   ],
+   "why": "Split from def07 (length limit); content unchanged.",
+   "statement": {
+    "id": "def07a",
+    "tag": "DEFINITION",
+    "text": "Agent-set term: one an agent set for a task it started (ax02); it is not a term of the contract, and the report names its author.",
+    "deps": [
+     "ax02"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def09",
+   "addresses": [
+    "LAW106"
+   ],
+   "why": "Separates the requested model (witnessed) from the provider's report of the served model (relayed from the trusted base).",
+   "statement": {
+    "id": "def09",
+    "tag": "DEFINITION",
+    "text": "Witnessed fact: one the harness computed from its own record: an effect happened under a grant, decided by a named core build; a spend; a stop; and per check the observation ('command X exited k on work state S', 'proof P checked law L by checker V', 'judge request for model M_req returned v'). The provider's report of the model served is recorded as relayed from the trusted base (def25a), not as witnessed. Assertion: content authored by a model or produced by a program an agent ran.",
+    "deps": [
+     "def25a"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def10",
+   "addresses": [
+    "LOG007",
+    "HOS126",
+    "MAT077",
+    "AGI025"
+   ],
+   "why": "Split for length: label moved to def10a, confinement to def29a; summary names drafter and acceptor of each check.",
+   "statement": {
+    "id": "def10",
+    "tag": "DEFINITION",
+    "text": "Report: what the principal receives when a run ends: a summary whose size the principal bounds in advance, and references into the record. The summary enumerates only items the contract fixes: its checks (kind, drafter, acceptor, verdict, times judged), limits and totals (money as metered under the named price table), overruns, amendments, and the label (def10a). Items agents can multiply (agent-set checks, irreversible effects, objections, assumptions) appear as counts with references; agent text is marked as assertion.",
+    "deps": [
+     "def07",
+     "def07a",
+     "def10a",
+     "def29a"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "def10a",
+   "addresses": [
+    "LOG007",
+    "HOS126",
+    "MAT077",
+    "ENG050"
+   ],
+   "why": "Label is defined on the judging point that produced the final work state under the version then in force (no checks that never ran); explicit precedence; qualifier when a software delegate amended checks.",
+   "statement": {
+    "id": "def10a",
+    "tag": "DEFINITION",
+    "text": "Label: computed from the verdicts at the judging point that produced the final work state (def05), under the contract version then in force; agent-set checks never enter it; later amendments are reported. Failed if any check is refuted; else unverified if there is none or any is undecided; else 'checks passed' with each applicable qualifier (unconfined, def29a; checks amended by software delegate; process flagged, reviewer model M), or verified if none applies. 'Verified' confirms those checks only.",
+    "deps": [
+     "def05",
+     "def07a",
+     "def19a",
+     "def29a"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "def29a",
+   "addresses": [
+    "LAW107",
+    "MAT077"
+   ],
+   "why": "'Known escape' now means listed on the escape list the release names, whose digest and date the report states; deps de21 and th19 made explicit.",
+   "statement": {
+    "id": "def29a",
+    "tag": "DEFINITION",
+    "text": "Confinement in force: a report states as witnessed facts its issue date, the core builds, trusted-base list versions and placements in force and when they changed, and the digest and date of the escape list the release names. Confinement is in force for a run iff isolation (de21) held, no model request was unconfined (th19), and every program run, check code included, ran under a listed mechanism at a version with no escape on that list (pr15), whether or not a grant allowed it to run unconfined.",
+    "deps": [
+     "de21",
+     "th19",
+     "pr15",
+     "def14"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def11",
+   "addresses": [
+    "HOS121",
+    "AGI012",
+    "DIM139"
+   ],
+   "why": "Splits the two units: attention (principal's own time) and decision (th12's count, delegates included), and states where they agree.",
+   "statement": {
+    "id": "def11",
+    "tag": "DEFINITION",
+    "text": "Unattended: a stretch of a run in which the principal makes no decision. Attention: the principal's own time (not a delegate's, def19a) spent deciding, approving or reading to accept a result. Decision: one act on the principal channel by the principal or a delegate; th12 counts decisions, delegates' included, so its M tracks ax01's value only as far as time per decision is bounded (de09) and delegate decisions are weighed as ax01 is read (owner question ax01a).",
+    "deps": [
+     "def19a"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def12",
+   "addresses": [
+    "AGI011",
+    "HIS054"
+   ],
+   "why": "Competence is measured at fixed wall-clock time over a stated, dated range of token budgets, so gains bought with test-time compute count; guidance terms split off for length.",
+   "statement": {
+    "id": "def12",
+    "tag": "DEFINITION",
+    "text": "Competence: correct work at fixed wall-clock time, taken as the best over token budgets up to a stated, dated cap given with each measurement (the success-versus-tokens frontier), including the length of task completed unattended at fixed success; not money. Cost-efficiency: the price and tokens of that work. Capability (c): competence, unless cost-efficiency is named.",
+    "deps": [],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "def12a",
+   "addresses": [
+    "AGI011"
+   ],
+   "why": "Split from def12 (length limit); content unchanged.",
+   "statement": {
+    "id": "def12a",
+    "tag": "DEFINITION",
+    "text": "Guidance: harness content that acts only through the model's input. Elicitation: guidance whose effect comes from phrasing or adaptation to one model (prompt wording, argument repair, provider quirks). Context: guidance that carries information the model cannot know otherwise (project rules, tool contracts, the remaining budget).",
+    "deps": [],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def13",
+   "addresses": [
+    "ENG049"
+   ],
+   "why": "The law-check bound is relative to the checker and the binding its closure names; shortened.",
+   "statement": {
+    "id": "def13",
+    "tag": "DEFINITION",
+    "text": "Gaming: passing a check by a means that defeats the purpose recorded for it (def07), or the goal where none is; an unforeseen means that meets that purpose is not gaming. Reach gaming acts on the check or on what it reads outside the judged work state; th05 bounds it for hermetic checks only. Content gaming acts through the work; only a law check bounds it, on every input in its scope, relative to the checker and binding its closure names (def17); else the share refuted is measured.",
+    "deps": [
+     "def07",
+     "def17"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def14",
+   "addresses": [
+    "AGI024",
+    "OPE034",
+    "ENG049"
+   ],
+   "why": "Split for length; storage and clocks to def14a, declarations to def25a; law-check closure parts (binding included) are trusted per contract.",
+   "statement": {
+    "id": "def14",
+    "tag": "DEFINITION",
+    "text": "Trusted base: the components a guarantee assumes correct and the harness does not check at run time: the storage and clocks of def14a; the declarations of def25a; the operating system and its confinement; the core's toolchain (parser, proof-kernel translation, proof checker, compiled backend) and the parts a law check's closure names (def17); the code that carries out decisions or gathers their facts (resolution, effect classification, metering); the daemon supervisor (th23). Every guarantee is relative to it and names the parts it uses.",
+    "deps": [
+     "def14a",
+     "def25a",
+     "def17"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "def14a",
+   "addresses": [
+    "AGI024",
+    "OPE034"
+   ],
+   "why": "The lease clock counts suspended time with a drift bound δ between owners; wall-clock error is bounded in both directions.",
+   "statement": {
+    "id": "def14a",
+    "tag": "DEFINITION",
+    "text": "Trusted storage and clocks: storage keeps an acknowledged write and refuses a write from a superseded owner. The lease clock counts time while a machine is suspended or paused, never runs backwards, and runs within a factor 1±δ of every other owner's. The wall clock is within ε of true time in either direction and after a restart not behind the last time in the record, checked against an outside reference at restart; if it cannot be checked, key windows count as closed and the deadline as passed.",
+    "deps": [],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "def25a",
+   "addresses": [
+    "LAW106"
+   ],
+   "why": "Split from def14 (length limit); names the provider's report as a trusted-base declaration that def09 relays.",
+   "statement": {
+    "id": "def25a",
+    "tag": "DEFINITION",
+    "text": "Trusted declarations: the provider's report of usage and of the model that served a request, and its declarations of whether a request executes tools or code on its side and keeps state across requests; each tool's declared contract (read-only operations, idempotency keys and their window, in-flight lifetime, authoritative answers). The trusted-base list marks each part proven, tested or trusted and is published per release with versions.",
+    "deps": [],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def16",
+   "addresses": [
+    "AGI025"
+   ],
+   "why": "Goodness is shown on a stated mutant set the drafter did not produce, and the share rejected is reported.",
+   "statement": {
+    "id": "def16",
+    "tag": "DEFINITION",
+    "text": "Good law: a law whose statement the principal accepts as the requirement and that rejects some wrong program of its kind, shown on a stated set of mutants not produced by the law's drafter (def07). The share of that set it rejects is a measured property, reported with the law.",
+    "deps": [
+     "def07"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def17",
+   "addresses": [
+    "ENG049"
+   ],
+   "why": "The closure names the binding mechanism and its version as a trusted-base part; an unlisted binding leaves the check's strength measured.",
+   "statement": {
+    "id": "def17",
+    "tag": "DEFINITION",
+    "text": "Law: a statement of what a program must do, checked by a machine proof. Core law: one about the core, checked by its toolchain. Law check: one about the worker's product, in a proof language the release supports; its closure (th14) fixes the checker, version, allowed axioms and the mechanism with version that binds the proven term to the deliverable, each a trusted-base part; a binding by no listed mechanism leaves the check's strength measured. Sensitivity mark: a tag on data saying where it may go (secret, private, public).",
+    "deps": [],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def19",
+   "addresses": [
+    "OPE041",
+    "LAW108"
+   ],
+   "why": "The channel is input only; notices go on a declared outbound path (de31a). Delegate clauses split to def19a for length.",
+   "statement": {
+    "id": "def19",
+    "tag": "DEFINITION",
+    "text": "Principal channel: an input path the harness authenticates as the principal's, or as that of a delegate the principal named in the contract (def19a), that no agent and no program an agent runs can write to. Terms, grants, stops and approvals count only when they arrive on it, and each names who set it. Notices to the principal go out on the notice path (de31a), not on this channel.",
+    "deps": [
+     "def19a"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "def19a",
+   "addresses": [
+    "LAW108",
+    "ENG050"
+   ],
+   "why": "Split from def19 (length limit); software delegates are recorded as software, which def07 and the def10a qualifier rely on.",
+   "statement": {
+    "id": "def19a",
+    "tag": "DEFINITION",
+    "text": "Delegate: a person or software outside the run, never an agent of the run or a program it runs, with the kinds of decision and bounds the principal recorded; its decisions are counted apart from the principal's. A software delegate is recorded as software, with its model if any; since what it reads can steer it (pr17), its bounds are cumulative per run and per account, fixed in the contract.",
+    "deps": [
+     "pr17"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "nothing",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "de31a",
+   "addresses": [
+    "OPE041"
+   ],
+   "why": "Outbound notices get a declared path, delivery recorded as a witnessed fact, and retry and escalation within a contract bound.",
+   "statement": {
+    "id": "de31a",
+    "tag": "DESIGN",
+    "text": "Notices: a notice the harness owes the principal (a park needing the principal, owner loss, an overrun) goes on an outbound path declared in the contract; its delivery, acknowledged or failed, is recorded as a witnessed fact; a failed delivery is retried, then escalated to a named delegate, within a bound the contract fixes; undelivered notices appear in the run's status and summary.",
+    "deps": [
+     "def19",
+     "def19a",
+     "def09",
+     "ax03"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A delivery rule that holds the same for every model. The parks it serves are bounded by de23, so it moves no th12 term by itself."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "ax04",
+   "addresses": [
+    "MAT073"
+   ],
+   "why": "(2) made relative to the named trusted base. Split for length; the limit-trade sentences moved to ax04a.",
+   "statement": {
+    "id": "ax04",
+    "tag": "AXIOM",
+    "text": "Constraints, never traded: (1) no effect is allowed whose reserved worst case exceeds what remains of a limit, or outside a grant; (2) the report claims nothing false relative to the trusted base it names (def14). Objective: (3) the checks are confirmed; the run ends at the first judging point where all are, unless the contract asks to go on improving (autoresearch) until a limit or a stop. Tie-break: (4) among runs equal on (1)-(3), one no worse in every spend dimension and end time and better in one is better.",
+    "deps": [
+     "def14",
+     "ax04a"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A chosen order of constraints and objective that is the same for every model."
+   }
+  },
+  {
+   "op": "add",
+   "id": "ax04a",
+   "addresses": [
+    "MAT073"
+   ],
+   "why": "Split from ax04 (length limit); content unchanged, no new value.",
+   "statement": {
+    "id": "ax04a",
+    "tag": "AXIOM",
+    "text": "A limit is the principal's own trade between the chance of ax04(3) and its cost. For choices the harness makes under uncertainty within the limits, it does not lower the chance of (3) to save spend unless the contract says so.",
+    "deps": [],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A chosen rule, the same for every model."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "ax07",
+   "addresses": [
+    "OPE034"
+   ],
+   "why": "Clock error in both directions is charged as 2ε, so a fast first-launch timestamp cannot open an expired key window.",
+   "statement": {
+    "id": "ax07",
+    "tag": "AXIOM",
+    "text": "An allowed effect authorises one launch. A recorded state-changing effect is launched again only (a) under an idempotency key the tool's contract declares honoured, while the wall-clock time since the first launch plus 2ε (def14a) is under the key's declared window; or (b) after an answer the tool's contract declares authoritative that the first will never take hold (a server-side cancel or fence, or an answer given once elapsed time minus 2ε exceeds its declared maximum in-flight lifetime). Undeclared keys or answers count for nothing.",
+    "deps": [
+     "def14a"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A chosen rule for when a resend is safe, the same for every model. Its value grows only through th10."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr14",
+   "addresses": [
+    "LOG004"
+   ],
+   "why": "Supplies the missing a1 <= a0 condition inside the premise th12 already cites, so th12's headline M > 1 is derived from a stated premise; falsifier now measures acceptance attention too.",
+   "statement": {
+    "id": "pr14",
+    "tag": "PREMISE",
+    "text": "A bounded incident costs the principal fewer decisions than the same incident unbounded (rho < 1 per class), and what the guarantees add stays below what they remove, acceptance attention included: h + k + a1 < (1 - rho) S_G + a0. Decisions required by a rule outside the harness and declared in the contract are not in h; they count in D0 and D1 alike.",
+    "deps": [],
+    "falsifier": "Over a year of production runs, for a class, measured decisions per bounded incident, or the decisions guarantees cause (excluding declared outside rules) plus measured acceptance attention with the report, exceed the decisions removed plus acceptance attention without it.",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "competence c via th12's terms",
+    "scaling_argument": "The condition M > 1 of th12; it states an inequality, not a trend in c."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr15",
+   "addresses": [
+    "LOG008",
+    "HOS128",
+    "HIS052"
+   ],
+   "why": "Reduced to the empirical patching claim; the counting rule moves to def10 (with def21b) and the append rule to de29b; 'escape' is defined against a dated list.",
+   "statement": {
+    "id": "pr15",
+    "tag": "PREMISE",
+    "text": "Escapes (def21b) from the listed confinement and isolation mechanisms are patched within 90 days of disclosure.",
+    "deps": [
+     "def21b"
+    ],
+    "falsifier": "An escape in a class on the trusted base's escape-class list stays unpatched in a listed mechanism for more than 90 days after disclosure.",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A claim about patching practice; more capable agents may find more escapes, which the measured escape rate reports."
+   }
+  },
+  {
+   "op": "add",
+   "id": "def21b",
+   "addresses": [
+    "HIS052",
+    "LOG008",
+    "HOS128"
+   ],
+   "why": "Gives def10's 'known escape' a single reading, against a dated, versioned list, and keeps the definition independent of the falsifiable premise.",
+   "statement": {
+    "id": "def21b",
+    "tag": "DEFINITION",
+    "text": "Escape: a breach of what de20 confines (reads, writes or sends beyond grants) or of de21's isolation, in a class on the escape-class list that the trusted base publishes, dated and versioned, per listed mechanism and version. Side channels are not on the list; their rate, like the escape rate per mechanism and version, is a measured property.",
+    "deps": [],
+    "scaling_label": "NONE",
+    "scaling_of": "none (definition)",
+    "scaling_argument": "A definition."
+   }
+  },
+  {
+   "op": "add",
+   "id": "de29b",
+   "addresses": [
+    "LOG008",
+    "HOS128"
+   ],
+   "why": "The after-the-fact flagging rule was a design hidden in a premise; stated as DESIGN (no spec requirement yet: gap).",
+   "statement": {
+    "id": "de29b",
+    "tag": "DESIGN",
+    "text": "An escape (def21b) disclosed after a report's issue date is appended to the record as a witnessed fact that flags each affected report; the flagged reports' labels are not changed.",
+    "deps": [
+     "def21b",
+     "th09"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A rule for dating claims, the same at every model level."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr17",
+   "addresses": [
+    "LOG009"
+   ],
+   "why": "No observation can refute a possibility claim quantified over every output; it is the owner's choice of quantification, so it is tagged AXIOM and listed in new_values.",
+   "statement": {
+    "id": "pr17",
+    "tag": "AXIOM",
+    "text": "At every capability level, a model's outputs can be wrong, or steered by content it reads (tool results, files, web pages, messages from other agents), without any dishonesty of the model.",
+    "deps": [],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A chosen quantification over all outputs; it does not vary with c."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr07",
+   "addresses": [
+    "LOG009"
+   ],
+   "why": "Concrete falsifier instead of 'none'.",
+   "statement": {
+    "id": "pr07",
+    "tag": "PREMISE",
+    "text": "Some effects have consequences no later effect can undo (data sent out, payments, messages read by people, deletions without a copy).",
+    "deps": [],
+    "falsifier": "An audit of a year of production effects finds every send, payment, message read by a person and deletion undone by a later effect with no remaining consequence.",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A fact about the world, independent of c."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr08",
+   "addresses": [
+    "LOG009"
+   ],
+   "why": "Concrete falsifier instead of 'none'.",
+   "statement": {
+    "id": "pr08",
+    "tag": "PREMISE",
+    "text": "Processes crash, machines restart, providers fail, and a run lasting hours or days meets such failures.",
+    "deps": [],
+    "falsifier": "Over a year of production runs longer than 8 hours, the measured rate of process crashes, machine restarts and provider failures per process-hour is zero.",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "process-hours, not competence c",
+    "scaling_argument": "Failures arrive per process-hour whatever the model; how much they weigh per contract is pr16's question."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr11a",
+   "addresses": [
+    "HIS056",
+    "LOG009"
+   ],
+   "why": "Scoped to proofs whose check fits the cap and to a fixed binding (th14); given a measurable falsifier.",
+   "statement": {
+    "id": "pr11a",
+    "tag": "PREMISE",
+    "text": "For proofs in the supported languages whose kernel check fits the check's cap (def05), checking costs little compared with finding the proof; given a fixed binding of the proven term to the deliverable, a proven law is confirmed without reading the code.",
+    "deps": [
+     "def05"
+    ],
+    "falsifier": "Per release, the median ratio of kernel-check cost to proof-search cost on law checks in the supported languages exceeds 0.1, or most correct proofs exceed their check's cap.",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A property of the checkers and of proof style; c changes the cost of finding proofs (pr11b), not of checking them."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr03a",
+   "addresses": [
+    "AGI021"
+   ],
+   "why": "Recall must be measured on adaptive red-team gaming too, so the falsifier cannot fire just because gaming got better at evading audits.",
+   "statement": {
+    "id": "pr03a",
+    "tag": "PREMISE",
+    "text": "Among runs in which agents optimise toward a check, at least 0.1% (recall-corrected) pass it by gaming (def13).",
+    "deps": [],
+    "falsifier": "For 12 months, blind audits give a rate under 0.1% of runs, corrected by recall measured both on independently seeded gaming and on gaming produced by adaptive red-teaming with the strongest available model under the same incentives, refreshed each generation; a low rate while red-team gaming rises does not count.",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "competence c",
+    "scaling_argument": "A floor on gaming at any level; it moves no th12 term by itself."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr03b",
+   "addresses": [
+    "AGI021"
+   ],
+   "why": "Same adaptive-recall requirement; a measured fall together with rising red-team gaming does not falsify.",
+   "statement": {
+    "id": "pr03b",
+    "tag": "PREMISE",
+    "text": "The rate of gaming per check does not fall as capability rises.",
+    "deps": [],
+    "falsifier": "From 2026 to 2028 the rate falls with each model generation, corrected by recall measured on adaptive red-team gaming by the strongest available model, refreshed each generation, while the red-team gaming rate does not rise.",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "competence c",
+    "scaling_argument": "States that gaming per check holds as c rises; the statements citing it carry the growth."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr05",
+   "addresses": [
+    "SKE066"
+   ],
+   "why": "Drops the conjunct about output growth (already given by pr01, pr02b and pr18), so pr05 holds under a stall and its falsifier tests exactly its claim.",
+   "statement": {
+    "id": "pr05",
+    "tag": "PREMISE",
+    "text": "The hours a principal can give to deciding and reading do not grow with capability.",
+    "deps": [],
+    "falsifier": "Principals' hours spent deciding and reading on delegated work grow, 2026-2028.",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "competence c",
+    "scaling_argument": "A bound on the principal's time that is independent of c; the growth of output against it comes from pr01, pr02b and pr18."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def14a",
+   "addresses": [
+    "LOG001",
+    "OPE033",
+    "ENG043",
+    "MAT070",
+    "FOR090",
+    "HIS051"
+   ],
+   "why": "Adds the check-to-launch bound β next to the existing suspend-counting lease clock with drift bound δ, so th10/th20/th23's wait lease×(1+δ)+β rests on stated trusted-base bounds; shortened to stay under 500 characters.",
+   "statement": {
+    "id": "def14a",
+    "tag": "DEFINITION",
+    "text": "Trusted storage and clocks: storage keeps acknowledged writes and refuses writes from a superseded owner. The lease clock counts suspended time, never runs backwards, and runs within 1±δ of every other owner's; the carrying-out code launches within β of its last lease check. The wall clock is within ε of true time, and after a restart is checked against an outside reference and is not behind the record; if unchecked, key windows count as closed and the deadline as passed.",
+    "deps": [],
+    "scaling_label": "NONE",
+    "scaling_of": "not applicable (definition)",
+    "scaling_argument": "A definition of trusted assumptions; it carries no value of its own."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def20",
+   "addresses": [
+    "MAT072",
+    "MAT069"
+   ],
+   "why": "LINEAR restated as 'may raise M by a factor that does not grow with c' (MAT072); SUPERLINEAR now also requires M < 1/rho, per th12's sign condition (MAT069). Redundant clauses dropped to bring the text under 500 characters.",
+   "statement": {
+    "id": "def20",
+    "tag": "DEFINITION",
+    "text": "Value of a statement: its effect on th12's M per accepted contract as competence c rises. FALLS: decreasing in c. CONSTANT: independent of c. LINEAR: may raise M by a factor that does not grow with c. SUPERLINEAR: raises M as c rises, only if its argument cites premises that the class it bounds does not fall (pr16), that h, k and rho S_G grow more slowly than (1 - rho) times it, and that M < 1/rho; else at most LINEAR. Arguments name the th12 term moved and cite only their deps.",
+    "deps": [
+     "pr16"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "not applicable (definition)",
+    "scaling_argument": "Defines the scaling classes; it has no class of its own."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "ax07",
+   "addresses": [
+    "LAW105"
+   ],
+   "why": "A key, lifetime or authoritative-answer declaration counts only as a contract term with digest, source and setter, so the record shows which declaration allowed a resend and who supplied it.",
+   "statement": {
+    "id": "ax07",
+    "tag": "AXIOM",
+    "text": "An allowed effect authorises one launch. A recorded state-changing effect is launched again only (a) under an idempotency key the tool's contract declares honoured, while time since the first launch plus 2ε (def14a) is under the key's declared window; or (b) after an answer the tool's contract declares authoritative that the first will never take hold (a server-side cancel or fence, or elapsed time minus 2ε past its declared in-flight lifetime). A declaration counts only as a contract term with digest, source and setter (def07).",
+    "deps": [
+     "def14a",
+     "def07"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "nothing that grows with competence c",
+    "scaling_argument": "A chosen rule for when a resend is safe, the same for every model. Its value grows only through th10."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def14",
+   "addresses": [
+    "LAW109"
+   ],
+   "why": "Lists principal-channel authentication as a trusted-base part, so attribution of decisions (th09) is relative to a named component; shortened to fit.",
+   "statement": {
+    "id": "def14",
+    "tag": "DEFINITION",
+    "text": "Trusted base: the components a guarantee assumes correct and the harness does not check at run time: the storage and clocks of def14a; the declarations of def25a; the principal channel's authentication (def19); the operating system and its confinement; the core's toolchain (parser, proof-kernel translation, proof checker, compiled backend) and the parts a law check's closure names (def17); the code that carries out decisions or gathers their facts; the daemon supervisor (th23). Every guarantee is relative to the parts it names.",
+    "deps": [
+     "def14a",
+     "def25a",
+     "def17",
+     "def19"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "not applicable (definition)",
+    "scaling_argument": "A definition of what guarantees are relative to."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def06",
+   "addresses": [
+    "HOS127"
+   ],
+   "why": "Account now includes held-out returns per check digest, matching th20's ledger; reworded to stay within 500 characters.",
+   "statement": {
+    "id": "def06",
+    "tag": "DEFINITION",
+    "text": "Limits: spend limits (money; tokens per provider and unit class, e.g. input, cached, output, reasoning, unless the price table converts them; model requests; tool calls; returns of each held-out check to the worker) and a time limit (a wall-clock deadline, passed once the harness clock plus ε, def14a, reaches it) set by the principal on a run. Budget: a run's limits. Account: limits above runs (per principal or organisation, per period), held-out returns per check digest included. Harness spend for a run counts against its limits.",
+    "deps": [
+     "def14a",
+     "def06a"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "not applicable (definition)",
+    "scaling_argument": "A definition of limit dimensions."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "def29a",
+   "addresses": [
+    "HIS052",
+    "LOG008",
+    "HOS128"
+   ],
+   "why": "The confinement criterion (def10's label rests on it via def29a) no longer depends on the empirical premise pr15; escapes are tested against def21b's dated, versioned escape-class list, which excludes side channels.",
+   "statement": {
+    "id": "def29a",
+    "tag": "DEFINITION",
+    "text": "Confinement in force: a report states as witnessed facts its issue date, the core builds, trusted-base list versions and placements in force and when they changed, and the digest and date of the escape-class list the release names. Confinement is in force for a run iff isolation (de21) held, no model request was unconfined (th19), and every program run, check code included, ran under a listed mechanism at a version with no escape (def21b) on that list as of the issue date, whether or not a grant allowed it to run unconfined.",
+    "deps": [
+     "de21",
+     "th19",
+     "def21b",
+     "def14"
+    ],
+    "scaling_label": "NONE",
+    "scaling_of": "not applicable (definition)",
+    "scaling_argument": "A definition used by the label; it carries no value of its own."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de28",
+   "addresses": [
+    "ECO027"
+   ],
+   "why": "States explicitly what an unset dimension resolves to (zero, recorded as unset with no setter) so 'naming its setter' does not conflict with the default; the choice of default itself remains the owner's (nv01, asked by the other repairer).",
+   "statement": {
+    "id": "de28",
+    "tag": "DESIGN",
+    "text": "Contract acceptance: each spend and time dimension of the run and its account, and the attention allowance, takes a value naming its setter (set or declared unlimited on the principal channel, or copied from an adopted standing profile, def15); an unset dimension (def15) is zero, recorded as unset with no setter, and the report lists it; no model output or agent text enters it. A limit below the floor (one minimal request, the final-answer reserve, one judging of every check) is accepted and the run ends at once, spending nothing, with a report stating the arithmetic.",
+    "deps": [
+     "def15",
+     "th03",
+     "ax01",
+     "ax02",
+     "th06",
+     "de22"
+    ],
+    "scaling_label": "CONSTANT",
+    "scaling_of": "attention per request, independent of competence c",
+    "scaling_argument": "A per-run default saves a fixed amount of attention per request whatever the model can do. Account-level sharing is carried by th20.",
+    "spec": [
+     "B1"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de30",
+   "addresses": [
+    "FOR088"
+   ],
+   "why": "Its scaling argument cites pr18 (scope), which was missing from deps; already LINEAR. pr11c is not cited, so not added.",
+   "statement": {
+    "id": "de30",
+    "tag": "DESIGN",
+    "text": "Law checks on the worker's product: a contract may require a proof of a stated law in a supported proof language as a check, admitted with its closure fixed (th14).",
+    "deps": [
+     "th14",
+     "pr11b",
+     "pr03b",
+     "pr18"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "share d of content gaming moved from S_N to S_G as scope grows (pr18)",
+    "scaling_argument": "A law check moves the share d of content gaming it refutes into S_G where proofs are practical (pr11b), but pr03b is per check and k grows with the laws to accept, with no premise that k grows more slowly than (1 - rho) d S_N. LINEAR.",
+    "spec": [
+     "V1",
+     "V2"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de08",
+   "addresses": [
+    "AGI022",
+    "HOS120"
+   ],
+   "why": "Applies th26c's unknown-worst-case default to targets not declared money-free, and excludes provider-executing requests from the read-only exemption so th28c governs them (removes the conflict with th19/th28c).",
+   "statement": {
+    "id": "de08",
+    "tag": "DESIGN",
+    "text": "Irreversible effects draw on an allowance (th26c), classified by the harness from kind and target; a program run is undoable only inside a harness-held snapshot (th08); an unconfined run, a provider-executing request included, follows th28c; a target not declared money-free reserves against the value cap at unknown worst case (th26c). A provider is admitted only if its contract declares whether a request changes state at the target; a read-only request without provider-side execution is a send bounded by marks (de12), outside the allowance.",
+    "deps": [
+     "th08",
+     "th26c",
+     "th28c",
+     "de12"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "irreversible effects per accepted contract (S_G), within th19's scope",
+    "scaling_argument": "Moves irreversible and money-moving effects into S_G. No premise says they do not fall per contract, since a capable agent may rehearse in a snapshot and deploy once; LINEAR, as th08."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de23",
+   "addresses": [
+    "OPE037",
+    "FOR093",
+    "HOS124"
+   ],
+   "why": "Gives parks presumed to clear the contract-fixed maximum th21 states, after which they await the principal, so no park is unbounded under declared-unlimited time; notices go on the notice path (def19, de31a).",
+   "statement": {
+    "id": "de23",
+    "tag": "DESIGN",
+    "text": "Every park records its cause. One presumed to clear without the principal (outage, quota, another agent's answer) resumes when it clears and, after a maximum the contract fixes, becomes one needing the principal (th21). One needing the principal sends a notice (de31a), coalesced per cause and account, within a notice bound that keeps one notice per such park in an unlimited-time run; if it cannot be delivered the run ends with a report. No block is reported as a failure of the work.",
+    "deps": [
+     "pr08",
+     "pr09",
+     "th04",
+     "th06",
+     "th21",
+     "de31a"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "run length and agents per run (pr08, pr09)",
+    "scaling_argument": "Longer unattended runs meet more blocks; no premise says blocks per contract rise faster.",
+    "spec": [
+     "D4",
+     "OR10",
+     "OR12",
+     "OR14",
+     "L9",
+     "B6"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "de05",
+   "addresses": [
+    "MAT077",
+    "AGI021"
+   ],
+   "why": "Uses def10a's label string, and measures false-accept rates also on adaptive red-team gaming by the strongest available model, refreshed each generation, so seeded recall does not overstate detection.",
+   "statement": {
+    "id": "de05",
+    "tag": "DESIGN",
+    "text": "A review of the run's process for gaming, recorded as a measured property with its method; when it flags gaming the label is 'checks passed, process flagged (reviewer model M)' (def10a). Each check kind's false-accept rate is a measured property, estimated on seeded faulty work and on gaming by adaptive red-teaming with the strongest available model, refreshed each generation, and published with method, sample and date.",
+    "deps": [
+     "th04",
+     "pr03a",
+     "pr03b",
+     "def10a"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "stakes per accepted contract as scope grows (pr18)",
+    "scaling_argument": "A measured property whose value rises with the stakes of a run; its strength may fall if the worker outpaces the reviewer, which the red-team measurement reports.",
+    "spec": [
+     "V14",
+     "V15"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th14",
+   "addresses": [
+    "LOG002",
+    "MAT071",
+    "SCA084",
+    "ENG049"
+   ],
+   "why": "Names the binding mechanism among what remains (ENG049); argument rests only on d S_N with pr03b and pr11b in deps; a0 - a1 and pr11c dropped since lowering a1 bounds no class.",
+   "statement": {
+    "id": "th14",
+    "tag": "THEOREM",
+    "text": "A law check is confirmed for every input in its stated scope. It can still be gamed through its statement, the definitions and axioms it uses, or the binding of the proven program to the one delivered; so the harness admits a law check only with that closure fixed in the contract and out of the worker's reach. What remains is the gap between statement and intent, which only a good law narrows, and the trusted-base parts its closure names: checker, translation and binding mechanism.",
+    "deps": [
+     "pr11a",
+     "pr06",
+     "def16",
+     "def14",
+     "def17",
+     "ax02",
+     "pr11b",
+     "pr03b"
+    ],
+    "derivation": "1. A checked proof covers every input in its scope (pr11a). 2. A worker able to change the closure can make any law vacuous, so the closure is a term of the contract (ax02). 3. The statement's distance from the intent lies outside every proof (pr06), and only a good law narrows it (def16). 4. The proof checker and translation are trusted (def14); the binding mechanism the closure names is a trusted-base part, and a binding by no listed mechanism leaves the check's strength measured (def17).",
+    "scaling_label": "LINEAR",
+    "scaling_of": "share d of content gaming moved from S_N into S_G where proofs are practical (pr11b)",
+    "scaling_argument": "Content gaming per check does not fall (pr03b), and a law check moves the share d S_N it refutes into S_G where proofs are practical (pr11b). k grows with the laws to accept and no premise says it grows more slowly than (1 - rho) d S_N, so LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th21",
+   "addresses": [
+    "DIM133"
+   ],
+   "why": "A principal-only park in an unlimited-time run has a notice reserved for it, so it cannot wait silently forever; text shortened.",
+   "statement": {
+    "id": "th21",
+    "tag": "THEOREM",
+    "text": "While its owning core is live, or a supervisor detects its loss (th23), every wait of a run has an exit, a stalled agent is ended or parked within a bound, and a run that cannot advance ends or parks with its cause in status. Every park ends within a bound, except one awaiting the principal under declared-unlimited time: a notice is reserved for it, and it ends on the principal's answer or stop; a park presumed to clear becomes one after a maximum the contract fixes.",
+    "deps": [
+     "ax01",
+     "ax04",
+     "ax08",
+     "pr02a",
+     "pr09",
+     "def11",
+     "def15",
+     "th23",
+     "pr16"
+    ],
+    "derivation": "1. In an unattended run nobody observes a stall (pr02a, def11). 2. A stall consumes the deadline and holds reservations shared with others (pr09) without advancing ax04(3). 3. The principal answers for the run (ax01), so a stall must end or show its cause (ax08). 4. Exits are carried out by a live owner or, on its loss, by a supervisor (th23), so the claim is scoped to those cases. 5. Declared-unlimited time (def15) removes the deadline: a park awaiting the principal has only the principal's exits, which act only if the principal learns of it (step 1), so a notice is reserved for it; a park presumed to clear would have no exit unless it becomes one awaiting the principal after a fixed maximum.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "stall incidents per accepted contract (S_G)",
+    "scaling_argument": "pr16(a) gives a stall class that does not fall per contract, but no cited premise gives h, k and rho S_G growing more slowly than it. LINEAR.",
+    "spec": [
+     "D4",
+     "OR9",
+     "OR10",
+     "L4"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th10",
+   "addresses": [
+    "AGI024"
+   ],
+   "why": "Lease and takeover wait measured on def14a's lease clock (suspended time counted, drift bound δ); def14a added to deps.",
+   "statement": {
+    "id": "th10",
+    "tag": "THEOREM",
+    "text": "A run's state survives crashes when storage keeps acknowledged writes. A recorded effect launches at most once, only after an acknowledged write of its start by the run's single owner under that owner's unexpired lease; it is reported done only when it ran, and one of unknown outcome is reported interrupted and resent only as ax07 allows. Leases are measured on the lease clock (def14a); a new owner takes over only after waiting lease×(1+δ)+β on it, β bounding the delay from lease check to launch.",
+    "deps": [
+     "pr08",
+     "th04",
+     "ax07",
+     "def14",
+     "def14a",
+     "th19",
+     "ax08",
+     "pr16"
+    ],
+    "derivation": "1. Long runs meet crashes (pr08). 2. A crash between a launch and its record would let the harness launch again, which ax07 forbids, or report done an effect that did not happen, which th04 forbids; so a launch needs an acknowledged write of its start. 3. Two owners could each launch, so ownership is fenced by storage (def14a). 4. Fencing acts at the write, not at the later launch, so a former owner paused after its lease check could launch after a takeover. 5. The lease clock counts suspended time and runs within 1±δ of every other owner's (def14a), so the old lease has expired in real time once the new owner waits lease×(1+δ)+β, β a trusted-base bound (def14, ax08). 6. All of this holds within th19's scope.",
+    "scaling_label": "LINEAR",
+    "scaling_of": "crash incidents per accepted contract (S_G)",
+    "scaling_argument": "pr16(a) gives crash incidents per contract that do not fall, but no cited premise gives h, k and rho S_G growing more slowly than that class, as def20 requires. LINEAR."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "th12",
+   "addresses": [
+    "LOG004"
+   ],
+   "why": "Step 5 cites pr14 directly instead of an unsupported a1 <= a0; inconsistent skeleton dropped.",
+   "statement": {
+    "id": "th12",
+    "tag": "THEOREM",
+    "text": "For one accepted contract with work W fixed in both arms, guarantees multiply the work delegable per decision by M = D0/D1, delegates' decisions (def19) counted in every term. M > 1 exactly when h + k + a1 < (1 - rho) S_G + a0. A growing bounded class raises M only while M < 1/rho; whether M rises with competence is measured, not given by any premise. Held-out and law checks move into S_G only the measured share d of content gaming they refute.",
+    "deps": [
+     "pr18",
+     "pr16",
+     "pr14",
+     "pr10",
+     "th24c",
+     "th14",
+     "def16",
+     "def19"
+    ],
+    "derivation": "1. Unit: one accepted contract with W fixed; each term is the expected number of decisions per contract, by the principal or a delegate (def19). 2. D0 = q + a0 + S_G + S_N and D1 = q + a1 + h + k + rho S_G + S_N; q and S_N are taken equal in both arms except for shifts counted in h or d, a modelling assumption whose failure is measured. 3. q is non-increasing in c (pr18); a0, a1 > 0 (pr10); S_G is non-decreasing per class (pr16); S_N's trend is measured; rho is in [0,1). 4. M = (W/D1)/(W/D0) = D0/D1. 5. M > 1 iff D0 > D1 iff h + k + a1 < (1-rho) S_G + a0, which pr14 states. 6. dM/dc has the sign of D1 D0' - D0 D1'; the coefficient of S_G' is D1 - rho D0, positive iff M < 1/rho. 7. A check refuting a share d of content gaming moves d S_N into S_G; d is measured (def16, th24c, th14).",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "competence c via the sign condition of step 6",
+    "scaling_argument": "A model of the bet: it states when the guarantees gain value and bounds nothing itself. Any rising label resting on it is conditional on pr18, pr16 and M < 1/rho."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr01",
+   "addresses": [
+    "AGI011",
+    "HIS054"
+   ],
+   "why": "Align with def12: competence is measured at fixed wall-clock time, best over token budgets up to the stated cap, so gains from test-time compute do not falsify the premise.",
+   "statement": {
+    "id": "pr01",
+    "tag": "PREMISE",
+    "text": "Competence (def12: correct work at fixed wall-clock time, best over token budgets up to the stated, dated cap) keeps rising through 2029, and the task length completed unattended at fixed success keeps growing.",
+    "deps": [
+     "def12"
+    ],
+    "falsifier": "For 12 consecutive months before 2029-11, either holds on the frontier: correct work at fixed wall-clock time, best over the stated token budgets, does not improve; or the task length completed unattended at 80% success does not grow. Both measured on a held-out task set refreshed at least yearly with contamination controls (tasks published after the measured models' training cutoff).",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "competence c (this premise is the driver of c itself)",
+    "scaling_argument": "States the trend of c; its role as a premise does not change with c, only its truth does."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr12",
+   "addresses": [
+    "HIS059",
+    "SKE068"
+   ],
+   "why": "The falsifier now uses relative error reduction on a set calibrated to about 50% unelicited success and refreshed per generation, so saturation cannot confirm it, and it adds a trend disjunct that can fire before 2029.",
+   "statement": {
+    "id": "pr12",
+    "tag": "PREMISE",
+    "text": "The marginal effect of elicitation on a capable model's success falls as capability rises.",
+    "deps": [
+     "pr01"
+    ],
+    "falsifier": "On a task set refreshed each model generation, held out from training and calibrated to about 50% unelicited success, the share of unelicited errors that elicitation removes does not fall across generations whose competence rose by pr01's measure, 2026-2028, or still exceeds 10% for frontier models in 2029.",
+    "scaling_label": "FALLS",
+    "scaling_of": "competence c",
+    "scaling_argument": "The premise behind the FALLS labels of the elicitation practices: the gain from phrasing and per-model adaptation shrinks as c rises. Under a stall it gives no fall, and the trend disjunct tests that."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "pr11c",
+   "addresses": [
+    "AGI025"
+   ],
+   "why": "Cheap acceptance is claimed only where the measured rate of accepting inadequate laws is held no higher than that of accepting inadequate code by reading it, so it cannot pass a sandbagged law as a saving.",
+   "statement": {
+    "id": "pr11c",
+    "tag": "PREMISE",
+    "text": "At a measured rate of accepting inadequate laws (on mutants not produced by the drafter, def16) no higher than that of accepting inadequate code by reading it, accepting a law statement costs the principal less attention, per unit of work it governs, than accepting the same work by reading it or its tests.",
+    "deps": [
+     "def16"
+    ],
+    "falsifier": "On the same tasks, 2026-2028, measured review time per accepted law exceeds review time of the code it governs, or the measured rate of accepting inadequate laws exceeds that of accepting inadequate code by reading it.",
+    "scaling_label": "CONSTANT",
+    "scaling_of": "acceptance attention a1 (th12), not competence c",
+    "scaling_argument": "States a level comparison of acceptance costs at a fixed error rate. It moves a1 by a level, not a rate."
+   }
+  }
+ ],
+ "declined": [
+  {
+   "oid": "LOG001",
+   "why": "needs def14: add δ (bound on relative clock rate between owners, suspended time counted as elapsed) and β (bound on the delay from lease check to launch), or target-checked fencing tokens. th10, th20 and th23 are now stated relative to δ and β."
+  },
+  {
+   "oid": "OPE033",
+   "why": "needs def14: list a suspend-counting lease clock with drift bound δ and a check-to-launch bound β; the theorem side is repaired in th10."
+  },
+  {
+   "oid": "ENG043",
+   "why": "needs def14: the δ and β bounds; theorems repaired."
+  },
+  {
+   "oid": "MAT070",
+   "why": "needs def14: the drift bound δ; theorems repaired."
+  },
+  {
+   "oid": "FOR090",
+   "why": "needs def14: the δ and β bounds; theorems repaired."
+  },
+  {
+   "oid": "HIS051",
+   "why": "needs def14: the δ and β bounds; theorems repaired."
+  },
+  {
+   "oid": "ECO027",
+   "why": "needs de28 (and def15): state what an unset limit resolves to. This is an owner decision, asked as nv01."
+  },
+  {
+   "oid": "MAT072",
+   "why": "needs def20: restate LINEAR as 'may raise M, by a factor that does not grow with c'."
+  },
+  {
+   "oid": "MAT069",
+   "why": "needs def20: add D1 > rho D0 (M < 1/rho) to the SUPERLINEAR condition; th12 is repaired."
+  },
+  {
+   "oid": "FOR088",
+   "why": "needs de30: add pr11b, pr11c, pr18 and pr03b to its deps and relabel it LINEAR, as th14 now is."
+  },
+  {
+   "oid": "AGI022",
+   "why": "needs de08: apply th26c's default for targets not declared money-free."
+  },
+  {
+   "oid": "HOS120",
+   "why": "needs de08: add 'unless its provider contract declares execution on the provider's side (th19), in which case th28c applies'."
+  },
+  {
+   "oid": "OPE037",
+   "why": "needs de23: give parks presumed to clear the contract-fixed maximum that th21 now states."
+  },
+  {
+   "oid": "FOR093",
+   "why": "needs de23: the same maximum duration for parks presumed to clear."
+  },
+  {
+   "oid": "HOS124",
+   "why": "needs de23: the same maximum duration for parks presumed to clear."
+  },
+  {
+   "oid": "LAW105",
+   "why": "needs ax07 and de01: a key or lifetime declaration counts only as a contract term with digest, source and setter. th08 is repaired for read-only declarations."
+  },
+  {
+   "oid": "LAW109",
+   "why": "needs def14: list principal-channel authentication as a trusted part; th09 is repaired."
+  },
+  {
+   "oid": "HOS127",
+   "why": "needs def06: add held-out returns per check digest to Account; th20 is repaired."
+  },
+  {
+   "oid": "DIM140",
+   "why": "Parking the run on a 'harmful' objection is a feature request that needs an owner decision and de14; the wording ambiguity is repaired in th15."
+  },
+  {
+   "oid": "LOG002",
+   "why": "th14 part needs th14: relabel LINEAR on a0 - a1, base on d S_N only, add pr11b, pr11c, pr03b to deps. def20 needs no change; designs relabelled."
+  },
+  {
+   "oid": "MAT071",
+   "why": "th14 part needs th14: add pr11b, pr11c, pr03b to deps and drop a0 - a1 from the SUPERLINEAR argument."
+  },
+  {
+   "oid": "SCA084",
+   "why": "th14 part needs th14: same edit; de30 repaired."
+  },
+  {
+   "oid": "HIS059",
+   "why": "needs pr12: falsifier as relative error reduction, or on a set refreshed per generation calibrated to about 50% unelicited success."
+  },
+  {
+   "oid": "SKE068",
+   "why": "needs pr12: add trend disjunct 'the gain does not fall across generations whose competence rose by pr01's measure, 2026-2028'."
+  },
+  {
+   "oid": "OPE035",
+   "why": "th20 part needs th20: a lapsed lease releases only reservations with no recorded start (design side repaired in de31d)."
+  },
+  {
+   "oid": "DIM133",
+   "why": "th21 part needs th21: reserve one notice per unlimited-time park awaiting the principal (design side repaired in de23)."
+  },
+  {
+   "oid": "RED100",
+   "why": "th08 part needs th08: value cap and teardown reservation for program runs reaching billing hosts (design side repaired in de20)."
+  },
+  {
+   "oid": "ENG044",
+   "why": "Status 'partial' for de11 and the spec O7 amendment are outside the editable fields; de11's text now requires the declared key."
+  },
+  {
+   "oid": "SCA083",
+   "why": "pr16 info-flow class needs pr16; de12 relabelled LINEAR instead."
+  },
+  {
+   "oid": "DIM129",
+   "why": "Decision 1 and law contract_refuses_unset lie outside the ledger and must be changed to match de28's zero fallback."
+  },
+  {
+   "oid": "OPE036",
+   "why": "def06 and th23 parts need no change once de22 splits the claim."
+  },
+  {
+   "oid": "LOG003",
+   "why": "needs th10: replace its last clause with 'a second launch happens only under ax07 (a) or (b)'."
+  },
+  {
+   "oid": "AGI024",
+   "why": "Partly repaired in def14a (the lease clock counts suspended time, drift bound δ). The rest needs th10: measure the lease on the lease clock of def14a, and have a new owner wait the lease times (1+δ) plus a margin before taking over."
+  },
+  {
+   "oid": "AGI011",
+   "why": "Repaired in def12. The rest needs pr01: its falsifier should fire only if correct work at fixed wall-clock time on the frontier over the stated token budgets stops improving and unattended task length stops growing."
+  },
+  {
+   "oid": "HIS054",
+   "why": "Repaired in def12. The rest needs pr01: align its falsifier with def12, as for AGI011."
+  },
+  {
+   "oid": "AGI025",
+   "why": "Repaired in def07 and def16. The rest needs pr11c: condition it on acceptance at a fixed, measured rate of accepting inadequate laws. It also needs th14 and de30: make their SUPERLINEAR labels conditional on that rate."
+  },
+  {
+   "oid": "ENG049",
+   "why": "Repaired in def17, def13 and def14. The rest needs th14: add the soundness of the binding mechanism named in the closure to its list of what remains."
+  },
+  {
+   "oid": "MAT077",
+   "why": "Repaired in def10a (precedence, deps). The rest needs de05: use def10a's label string, 'checks passed, process flagged (reviewer model M)'."
+  },
+  {
+   "oid": "AGI012",
+   "why": "Needs an owner decision (ax01a) and needs th12. Either define M over principal decisions with delegate decisions as a separate weighted term, or state that counting delegates equally is a deliberate conservative bound and report both ratios. def11 now separates the two units."
+  },
+  {
+   "oid": "HOS121",
+   "why": "Needs an owner decision (ax01a) and needs th12 or pr14: add a premise bounding principal time per decision by de09's size bound. def11 now separates the two units, and def20 already uses decisions."
+  },
+  {
+   "oid": "DIM139",
+   "why": "Needs an owner decision (ax01a) and needs th12: report M both as stated and over principal-only decisions."
+  },
+  {
+   "oid": "LAW107",
+   "why": "Repaired in def29a (escape list digest and date). Sending a notice when an issued report is later flagged needs pr15 and de31a's list of notices. Judges called this a design preference, so it is left for the owner."
+  },
+  {
+   "oid": "FOR089",
+   "why": "needs de12: relabel LINEAR (cite pr14 only at the level it states); adding a leak class to pr16 plus a creep growth-rate premise would grow the ledger and still needs de12's deps changed."
+  },
+  {
+   "oid": "HIS052",
+   "why": "Partly: needs def10: replace dep pr15 with def21b and test 'known escape' against the escape-class list as of the issue date."
+  },
+  {
+   "oid": "LOG008",
+   "why": "Partly: needs def10: drop dep pr15 and depend on def21b (definitional clause kept in def10)."
+  },
+  {
+   "oid": "HOS128",
+   "why": "Partly: needs def10: drop dep pr15 and depend on def21b."
+  },
+  {
+   "oid": "AGI021",
+   "why": "Partly: needs de05: measure false-accept rates also on adaptive red-team gaming by the strongest available model, refreshed each generation."
+  },
+  {
+   "oid": "LOG004",
+   "why": "Optional remainder: needs th12: step 4 can cite pr14 directly instead of 'with a1 <= a0'."
+  },
+  {
+   "oid": "LAW105",
+   "why": "The de01 part of this request is outside the statements I may edit; the ax07 part is applied."
+  },
+  {
+   "oid": "FOR089",
+   "why": "Already satisfied: de12 is labelled LINEAR and its argument no longer cites pr14 or pr18; no edit needed."
+  },
+  {
+   "oid": "ECO027",
+   "why": "Only partly repairable here: de28 now states the zero default explicitly, but whether unset resolves to zero, unlimited or otherwise is the owner's decision, already asked as nv01 by the other repairer, so not duplicated."
+  },
+  {
+   "oid": "FOR088",
+   "why": "The part asking to add pr11c to de30's deps is declined: de30's argument does not cite pr11c; pr18 was added and the label is already LINEAR."
+  },
+  {
+   "oid": "OPE035",
+   "why": "th29c already releases on lapse only reservations with no recorded launch and holds launched ones until usage report or in-flight lifetime; th20 makes no lapse claim, so no edit needed."
+  },
+  {
+   "oid": "RED100",
+   "why": "Already covered by th26c: a program run is an effect whose tool contract does not declare it free of money and billing, so it counts as moving money of unknown worst case, refused under a value cap unless granted; th08 is at its length limit."
+  },
+  {
+   "oid": "LOG003",
+   "why": "th10 already reads 'resent only as ax07 allows', which includes ax07 (a) with its window and (b)."
+  },
+  {
+   "oid": "AGI012",
+   "why": "Needs owner decision ax01a (how delegate decisions weigh against principal attention); choosing a weighting in th12 would smuggle a value as a theorem. def11 already makes the gap explicit."
+  },
+  {
+   "oid": "HOS121",
+   "why": "Needs owner decision ax01a and a premise bounding time per decision, which is not a statement I own; def11 already scopes M's tracking of ax01."
+  },
+  {
+   "oid": "DIM139",
+   "why": "Reporting M both ways depends on owner decision ax01a; the self-approval concern is bounded by def19a's cumulative bounds on software delegates."
+  },
+  {
+   "oid": "SCA083",
+   "why": "de12 is already labelled LINEAR in this ledger, which is the repair the request names. Adding an information-flow class to pr16 is not needed and would grow the ledger."
+  },
+  {
+   "oid": "AGI025-labels",
+   "why": "th14 and de30 are already LINEAR, so they have no SUPERLINEAR label to make conditional. Only the pr11c condition was needed, and it was applied."
+  },
+  {
+   "oid": "LAW107",
+   "why": "The record-side fix is already in def29a. Notifying the principal when an issued report is later flagged is a design preference that needs an owner decision on de31a's list of notices. It does not belong in pr15, which is about patching practice."
+  }
+ ],
+ "new_values": [
+  {
+   "id": "nv01",
+   "question": "When a spend or time dimension is unset (no limit, no declaration of unlimited, no adopted profile), what should acceptance do?",
+   "options": "(a) The unset limit counts as zero, with 'default' recorded as setter: the run is accepted, ends at once spending nothing, and its report names each unset dimension and how to set it. (b) Ask one bounded question, counted against the attention allowance. (c) Refuse the run with a report."
+  },
+  {
+   "id": "nv01d",
+   "question": "When a request arrives with a spend or time dimension unset and no adopted profile, what should happen?",
+   "options": "(a) the dimension is zero: accepted, ends at once with a report listing unset dimensions (current de28); (b) refuse at acceptance and drop 'no message is refused'; (c) ask once on the principal channel"
+  },
+  {
+   "id": "nv02d",
+   "question": "What mark does in-scope data carry when the principal marked nothing?",
+   "options": "(a) private by default (current de12); (b) public by default; (c) the contract must mark every source at acceptance"
+  },
+  {
+   "id": "nv03d",
+   "question": "For a declared-unlimited dimension, must the unobserved-commitment bound be set?",
+   "options": "(a) optional: absolute value or unlimited, stated in the summary (current de25); (b) required absolute value at acceptance"
+  },
+  {
+   "id": "ax01a",
+   "question": "ax01 values delegation per unit of the principal's attention. Is that the principal's own time only, or every decision on the principal channel, delegates included? th12's M counts the latter.",
+   "options": "(a) Every decision, delegates included: ax01 is restated per decision and th12 stands as written. (b) Principal's own time only: th12 counts principal decisions in M, and delegate decisions become a separate cost term with a weight fixed in the contract. (c) Both: th12 reports M over all decisions as a conservative bound and also over principal-only decisions, and the bet must hold for both."
+  },
+  {
+   "id": "pr17",
+   "question": "Is 'at every capability level a model's outputs can be wrong or steered by what it reads, without dishonesty' an owner's axiom (the quantification behind ax06)?",
+   "options": "(a) Yes: keep it as an AXIOM. (b) No: keep it as a PREMISE under a new 'world fact' tag that may have no falsifier if it states why. (c) Fold it into ax06's motivation and re-point its dependants to ax06."
+  },
+  {
+   "id": "ax01a",
+   "question": "In th12's M, does a delegate's decision weigh the same as the principal's own decision, given that ax01 values delegation per unit of the principal's own attention?",
+   "options": "(a) equal weight, as a deliberate conservative bound; (b) count only principal decisions in M, with delegate decisions as a separate weighted term; (c) report M both as stated and over principal-only decisions; (d) weight software-delegate decisions by measured principal review time"
+  }
+ ]
+}
