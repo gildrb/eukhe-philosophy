@@ -27,3 +27,13 @@ Same protocol; code `scripts/v2/reader.py`; raw prompts, answers, grades and eac
 |run7|10132|12|12|12|none|final|
 
 Final text (`proposed/PHILOSOPHY.md`, 10132 bytes): 12, 12, 12 of 12 in runs 6 and 7.
+
+# Reader test: text from ledger v22
+
+Same protocol and questions; Q4's key follows v20's narrowing (each start launches at most once). Raw prompts, answers, grades and the tested text: `answers-v22.json`.
+
+|run|bytes|R1|R2|R3|misread by two or more|fix before next run|
+|---|---|---|---|---|---|---|
+|run1|12831|12|12|12|none|final|
+
+Final text (`proposed/PHILOSOPHY.md`, 12831 bytes): 12, 12, 12 of 12.

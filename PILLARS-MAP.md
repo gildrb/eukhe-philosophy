@@ -1,6 +1,6 @@
 # Pillars map
 
-Each pillar of `PHILOSOPHY.md`, traced to the ledger statements behind it (ledger v21), the Eukhe requirement rows those statements cite, the laws that state each row, and the code that runs the proven model, with the status of each. Eukhe read at `origin/main` 878bba3, `design/agent-tree` 36a718e, `design/confinement` 65e5756. The agent tree's rows T1-T14 appear as AT1-AT14 (the record spec owns T1-T12). Status of a row: law (stated by laws in `laws/`, proven in `PROOF.bend`), test (Rust, gated by a test), planned (spec only), design (owner-approved design, nothing built). Spec rows `srNN` are requirements the philosophy moved out and Eukhe has not written yet (`spec-rows.md`).
+Each pillar of `PHILOSOPHY.md`, traced to the ledger statements behind it (ledger v22), the Eukhe requirement rows those statements cite, the laws that state each row, and the code that runs the proven model, with the status of each. Eukhe read at `origin/main` 878bba3, `design/agent-tree` 36a718e, `design/confinement` 65e5756. The agent tree's rows T1-T14 appear as AT1-AT14 (the record spec owns T1-T12). Status of a row: law (stated by laws in `laws/`, proven in `PROOF.bend`), test (Rust, gated by a test), planned (spec only), design (owner-approved design, nothing built). Spec rows `srNN` are requirements the philosophy moved out and Eukhe has not written yet (`spec-rows.md`).
 
 ## Summary
 
@@ -234,7 +234,7 @@ Text: Trees, data and core. Ledger: tm11, ds9, ds11.
 
 - ds9 status: partial (outbound scrubber built, off by default: H7; marks planned: C6)
 - ds11 status: partial (laws for durable, once, budgets, verified, loop; security, record, orchestration and SDK pillars spec only; --autonomous and --goal without spec)
-- Spec rows to write: sr196, sr199, sr36, sr50, sr92, sr181, sr197, sr19, sr30, sr67, sr98, sr159
+- Spec rows to write: sr196, sr199, sr36, sr50, sr92, sr215, sr19, sr30, sr67, sr98, sr159
 
 |Row|Requirement|Laws|Code|Status|
 |---|---|---|---|---|

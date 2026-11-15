@@ -13,6 +13,8 @@ Eukhe gets more valuable as models get more capable, ideally more than proportio
 - `frontier.md`: what becomes scarce or valuable when capable agents are abundant, beyond time and money.
 - `proposed/PHILOSOPHY.md`: candidate text written from the ledger.
 - `decisions.md`: decisions only the owner makes, with options, consequences and a recommendation.
+- `OPEN-DEFECTS.md`: high defects of rounds 18-22 not fully answered by the final ledger, each with its fix or the owner decision it needs.
+- `PILLARS-MAP.md`: each pillar of the text, traced to ledger statements, Eukhe requirement rows, laws and code, with status (`scripts/pillars_map.py`).
 - `backlog.md`: medium defects left in the final ledger, ranked, each with its objections, the statement and a proposed narrowing.
 - `build-plan.md`: every design consequence against Eukhe today, with an order.
 - `designs/`: worked design problems (`default-limits.md`: decision 1).
@@ -75,4 +77,5 @@ Ledger size (view read by attackers and judges): v6r 66 KB, v8 97 KB (125 statem
 - Rounds 10+ repair per defect and narrow overclaims to what the mechanism gives; a needed mechanism becomes a spec row. The size budget held in every round; detail moved to spec rows instead (45 rows after round 9, 191 after round 15).
 - Round 10's repair carries the owner's base-grant decision (D1a in `decisions.md`); round 11's carries a hand edit: the duplicate top-level bet block was deleted, since the repairer edits only statements.
 - No statement carries SUPERLINEAR: no premise delivers it. The bet is stated apart (`bet` in the ledger) with its measurement (ds13) and a dated falsifier.
+- Rounds 18-21 (stop rule M1, cap 21): distinct high defects 5, 6, 2, 0; M1 not met at the cap. Round 22, run past the cap at the owner's request on the unchanged v21, found 2 (repaired: v22). The red-team vantage, then its loophole substitute, was refused by the provider from round 18 on (16 vantages in rounds 18, 19, 21, 22).
 - Round 9: the minimalist ran (its round-8 output had failed JSON parsing; `scripts/v2/lib6.py` recovers objection objects from the raw reply); the red-team vantage is run as loophole analysis, since the provider refused the red-team prompt three times.
