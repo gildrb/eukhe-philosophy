@@ -238,3 +238,7 @@ Under protocol v2 with seed accuracy ≥ 85 %: two consecutive rounds in which n
 ### Backlog
 - `backlog.md` lists the medium defects of the rounds that attacked the final ledger: their landed medium objections are grouped again by two blind clusterers (finer grouping kept), ranked by rounds landed in, then objections, then vantages.
 - Each entry gives its objections, the statement and a proposed narrowing from one fresh call (`NARROWING_RULES`: quote the clause, replace it with a narrower one, never add a mechanism). Nothing in the backlog is applied to the ledger.
+
+## Rounds 18+ (`scripts/v2/lib9.py`)
+
+Procedure, stop rule M1 and the round driver are those of rounds 16+. The owner's decisions after round 17 (D4 and D5 settled, D19 to D21 in `decisions.md`) were applied to v18 by hand before round 18 (`rounds/20-attack-v18/owner-edits.md`) and join the settled points (`SETTLED18`) that the repairer, the budget pass and the backlog narrowing keep. From round 18 the spec index adds the rows of the two settled design branches of Eukhe: the agent tree (its T1-T14, shown as AT1-AT14, since the record spec owns T1-T12) and confinement (C9, C11, C15-C25 of `spec/security/CONFINEMENT.md`), each marked as design. An earlier attempt at round 18 on v18 before the owner's edits was discarded: 56 of its 61 judge batches failed the seed gate and 58 of 152 objections stayed unjudged, and the ledger it attacked was superseded.
