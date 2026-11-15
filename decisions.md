@@ -32,7 +32,7 @@ Ledger v9 consolidated v8; rounds 9-15 repaired it into v16 (`ledger/ledger.yaml
 |D10 Judgings of visible checks|tm3, tm4|adopted: held-out returns bounded per check digest on the account ledger; visible checks report judgings as a lower bound|
 |D11 Autoresearch|va4(2), ds5; sr21|adopted: keep improving, bounded|
 |D12 Tie-break|va4(3)|adopted: Pareto|
-|D13 Commitment bound|tm6, va8; sr06, sr205|follows D1 (applied after round 18; owner to confirm): with limits off by default, the unobserved-commitment allowance is unlimited too under the shipped default, recorded and stated on the report's first line; it is set by the principal or by the opt-in limits profile. Round 18's repair had instead introduced a shipped finite bound that parks a run; reverted by hand as against D1 and D19 (`rounds/20-attack-v18/owner-edits-after-repair.md`).|
+|D13 Commitment bound|tm6, va8; sr06, sr205|**Settled by the owner (after round 22):** follows D1: with limits off by default, the unobserved-commitment allowance is unlimited too under the shipped default, recorded and stated on the report's first line; it is set by the principal or by the opt-in limits profile. Round 18's repair had instead introduced a shipped finite bound that parks a run; reverted by hand as against D1 and D19 (`rounds/20-attack-v18/owner-edits-after-repair.md`).|
 |D14 Objections that park|ds4 (ds12 merged into ds4 in round 18)|open|
 |D15 Delegate decisions in M|tm12, df11|open: M counts delegates' decisions; va1 values the principal's own attention|
 |D16 Producer neutrality|tm1, df2|open|
