@@ -1,0 +1,403 @@
+[
+ {
+  "edits": [
+   {
+    "op": "replace",
+    "id": "df1",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Sub-appointment and recording detail lives in sr62 and sr157; keep only the references.",
+    "statement": {
+     "id": "df1",
+     "tag": "DEFINITION",
+     "text": "Principal: the person, or the organisation acting through persons, for whom a run acts and who answers for it. Person of the principal: a person authenticated on the principal channel in the principal's own role, not under an appointment. Delegate: a person or software, never an agent of any run or a program one runs, appointed by a term on the principal channel (df3) naming the kinds of decision (df11) it may take and its bounds; a person acting under an appointment is a delegate for that decision. Only a person of the principal makes a root appointment (sr62, sr157). A software delegate's decisions count for a run only while it is isolated from that run (df9).",
+     "deps": []
+    }
+   },
+   {
+    "op": "replace",
+    "id": "df3",
+    "addresses": [
+     "budget"
+    ],
+    "why": "The sentence on agent-set terms restates va2; its recording detail (agent as setter) moves to sr213.",
+    "statement": {
+     "id": "df3",
+     "tag": "DEFINITION",
+     "text": "Principal channel: an input path the harness authenticates as the principal's or a delegate's; its integrity against agents of any run and their programs holds only while isolation holds, else its facts are unprotected (df8). Contract: a run's goal, checks, limits, grants and the other terms of sr203, interface declarations (sr155) and the observation declaration among them. Work scope: the files the contract covers, by real location (sr121). Each term is recorded with its digest and setter (sr130); only terms set on the principal channel or filled under va8 are terms of the run's contract. Stops, revocations, approvals and amendments count only on the principal channel, in record order (sr72); an agent's message is never one. A contract changes only by a recorded amendment (sr203).",
+     "deps": []
+    }
+   },
+   {
+    "op": "replace",
+    "id": "df4",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Held-out non-disclosure is stated in tm4; remove the restatement.",
+    "statement": {
+     "id": "df4",
+     "tag": "DEFINITION",
+     "text": "Work state: a copy the harness takes of the files in the work scope (df3), identified by a digest. Judging point: a moment the harness takes a work state and submits it to the checks: when the root agent claims done, at points the contract fixes, and at every other end of the run (sr156). Final work state: the work state of the last judging point, or in autoresearch the last kept one. Check: a procedure, fixed with its environment before it judges and given a spend and time cap (sr129), that the harness runs on a work state; it returns confirmed, refuted or undecided (undecided also past its cap). Kinds: command; held-out command; judge (a model request); law check (df10). Worker: the agents whose work a check judges. Gaming: passing a check by a means that defeats the purpose recorded for it, or the goal's purpose where none is recorded; an unforeseen means that meets that purpose is not gaming.",
+     "deps": []
+    }
+   },
+   {
+    "op": "replace",
+    "id": "df6",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Mechanism details (one transmission per launch, clock uses) live in sr165 and sr33; keep references only.",
+    "statement": {
+     "id": "df6",
+     "tag": "DEFINITION",
+     "text": "Trusted base: the parts a guarantee assumes correct and the harness does not check at run time, listed per release (sr30, sr103, sr190): storage that keeps acknowledged writes and accepts a run's or spend ledger's writes only from its one current owner (a core instance); the record's hash function and anchor store; the principal channel's authentication; software delegates' code and isolation, not their decisions (sr142); the harness clock within a stated bound (sr33); providers' and tools' usage and outcome reports, and interface declarations admitted per sr170; the operating system, its confinement and the hardware; Eukhe's own processes (one binary, no plugins) and its launcher (sr200); in the in-process placement, all code sharing the core's process (sr98); the core's toolchain and the listed parts of a law check's closure (df10); the code carrying out rulings as ruled (sr140, sr165).",
+     "deps": [],
+     "spec_rows": [
+      "sr190"
+     ]
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm1",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Shorten derivation; every dep still cited.",
+    "statement": {
+     "id": "tm1",
+     "tag": "THEOREM",
+     "text": "Scope of every guarantee. (a) The harness guarantees statements about its rulings and record, and bounds on consequences only where a trusted-base part enforces them from a ruling; whether a result meets the intent, and what a program does inside its bounds, are at best measured. (b) Guarantees hold for effects submitted through the core only while isolation holds, except tamper-evidence of entries an anchor and a pre-loss digest bind (df8); for what agents' processes and their programs do otherwise, provider-side execution and check worker code included, only while confinement is in force (df9). (c) Guidance yields no guarantee. (d) A guarantee binds an interface only if it reaches agents through the core.",
+     "deps": [
+      "df2",
+      "df6",
+      "df7",
+      "df8",
+      "df9",
+      "va5"
+     ],
+     "derivation": "1. A guarantee holds for every output (df7, va5). 2. Consequences fall outside rulings (df2); only rulings, record and trusted-base bounds qualify (df6). 3. Rulings use state isolation keeps (df9) or an anchor and pre-loss digest bind (df6, df8); unsubmitted acts only confinement bounds (df9). 4. Guidance acts only through input (df7). 5. A path bypassing the core escapes its rulings (df2).",
+     "scaling_label": "CONSTANT",
+     "scaling_of": "nothing that grows with competence",
+     "scaling_argument": "A boundary; it fixes what the others may claim."
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm2",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Shorten derivation; every dep still cited.",
+    "statement": {
+     "id": "tm2",
+     "tag": "THEOREM",
+     "text": "Limits. A limit fixes before the run the metered spend, valued at the recorded price table, and time the principal puts at risk if the goal, a check or the model is wrong, beside delegates' remaining bounds (sr62). Before the first effect every dimension of a run and its account has a limit or a recorded 'unlimited', declared by a person of the principal or left so by the shipped default (va8), as the report states. A limit bounds neither damage, unmetered costs nor invoiced cost departing from the table (relayed, sr147). Before it starts, every metered spend, harness effects included, reserves its declared worst case (sr184) on the run's and the account's spend ledgers by acknowledged writes; one with no declared worst case in a set dimension is refused; the reserved total never exceeds a limit. A hold never released, and spend or end time passing a limit outside rulings, are reported as such or as a possible overrun (sr148, sr131).",
+     "deps": [
+      "va1",
+      "va2",
+      "va3",
+      "va4",
+      "va5",
+      "va6",
+      "va8",
+      "pm2",
+      "pm6",
+      "pm8",
+      "pm9",
+      "df2",
+      "df3",
+      "df5",
+      "df6",
+      "df8",
+      "tm10"
+     ],
+     "derivation": "1. Unattended spend is unobserved (pm2), goals and checks err (pm6), any output may come (va5), the principal answers (va1): risk is fixed first or its absence recorded (va3), delegates' bounds too (va2). 2. va4(1) binds valued dimensions (va8). 3. Shared money and quotas (pm9) need fenced ledgers (df5, df6) surviving crashes (pm8); an undeclared worst case may be unbounded (va5). 4. A write-off is a term (df3), a settlement no va6 answer; an unstarted hold launches nothing (tm10). 5. Passing a limit outside rulings (df2) is reported (df8, va3).",
+     "scaling_label": "LINEAR",
+     "scaling_of": "overspend incidents per accepted contract (S_G)",
+     "scaling_argument": "Moves overspend into S_G; pm12 keeps it from falling; no premise derives the factor's growth; upper bound.",
+     "spec_rows": [
+      "sr192"
+     ]
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm3",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Shorten derivation; every dep still cited.",
+    "statement": {
+     "id": "tm3",
+     "tag": "THEOREM",
+     "text": "Within tm1's scope, the harness promises that the report is sound, not that the result is right: every witnessed fact is true of the record, the label never exceeds the evidence, and relayed facts and assertions are marked. So 'verified' confirms the principal's checks only. The report states per check digest the judgings and verdict counts across the account's runs touching its scope (sr194), a lower bound on selection by a worker that sees verdicts.",
+     "deps": [
+      "tm1",
+      "va1",
+      "va2",
+      "va3",
+      "va5",
+      "pm3",
+      "pm6",
+      "df3",
+      "df8"
+     ],
+     "derivation": "1. va3 bounds the report to the record (df8, tm1). 2. Any output may come (va5): model content and relayed figures are marked (df8). 3. Checks cover part of the intent (pm6) and can be gamed (pm3): a label claims verdicts only. 4. The principal answers (va1) and owns the checks (va2). 5. A worker may adapt to verdicts across runs touching its scope (df3); only judgings run are witnessed: a lower bound (va3).",
+     "scaling_label": "LINEAR",
+     "scaling_of": "acceptance acts and follow-ups (a1 against a0)",
+     "scaling_argument": "Lowers a1; raises M only while da1 < da0/M (tm12 step 4), which no premise derives; upper bound.",
+     "spec_rows": [
+      "sr194"
+     ]
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm4",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Tighten the held-out provider clause and the derivation; conditions and every dep kept.",
+    "statement": {
+     "id": "tm4",
+     "tag": "THEOREM",
+     "text": "Checks. Within tm1's scope the worker cannot modify a check's definition, environment or verdict record, except by an amendment of a software delegate whose kinds cover the check; that, and a check not shown to run no code of the judged work state (sr175), qualify the label (sr80, sr110). A check runs on a copy of the judged work state whose writes reach no later work state and nothing the worker reads; an input not fixed by digest when the check is set, or within the worker's write reach, is reported unprotected (sr174, sr191). Worker code a check runs is confined to that copy, or runs under a grant bound to the judged digest (sr112), set on the principal channel or, where the run holds the shipped unconfined grant, filled per judging under va8 (sr206); else the judging is undecided. An unconfined judging breaks isolation (sr179): its verdict is unprotected and qualified per sr206. A held-out check's content is not sent to the worker; sent to a provider the worker uses not declared stateless, its non-disclosure is only measured (sr63). Each judging returns only confirmed or not, within a lifetime account allowance per check digest (sr12, sr75). A law check confirms every input in its stated scope only with its closure fixed and its binding listed (df10), else its strength is measured; a law not shown good qualifies the label (sr186).",
+     "deps": [
+      "tm1",
+      "tm2",
+      "tm3",
+      "va2",
+      "va3",
+      "va4",
+      "va5",
+      "va8",
+      "pm6",
+      "df2",
+      "df4",
+      "df5",
+      "df6",
+      "df8",
+      "df9",
+      "df10"
+     ],
+     "derivation": "1. Any output may come (va5); isolation keeps checks from agents (df9); a delegate amends within its bounds (va2); worker code can steer a verdict (tm1(a)). 2. Only digest-fixed inputs outside worker reach admit just the judged state (df4); others are reported (va3). 3. Check worker code is agent-submitted (df2, va4(1)): it needs a grant, set or filled (va8); unconfined, it reaches isolated parts (df9, tm1(b)): unprotected (va3). 4. Each return leaks a bit across runs (tm3): a lifetime account bound (tm2, df5). 5. Undeclared provider state may carry content to the worker (df6, df8): non-disclosure is only measured (va5). 6. A proof covers all inputs only with trusted checker and binding (df10, df6); a law can miss intent (pm6).",
+     "scaling_label": "LINEAR",
+     "scaling_of": "gaming incidents per accepted contract (S_G)",
+     "scaling_argument": "Moves refuted gaming into S_G; pm3 gives no per-contract level, so this class may fall; upper bound.",
+     "spec_rows": [
+      "sr63",
+      "sr191",
+      "sr206"
+     ]
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm5",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Shorten derivation; every dep still cited.",
+    "statement": {
+     "id": "tm5",
+     "tag": "THEOREM",
+     "text": "Liveness. A run's waits may depend on its core, its storage and the owner of each spend ledger it reserves on. While each is live, or a supervisor outside it has detected its loss (sr02, sr101, sr168), a run that cannot advance ends or parks with its cause in status; none starves within carved shares, and a wait on an uncarved shared resource parks (sr35, sr71, sr149). Under the same condition every park, stall and mutual wait among agents ends by the run's deadline on the harness clock, finite unless time is unlimited (va8); downtime or an unverified clock may carry an end past it (tm2; sr89, sr131). With time unlimited a park awaiting the principal may last indefinitely (sr04, sr05). Without such a supervisor, the report says 'no liveness bound'.",
+     "deps": [
+      "va1",
+      "va3",
+      "va4",
+      "va8",
+      "pm2",
+      "pm8",
+      "pm9",
+      "df6",
+      "tm2",
+      "tm11"
+     ],
+     "derivation": "1. An endless wait yields no accepted work (va1, va4(2)) while holding reservations others need (tm2, pm9), unseen (pm2). 2. Carved shares (tm11) cannot be taken; uncarved ones (pm9) can: a park. 3. An uncleared failure (pm8) ends or parks the run given a live decider or a supervisor (df6), else the report says so (va3). 4. Time has a value or a recorded 'unlimited' (va8), read on the clock within its bound (df6); downtime is reported (va3).",
+     "scaling_label": "LINEAR",
+     "scaling_of": "stall, contention and owner-loss incidents per accepted contract (S_G)",
+     "scaling_argument": "pm12 holds crash and contention incidents; other stalls and owner loss may fall; upper bound."
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm7",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Shorten derivation; text (including the before-confinement clause) unchanged.",
+    "statement": {
+     "id": "tm7",
+     "tag": "THEOREM",
+     "text": "Grants trace to the principal through the principal channel or to the shipped default (va8), are bounded in scope and time, start at what the contract gives, only narrow when passed to a child (sr83), and are revoked by an amendment. Once the core records a stop or a revocation, it acknowledges it on the principal channel and allows no new agent-submitted effect of the subtree; check worker code of an ending judging runs only while confinement is in force for it, else that judging is undecided (sr172); harness effects of ending remain (df2). While the subtree's core, storage and spend-ledger owners are live, or a supervisor has detected the loss, the core ends the subtree's agents and, under confinement, ends or re-confines every tracked process; any not ended within a stated bound, and all of them otherwise, are listed as an incomplete stop, a lower bound (sr47). A launch racing the stop's record is reported as possibly after it (sr83). Until confinement is in force, grants and stops bound only the effects the core rules on, not what started programs do; the report says so.",
+     "deps": [
+      "tm1",
+      "tm4",
+      "tm10",
+      "va1",
+      "va2",
+      "va3",
+      "va5",
+      "va8",
+      "df2",
+      "df3",
+      "df4",
+      "df6",
+      "df9"
+     ],
+     "derivation": "1. The principal answers (va1) and sets terms (va2) on the principal channel (df3): grants start at the contract's or va8's and only narrow, lest a steered output (va5) act unbounded. 2. A stop needing cooperation fails (va5): the core checks it at each ruling and launch, given storage and a live decider (df6); an ending judging's (df4) worker code is bounded only under confinement (df9, tm4); harness effects remain (df2). 3. Unended processes and racing launches (tm10) are reported (va3). 4. Before confinement only rulings bind (tm1(b)).",
+     "scaling_label": "LINEAR",
+     "scaling_of": "out-of-grant incidents per accepted contract (S_G)",
+     "scaling_argument": "pm12 keeps out-of-grant incidents from falling; no premise derives the factor's growth."
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm8",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Shorten derivation steps 3, 6, 7; text (D17 declaration and setter on first line) unchanged; every dep still cited.",
+    "statement": {
+     "id": "tm8",
+     "tag": "THEOREM",
+     "text": "An effect on a target outside the core is counted as irreversible unless (i) it writes only inside the work scope (sr121) that the principal, or for interactive runs only the shipped default (va8), declares unobserved by processes outside the run until acceptance (sr66), whether or not isolation holds; such a write is reversible from the snapshot (df12) only relative to that declaration (df7) and until an effect breaks isolation (sr179); (ii) it writes only inside the harness-owned copy of the scope until hand-over (sr73), relative to the trusted base keeping outside processes from it; or (iii) its target's interface declaration makes it read-only (sr64). The report's first line names the declaration's setter and any break (sr73, sr100). Effects on the core are not irreversible; limits, grants and marks bind them. Neither a limit nor a check undoes an effect, so ruled irreversible effects draw on a count allowance per class, per run and per account; those the core can value also reserve their declared worst case before launch against a cumulative value cap (sr45, sr139, sr195). A program run whose grants reach outside the scope, or that runs unconfined, draws on the count only and reserves no value: what it does is outside the value cap and reported unbounded (sr113, sr208).",
+     "deps": [
+      "tm1",
+      "tm2",
+      "tm10",
+      "va1",
+      "va2",
+      "va3",
+      "va4",
+      "va5",
+      "va8",
+      "pm7",
+      "df2",
+      "df3",
+      "df5",
+      "df6",
+      "df7",
+      "df9",
+      "df12"
+     ],
+     "derivation": "1. Some effects cannot be undone (pm7, df12); undeclared (df3), an outside effect may be one. 2. A declared-unobserved in-scope write is classed by its declaration (df3), the principal's or va8's, setter reported (va3); the snapshot undoes it relative to that (df7) while isolation keeps it (df9, tm1(b)), past late launches (tm10). 3. A guarded copy (df6) leaves the scope untouched until hand-over. 4. Effects on the core act only through ruled effects (df2, tm1). 5. Limits bound spend, not damage (tm2). 6. The principal sets terms (va1, va2): an allowance (df5) reserved before launch (va4(1)), cumulative per account, defeats splitting (va5). 7. A program run's acts are consequences (df2, tm1(a)): only its count is ruled, its value reported unbounded (va3).",
+     "scaling_label": "LINEAR",
+     "scaling_of": "ruled irreversible incidents per accepted contract (S_G)",
+     "scaling_argument": "No premise keeps this class from falling; the falling share is ds8's; top-ups count in h (sr60); upper bound.",
+     "spec_rows": [
+      "sr195"
+     ]
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm9",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Shorten derivation; every dep still cited.",
+    "statement": {
+     "id": "tm9",
+     "tag": "THEOREM",
+     "text": "Every effect the core rules on is recorded, with its author, cause and allowing ruling, before it happens, and every input of a ruling before the ruling (storage loss: sr101, sr138). Where rulings are deterministic in recorded inputs on a pinned build (sr67), replay reproduces them. With the trusted base intact, replay detects any change to entries an anchor covers made after it is taken and, for a core proven against its laws, any recorded ruling the proven core would not give; later entries are protected only by isolation. Replay detects no defect before an anchor, nor carrying-out code acting otherwise than its ruling. The report states the last anchor's position and head digest, and an acceptance gives the principal the head digest after it (sr102); against the anchor store's controller only those digests protect the record, while kept (sr124). Any breach of a guarantee is a defect of the core (its code, or a law misstating the guarantee), the trusted base or a contract declaration; the report names those parts, the breaches detected by its date, and what replay cannot detect, law adequacy and an undetected loss of isolation included.",
+     "deps": [
+      "tm1",
+      "va1",
+      "va3",
+      "va5",
+      "pm8",
+      "df3",
+      "df6",
+      "df10",
+      "df11",
+      "df12"
+     ],
+     "derivation": "1. The principal answers (va1) and no output certifies its account (va5): the report rests on the record (va3), written first lest a crash lose it (pm8). 2. Recorded inputs let replay reproduce deterministic rulings, which a proven core (df10) fixes; without isolation programs reach the record (tm1(b)). 3. With hash and anchor store trusted (df6) an anchor binds its prefix; a held digest binds it against the store's controller. 4. An acceptance is a decision (df11) ending the snapshot (df12). 5. Breaches are relative to the trusted base (tm1, df6), declarations (df3) and laws (df10); only detected ones are named (va3).",
+     "scaling_label": "LINEAR",
+     "scaling_of": "decisions per incident (rho) and acceptance acts (a1)",
+     "scaling_argument": "A record lowers decisions per incident and follow-ups; no premise derives that saving's growth."
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm10",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Shorten derivation steps 2-4; text (no clock) unchanged; every dep still cited.",
+    "statement": {
+     "id": "tm10",
+     "tag": "THEOREM",
+     "text": "Within tm1's scope, with storage that keeps acknowledged writes and refuses writes from a superseded owner (df6): a launch (one transmission, sr165) follows an acknowledged write of its start by the owner then current, so each start yields at most one launch whatever the timing of crashes, pauses and takeovers; the argument uses no clock. A recorded effect gets a further start only as va6 allows: without one it launches at most once; with one it may launch more than once and takes hold at most once only relative to the declaration or answer va6 relied on (df7). An effect is reported done only when its outcome is known, relayed (df8); one of unknown outcome is reported interrupted. An agent's resubmission is a new effect (sr141): these bounds hold per recorded effect, not per intent. A superseded owner may still launch late a start it wrote before the takeover.",
+     "deps": [
+      "tm1",
+      "va3",
+      "va6",
+      "pm8",
+      "df6",
+      "df7",
+      "df8"
+     ],
+     "derivation": "1. Runs meet crashes, pauses and takeovers (pm8). 2. A launch before its start is durable, or a transport retry (df6), could repeat unseen, against va6. 3. Storage refuses a superseded owner's writes (df6): no new start, so no new launch; only write order is used. 4. A further start is written only under va6, harmless only as the declaration or answer says (df7). 5. A start written before the takeover has unknown outcome, reported interrupted (va3); the old owner may launch it late. 6. An outcome is relayed (df8); a new submission is a new entry.",
+     "scaling_label": "LINEAR",
+     "scaling_of": "crash and takeover incidents per accepted contract (S_G)",
+     "scaling_argument": "pm12 keeps crash incidents from falling; no premise derives the factor's growth."
+    }
+   },
+   {
+    "op": "replace",
+    "id": "tm11",
+    "addresses": [
+     "budget"
+    ],
+    "why": "Shorten derivation step 3; every dep still cited.",
+    "statement": {
+     "id": "tm11",
+     "tag": "THEOREM",
+     "text": "The bounds of limits, allowances, grants, marks and the record hold for a run's tree as for its root. A child's limits and counted allowances are carved from its parent's or drawn uncarved from its parent's pool; what it leaves unspent and not held by a launched, unsettled effect returns when it ends or is stopped, so the tree's reserved total never exceeds the root's, and no deadline in the tree is later than the root's. Once an agent has read data marked L, every effect it causes carries at least L, across agents and stores (sr196, sr58). Program runs' sends, in-scope writes and returns carry marks per sr199. Every effect has one record entry under an id unique in the tree. A child's checks never replace the root's contract.",
+     "deps": [
+      "tm1",
+      "tm2",
+      "tm6",
+      "tm7",
+      "tm8",
+      "tm9",
+      "tm10",
+      "va2",
+      "va4",
+      "va5",
+      "df6",
+      "df12"
+     ],
+     "derivation": "1. Limits and allowances (tm2, tm6, tm8) not drawn from the parent's could exceed the root; returning only unheld room keeps the sum exact. 2. A later deadline or wider grant widens a term (va2, tm7). 3. An agent that read L may emit it (va5), so its effects carry L (df12), stateful providers (df6) included, lest a send grant carry what was read (va4(1)); a program's reads are known only under confinement (tm1(b)). 4. One entry per effect keeps launch-once (tm10) and replay (tm9). 5. A child's checks are agent-set terms (va2).",
+     "scaling_label": "LINEAR",
+     "scaling_of": "agents per contract and cross-agent incidents (S_G)",
+     "scaling_argument": "No premise holds these classes per contract; may fall; upper bound.",
+     "spec_rows": [
+      "sr196",
+      "sr199"
+     ]
+    }
+   }
+  ],
+  "spec_rows": [
+   {
+    "id": "sr213",
+    "title": "Agent-set terms recorded (from df3)",
+    "basis": "moved from the ledger",
+    "text": "Terms an agent sets under va2 bind only the task it starts, inside its own task, and are recorded with the agent as setter (sr130); the report names their author.",
+    "from": [
+     "df3"
+    ]
+   }
+  ],
+  "declined": [],
+  "new_values": []
+ }
+]
