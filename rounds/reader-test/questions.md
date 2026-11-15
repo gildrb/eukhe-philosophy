@@ -9,7 +9,7 @@ Text under test: `proposed/PHILOSOPHY.md` (from ledger v9 and later). Each reade
 3. **Q:** What does the label "verified" tell the principal, and what does it not tell?
    - **Key:** Every check of the principal was confirmed and no qualifier (such as unconfined) applies. It confirms those checks only; it does not say the result meets the intent, which is at best measured.
 4. **Q:** A run's owner is replaced (for example after a crash) while an effect it started is in flight. What does the harness guarantee about that effect, and does the guarantee rely on clocks?
-   - **Key:** The effect launches at most once: launch needs the start durably written by the current owner, and storage refuses the replaced owner's writes. Its outcome is unknown, so it is reported interrupted, and its reserved spend stays held. No clock is relied on.
+   - **Key:** It launches at most once: a launch needs its start durably written by the current owner, and storage refuses the replaced owner's writes, so each start launches at most once (a further start only when the target deduplicates or answers that the first will never take hold). Its outcome is unknown, so it is reported interrupted, and its reserved spend stays held. No clock is relied on.
 5. **Q:** What does a spend or time limit bound, and what does it not bound?
    - **Key:** The metered spend and time put at risk if the goal, a check or the model is wrong. It is not a forecast and does not bound damage.
 6. **Q:** The principal sets a limit that cannot pay even for one judging of every check. What happens to the run?

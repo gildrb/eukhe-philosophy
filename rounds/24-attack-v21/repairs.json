@@ -1,0 +1,126 @@
+{
+ "edits": [
+  {
+   "op": "replace",
+   "id": "df9",
+   "addresses": [
+    "K8"
+   ],
+   "why": "Narrows isolation: a real token (sr201) is excepted from 'cannot read credentials' only when the release's trusted list shows it reaches no trusted-base part, and trusted-base parts reachable through a held credential count wherever hosted. A program run holding any other real token breaks isolation by definition, so the anchor-store / chat-gateway counterexample is no longer labelled isolated. The notice trigger is the new spec row sr214.",
+   "paid_by": "Dropped 'running or later' (sr210 covers it) and 'that identity is reset or attested per' → 'reset or attested'; tightened the listed-mechanism and confinement-in-force sentences; 'a ruled write of content that processes outside the run execute' → 'a ruled write that outside processes execute'.",
+   "statement": {
+    "id": "df9",
+    "tag": "DEFINITION",
+    "text": "Confinement: a listed mechanism holds a program to what its grants allow it to read, write and send. Isolation: agents and program runs (df2) cannot alter the code, configuration or stored state of the core, the record, the snapshot, the contract and its checks with their environments, the spend ledgers, the principal channel, the credentials or any other trusted-base part, on the machine or reachable through a credential a program run holds, nor control their execution beyond the inputs those parts are specified to accept, nor read credentials or held-out content, except a credential helper acting as specified on its own and a real token (sr201) whose reach the release's trusted list shows includes none of those parts (sr214). A program run able to reach those parts or holding a credential it may not read, or a ruled write that outside processes execute (sr211), breaks isolation from that position for every run whose parts it could reach and for later runs on its identity until reset or attested (sr210); content executed outside sr211's classes is outside the guarantee. Listed mechanism: one on the release's list, with version and escape classes (sr119, sr161); escape: a disclosed instance. Confinement in force for a program run: its listed mechanism version had no disclosed, unfixed escape on the list then in force (sr119); isolation is a separate fact; undisclosed escapes are measured, outside the guarantee (sr41).",
+    "deps": [],
+    "spec_rows": [
+     "sr210",
+     "sr211",
+     "sr212",
+     "sr214"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "ds9",
+   "addresses": [
+    "K13"
+   ],
+   "why": "Option (b): the rule that principal-set marks need principal-set grants cannot be computed from df12's level-only marks, and the shipped grant contradicts it. Weakened: data leaves only through a destination granted for its level. The origin of a mark is not tracked, so the shipped interactive provider grant may send principal-marked data to that provider, which is reported. The origin rule (sr181) is deleted by sr215, not given a new tracking mechanism.",
+   "paid_by": "Removed the origin clause 'and data marked there above the default mark only under a grant set there (sr181, sr197)'; spec_rows sr181 and sr197 replaced by sr215; tm11's mark sentences shortened (see the tm11 edit).",
+   "statement": {
+    "id": "ds9",
+    "tag": "DESIGN",
+    "text": "Data. Data carries its source's sensitivity mark, which follows it per tm11 (sr36, sr50, sr92); other data takes the default mark (va8) unless the principal marks it on the principal channel. Through ruled effects marked data leaves only through a destination granted for its level. Origin is not tracked: a level's grant covers all data at it, principal-marked included, so the shipped interactive provider grant may send such data to that provider, as the report states (sr215). Covert channels are outside the guarantee and measured.",
+    "deps": [
+     "va4",
+     "va5",
+     "va8",
+     "tm1",
+     "tm4",
+     "tm6",
+     "tm7",
+     "tm8",
+     "tm9",
+     "tm11"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "leak incidents per accepted contract (S_G)",
+    "scaling_argument": "No premise holds leaks per contract; the label is an upper bound.",
+    "spec": [
+     "C6",
+     "C7",
+     "C13",
+     "H7",
+     "R2",
+     "M3"
+    ],
+    "spec_rows": [
+     "sr36",
+     "sr50",
+     "sr92",
+     "sr215"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "tm11",
+   "addresses": [
+    "K13"
+   ],
+   "why": "States that marks propagate as levels only, with no origin, so tm11 no longer suggests a provenance distinction that ds9 or sr197 could rely on. Program-run detail now cites the rows (sr196, sr199) instead of being restated.",
+   "paid_by": "Dropped 'across agents and stores' and the sentence on program runs' marks; both are in sr196 and sr199, now cited in place.",
+   "statement": {
+    "id": "tm11",
+    "tag": "THEOREM",
+    "text": "The bounds of limits, allowances, grants, marks and the record hold for a run's tree as for its root. A child's limits and counted allowances are carved from its parent's or drawn uncarved from its parent's pool; what it leaves unspent and not held by a launched, unsettled effect returns when it ends or is stopped, so the tree's reserved total never exceeds the root's, and no deadline in the tree is later than the root's. Once an agent has read data marked L, every effect it causes carries at least L's level (sr196, sr58, sr199). Every effect has one record entry under an id unique in the tree. A child's checks never replace the root's contract.",
+    "deps": [
+     "tm1",
+     "tm2",
+     "tm6",
+     "tm7",
+     "tm8",
+     "tm9",
+     "tm10",
+     "va2",
+     "va4",
+     "va5",
+     "df6",
+     "df12"
+    ],
+    "derivation": "1. Limits and allowances (tm2, tm6, tm8) not drawn from the parent's could exceed the root; returning only unheld room keeps the sum exact. 2. A later deadline or wider grant widens a term (va2, tm7). 3. An agent that read L may emit it (va5), so its effects carry L (df12), stateful providers (df6) included, lest a send grant carry what was read (va4(1)); a program's reads are known only under confinement (tm1(b)). 4. One entry per effect keeps launch-once (tm10) and replay (tm9). 5. A child's checks are agent-set terms (va2).",
+    "scaling_label": "LINEAR",
+    "scaling_of": "agents per contract and cross-agent incidents (S_G)",
+    "scaling_argument": "No premise holds these classes per contract; may fall; upper bound.",
+    "spec_rows": [
+     "sr196",
+     "sr199"
+    ]
+   }
+  }
+ ],
+ "spec_rows": [
+  {
+   "id": "sr214",
+   "title": "Real tokens and remote trusted-base parts (refines sr179, sr201, sr210)",
+   "basis": "df9, df6, va3, tm1",
+   "from": [
+    "df9"
+   ],
+   "text": "Starting a program run that holds a real token (sr201) is an effect that can break isolation, and the pre-loss notice (sr179) comes first. The exception is when the release's trusted list shows the token's scope reaches no trusted-base part and not the principal channel's service (examples: the anchor store, ledger backends, the channel's messaging service, registries that check environments are built from). In sr179 and sr210, trusted-base parts reachable through a credential a run holds count wherever they are hosted; 'on the machine' reads so. The report names each such token and its listed or unlisted scope."
+  },
+  {
+   "id": "sr215",
+   "title": "Marks are levels; origin not tracked (replaces sr181 and sr197's exception)",
+   "basis": "df12, tm11, ds9, va2, va3, ds2",
+   "from": [
+    "ds9"
+   ],
+   "text": "A mark is a level only (df12). A grant for a level covers all data at that level, whatever set the mark. Under the shipped interactive provider grant at the highest mark (owner decision D18), data the principal marked above the default may reach the configured provider through ruled model requests, whether an agent read it directly or through unconfined program output. The report's first line says 'the provider may have received data at every mark, yours included'. A principal who wants marked data kept from that provider sets the provider's grant on the principal channel below that level (va2). sr181 is deleted; sr197's exception for principal-set marks is deleted and its report line reads as above; sr199 stands."
+  }
+ ],
+ "declined": [],
+ "new_values": []
+}

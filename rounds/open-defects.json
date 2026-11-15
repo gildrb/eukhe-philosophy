@@ -1,0 +1,307 @@
+[
+ {
+  "round": 18,
+  "id": "K1",
+  "statements": [
+   "tm8",
+   "ds2"
+  ],
+  "failure": "tm8(i) exempts in-scope writes only while isolation holds, but under the shipped interactive default the first unconfined program run breaks isolation, which contradicts sr100's flat rule that live-scope writes are not counted as irreversible.",
+  "members": [
+   "HOS124"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "tm8(i) counted in-scope writes as not irreversible only while isolation held, so after the first unconfined program run it contradicted sr100's rule that such writes are not counted.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "This contradiction is gone. tm8(i) no longer makes isolation a condition for classing a write. An in-scope write under a scope declared unobserved is classed as not irreversible \"whether or not isolation holds\". Isolation now limits only the claim that the write can be undone from the snapshot, and the report's first line names any break. That matches sr100: under the shipped default, live-scope writes are not counted as irreversible, and they are reversible only under conditions. So in the counterexample, after an unconfined `cargo test`, the edit to src/lib.rs takes nothing from the irreversible count. The run does not park after a few edits. Instead, the report says reversibility is no longer guaranteed from the break's position. The derivation agrees: tm8 step 2 classes the write by its declaration and says the snapshot can undo it only \"while isolation keeps it\". One small wording difference is left. sr100 states its condition as \"no undeclared outside process acted\" and does not mention a break. But tm8's own first-line rule covers this, so the two texts no longer contradict each other.",
+  "quote": "tm8: \"(i) it writes only inside the work scope (sr121) that the principal, or for interactive runs only the shipped default (va8), declares unobserved by processes outside the run until acceptance (sr66), whether or not isolation holds; such a write is reversible from the snapshot (df12) only relative to that declaration (df7) and until an effect breaks isolation (sr179) ... The report's first line names the declaration's setter and any break (sr73, sr100).\""
+ },
+ {
+  "round": 18,
+  "id": "K6",
+  "statements": [
+   "df2",
+   "df6",
+   "df9"
+  ],
+  "failure": "'Program run' has two meanings (agent- or check-started per df2, versus any non-Eukhe process per df6 and sr200), so harness-started programs such as provider CLIs fall outside the isolation and counting rules under one reading.",
+  "members": [
+   "HOS132"
+  ],
+  "rulings": [
+   "PARTLY",
+   "PARTLY"
+  ],
+  "ruling": "PARTLY",
+  "objection": "\"Program run\" meant agent- or check-started programs in some places and any non-Eukhe process in others, so harness-started programs like provider CLIs could escape the isolation and counting rules.",
+  "fix": "In sr208, change \"A program run an agent starts whose grants reach outside the work scope\" to \"A program run (df2) whose grants reach outside the work scope\", so it matches tm8 and df2's single meaning.",
+  "owner_decision": "",
+  "reason": "The core defect is fixed. df2 now gives \"program run\" one meaning: every program except Eukhe's own processes, its launcher and software delegates, whether an agent, a check or the harness starts it. df6 no longer has a second definition. df9's isolation now names program runs per df2, not only \"agents or any program they run\". So in the counterexample, a harness-started provider CLI running unconfined is a program run. It draws on the count (tm8, sr113), and it breaks isolation (df9, sr179). One piece of the old agent-only wording is left, in spec row sr208. It says \"A program run an agent starts whose grants reach outside the work scope ... draws one\". tm8 says any such program run draws. So a confined provider CLI or credential helper that the harness starts, with grants reaching outside the scope, is counted under tm8 but not under sr208. That is the counting half of the defect, now only for confined runs.",
+  "quote": "df2: \"Program run: one execution of any program other than Eukhe's own processes, its launcher and software delegates (df6, sr200), started by an agent, a check (worker code) or the harness, or tools or code a provider executes for a model request\". df9: \"Isolation: agents and program runs (df2) cannot alter ...\". Remaining: sr208: \"A program run an agent starts whose grants reach outside the work scope, and every unconfined program run, draws one\"."
+ },
+ {
+  "round": 18,
+  "id": "K7",
+  "statements": [
+   "va8",
+   "tm6"
+  ],
+  "failure": "The unobserved-commitment allowance (sr06) is a share of a limit, so under the shipped default's undeclared unlimited limits it is either unlimited or undefined, against va8's ban on unlimited filled non-limit bounds, and tm6's bound becomes empty exactly where nobody is watching.",
+  "members": [
+   "MAT077",
+   "LOG003",
+   "HOS125",
+   "AGI021",
+   "OPE038"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "Under the shipped default's unlimited limits, the commitment allowance (a share of the limit) is unlimited or undefined, against va8's ban on unlimited filled non-limit bounds.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "va8 now makes the unobserved-commitment allowance an explicit exception to its ban on unlimited filled bounds, and sr209 says the same. sr205 replaces sr06's 'declared-unlimited' branch with a rule for any dimension whose limit is unlimited: a value set on the principal channel, else the limits profile's value if the principal turned it on, else unlimited under the shipped default, recorded and stated on the report's first line. It is never a share of an unlimited limit and never zero by omission. That removes both the contradiction and the undefined case. The remaining emptiness under the shipped default is the settled owner decision D1 applied to D13, and it is stated in tm6 and on the report's first line rather than hidden.",
+  "quote": "va8: 'No filled bound is zero, allowances excepted (df5), nor unlimited, limits and the unobserved-commitment allowance excepted (tm6).' sr205: 'For a dimension whose limit is unlimited, the per-run and per-account unobserved-commitment bound is an absolute value set on the principal channel, else the standing profile's when the principal turned on the limits profile (sr198); under the shipped default it is unlimited with the limits, recorded as 'until finished, shipped default' and stated on the report's first line (owner decision D1). It is never a share of an unlimited limit and never zero by omission.'"
+ },
+ {
+  "round": 18,
+  "id": "K23",
+  "statements": [
+   "tm4",
+   "ds10"
+  ],
+  "failure": "tm4 requires confinement or a principal-channel grant bound to the judged digest for check worker code, which the shipped unconfined default cannot provide, so ds10's and V4's 'checks passed, unconfined' contradicts tm4's 'undecided'.",
+  "members": [
+   "MAT071",
+   "HOS128",
+   "AGI020"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "tm4 makes unconfined check worker code need a principal-channel grant bound to each digest, so the shipped default gives 'undecided' where ds10/V4 promise 'checks passed, unconfined'.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "The contradiction is gone. tm4 no longer requires the per-digest grant to be set on the principal channel. In a run holding the shipped unconfined grant, va8 fills that grant for each judging, bound to the judged digest (sr206). So no demand is needed for each digest, which keeps va8's \"flow first\". That judging is no longer undecided, so ds10's \"proceeds labelled and reported unconfined\" and V4/V10's \"checks passed, unconfined\" now agree with tm4.\n\nAGI020's tampering case is also covered. An unconfined judging breaks isolation, with the pre-loss notice delivered first (sr179). Its verdict is marked unprotected, and the label can be at most \"checks passed\" with the qualifiers \"unconfined\" and \"not isolated\". The report therefore never claims a protected verdict that worker code could have forged (va3).\n\nThe narrower case still stands: a run started without the unconfined grant, and every scheduled, loop or autoresearch run, keeps sr112. There, a judging without a principal-channel grant bound to the digest is undecided, which matches sr200's refusal for those runs.\n\nOne small loose end, not part of this defect: sr206 does not say what happens to a judging once sr112's interactive shipped count is used up. Presumably the run parks per sr100.",
+  "quote": "tm4: \"Worker code a check runs is confined to that copy, or runs under a grant bound to the judged digest (sr112), set on the principal channel or, where the run holds the shipped unconfined grant, filled per judging under va8 (sr206); else the judging is undecided. An unconfined judging breaks isolation (sr179): its verdict is unprotected and qualified per sr206.\" sr206: \"each judging whose worker code cannot be confined takes a grant filled under va8. The grant is bound to the judged digest, recorded as 'shipped default, not set by the principal' ... Its verdict counts but is unprotected, and the label is at most 'checks passed' with the qualifiers 'unconfined' and 'not isolated' (sr80; V4, V10).\""
+ },
+ {
+  "round": 18,
+  "id": "K24",
+  "statements": [
+   "df9",
+   "ds10"
+  ],
+  "failure": "Isolation is treated as a per-run fact, but a loss of isolation can corrupt trusted-base parts that outlive the run, so later runs on the same identity can report 'isolated' and 'verified' even though the record already shows the loss.",
+  "members": [
+   "AGI019"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "Isolation was treated as a per-run fact, so later runs on an identity whose trusted-base parts an earlier break could modify could still report isolated and verified.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "df9 now makes a break apply beyond the run: to every run whose parts the program could reach, running or later, and to later runs on the breaking identity until a reset or an attestation. sr207 makes every later run under the identity named in the pre-loss notice not isolated from its start, labelled 'trusted base exposed since run X, position P', until the persistent parts are attested. sr210 extends this to other identities whose parts were reachable, and requires a reset or an attestation covering persistence paths and surviving processes. The 'not isolated' qualifier (sr80, sr206) keeps such runs from being labelled 'verified'. In the counterexample, run B on run A's identity is labelled not isolated, so the defect as stated no longer holds. What remains (footholds outside the listed paths, breaks with no recorded notice) is declared outside the guarantee or a trusted-base defect, not silently claimed.",
+  "quote": "df9: \"breaks isolation from that position for every run whose parts it could reach, running or later, and for later runs on its identity until that identity is reset or attested per sr210\"; sr207: \"Every later run under that identity is not isolated from its start, and its label is qualified 'trusted base exposed since run X, position P', until the persistent trusted-base parts on the machine are attested against digests held out of agents' reach\""
+ },
+ {
+  "round": 19,
+  "id": "K1",
+  "statements": [
+   "va8",
+   "sr160",
+   "sr169",
+   "ds2"
+  ],
+  "failure": "sr160 and sr169 say filled bounds are never unlimited, which contradicts va8, sr198 and sr205 filling unset limits as unlimited under the shipped default.",
+  "members": [
+   "LOG004",
+   "ENG049",
+   "HOS127",
+   "MIN117",
+   "MAT072"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "sr160 and sr169 said filled bounds are never unlimited, which contradicted va8, sr198 and sr205, where the shipped default fills unset limits as unlimited.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "sr209 explicitly replaces sr160's last clause and sr169 and carries va8's exceptions: limits and the unobserved-commitment allowance may be filled unlimited ('until finished, shipped default'), and allowances may be zero. ds2 now lists sr209 and no longer lists sr169. va8, df5, sr198, sr205 and tm6 agree with sr209, so no row still forbids an unlimited filled limit. The old wording of sr160 and sr169 is still in the index, but sr209 overrides it, which is how the ledger supersedes rows (as sr76 does for sr38).",
+  "quote": "sr209: Filled bounds carry va8's exceptions (replaces sr160's last clause and sr169): A term filled under va8 is never zero by omission, allowances excepted (df5), and never unlimited by omission, limits and the unobserved-commitment allowance excepted: the shipped default leaves those unlimited, recorded and shown as 'until finished, shipped default' (va8, sr198, sr205). sr160's last clause and sr169 read so."
+ },
+ {
+  "round": 19,
+  "id": "K11",
+  "statements": [
+   "tm8",
+   "ds8",
+   "sr113",
+   "sr208"
+  ],
+  "failure": "tm8 says every irreversible effect reserves a declared worst case against a cumulative value cap, while ds8 has unconfined and outside-reaching program runs draw only a count, with no value reserved.",
+  "members": [
+   "ECO028",
+   "LOG002"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "tm8 promised that every irreversible effect reserves its worst case against a value cap, but ds8, sr113 and sr208 let program runs that are unconfined or reach outside the scope draw only a count.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "tm8 no longer says that every irreversible effect reserves a worst case. It now splits the classes the same way ds8, sr113 and sr208 do. Every ruled irreversible effect draws on the count. Only effects the core can value also reserve their declared worst case against the cumulative value cap. Program runs whose grants reach outside the scope, and unconfined program runs, are named outright: they draw on the count only, reserve no value, fall outside the value cap and are reported unbounded.\n\nThat clears the contradiction LOG002 found. It also answers ECO028's point about misleading a buyer: tm8 itself now says the value cap does not bound what such a program run does. va4(1) agrees, since it puts what an unconfined program does outside the never-traded end and has it reported.\n\nUnder confinement, a program's network sends go through the proxy as effects ruled by the core. Sends to billing hosts are metered or refused (C22, sr54), so the value cap reaches them as ruled effects.\n\nThe unconfined Stripe or terraform case in the counterexamples is the owner-settled behaviour (D4/D19). The ledger now states it rather than contradicting it.",
+  "quote": "tm8: \"ruled irreversible effects draw on a count allowance per class, per run and per account; those the core can value also reserve their declared worst case before launch against a cumulative value cap (sr45, sr139, sr195). A program run whose grants reach outside the scope, or that runs unconfined, draws on the count only and reserves no value: what it does is outside the value cap and reported unbounded (sr113, sr208).\""
+ },
+ {
+  "round": 19,
+  "id": "K19",
+  "statements": [
+   "df9"
+  ],
+  "failure": "Read literally, isolation can never hold: credential helpers that are program runs must read credentials, and every program run 'controls the execution of' the OS and hardware or writes tool reports, which df6 counts as trusted-base parts.",
+  "members": [
+   "HOS128",
+   "MAT075"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "Read literally, df9's isolation could never hold: credential helpers read credentials, and every program run uses the OS, hardware or tool reports that df6 counts as trusted-base parts.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "The current df9 handles each literal-reading failure the objection raised. (1) Credential helpers: isolation now makes an explicit exception for \"a credential helper acting as specified on its own credential\". A helper that reads or refreshes its token no longer breaks isolation. (2) Software delegates: df2 now leaves them out of \"program run\" (\"any program other than Eukhe's own processes, its launcher and software delegates\"). So the rule against reading credentials no longer reaches a delegate's own credentials (sr190). (3) OS, hardware and control of execution: the bans on altering and controlling apply only \"beyond the inputs those parts are specified to accept\". System calls and CPU execution are such inputs, so a confined git run under a listed mechanism does not break isolation by running. (4) Tool outcome reports: a tool sending its exit status hands the harness an input it is specified to accept. It does not change the code, configuration or stored state of a trusted-base part. Under the current wording, isolation can hold. One leftover: credential helpers are still trusted-base parts in sr207 and confined program runs in sr200 at once. That is now an intended overlap with a scoped exception, not a contradiction. A helper acting outside its specification is a trusted-base defect, which df6 and tm9 cover.",
+  "quote": "df9: \"Isolation: agents and program runs (df2) cannot alter the code, configuration or stored state of ... the credentials or any other trusted-base part on the machine, nor control their execution, beyond the inputs those parts are specified to accept, nor read credentials or held-out content; a real token sr201 names, and a credential helper acting as specified on its own credential, are excepted.\" df2: \"Program run: one execution of any program other than Eukhe's own processes, its launcher and software delegates (df6, sr200)\"."
+ },
+ {
+  "round": 19,
+  "id": "K21",
+  "statements": [
+   "df9",
+   "sr207",
+   "sr179"
+  ],
+  "failure": "A break taints only the breaking run and later same-identity runs, though already-running runs and runs on other identities that share the reachable ledgers or anchors also lose isolation yet keep claiming it.",
+  "members": [
+   "OPE037"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "An isolation break taints only the breaking run and later same-identity runs, so running runs and other-identity runs sharing reachable ledgers or anchors keep claiming isolation.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "df9 now says a break withdraws isolation from the break's position for every run whose parts the breaking program could reach, running or later, and sr210 adds that this holds on any identity. The parts named include spend and account ledgers, anchor stores, check environments and standing profiles. Each such run gets the 'not isolated from position X' notice, and 'exposure undetermined' applies where reach is unknown. So R1-R40 and the runs on host K all lose isolation, which removes the defect. Remaining gap, a separate defect: for runs other than the breaking one, nothing requires the notice to reach their principal before the break (sr179 promises that only to the breaking run's principal). Under va3 their qualifier may therefore be unprotected.",
+  "quote": "df9: \"breaks isolation from that position for every run whose parts it could reach, running or later, and for later runs on its identity until that identity is reset or attested per sr210\"; sr210: \"A break (sr179) makes every run not isolated from the break's position if the breaking program could reach its df9 parts, whether the run was already running or started later and on any identity. Those parts include spend and account ledgers, anchor stores, check environments and standing profiles on the machine. Each such run gets the 'not isolated from position X' notice. Where reach cannot be determined, its label carries 'exposure undetermined'.\""
+ },
+ {
+  "round": 19,
+  "id": "K22",
+  "statements": [
+   "sr207",
+   "df9"
+  ],
+  "failure": "Re-attesting the listed persistent parts does not restore isolation after an unconfined break, since footholds in user-space OS state (crontab, shims, rc files) remain.",
+  "members": [
+   "ENG046"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "Attesting only Eukhe's persistent parts does not restore isolation after an unconfined break: crontab, user units, rc files, shims, toolchains and surviving processes can still tamper with later runs.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "sr210 replaces sr207's attestation clause. Attestation now also covers the account's startup and scheduling paths (scheduled jobs, user service units, shell startup files, PATH/preload shims, toolchain directories, cached check images) and must confirm that no process survives the break. df9 restores isolation for later runs only by a reset or an attestation per sr210. The crontab counterexample and every other foothold the objection names fall on the list. Footholds outside it are openly outside the guarantee and named in the release notes, not misfiled as a trusted-base defect.",
+  "quote": "sr210: \"Later runs on the breaking identity stay not isolated until either the identity is replaced or reset (fresh account, container or VM), or an attestation is made. That attestation covers sr207's persistent parts and the identity's persistence and execution paths listed per release: scheduled jobs, user service units, shell startup files, PATH and preload shims, toolchain directories and cached check images. It must also confirm that no process of the identity survives from the break. A foothold outside the listed paths is outside the guarantee and named in the release notes.\" df9: \"for later runs on its identity until that identity is reset or attested per sr210\""
+ },
+ {
+  "round": 19,
+  "id": "K23",
+  "statements": [
+   "df9",
+   "sr179",
+   "tm1"
+  ],
+  "failure": "Isolation and the notice consider only agents and program runs, missing ruled writes whose content an outside process under the same identity later executes.",
+  "members": [
+   "ENG047"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "Isolation and the pre-loss notice cover only agents and program runs, so a ruled write planting a hook that an outside process later executes breaks isolation unannounced.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "df9 now counts a ruled write of content that outside processes execute as a break of isolation, alongside program runs that can reach the trusted-base parts. sr211 refines sr179 and calls such a write \"an effect that can break isolation\". It lists the path classes per release: version-control hooks, environment loaders, editor auto-run tasks and build hooks. The pre-loss notice must come before such a write, and scheduled, loop and autoresearch runs refuse it. The counterexample's three files fall in those classes: .git/hooks/post-checkout is a version-control hook, .envrc is an environment loader, and a .vscode/tasks.json task set to run on folder open is an editor auto-run task. So sr179's notice now fires, and the report's facts after that point are unprotected under tm1(b) and va3. Neither needed new text: both rely on df9's definition of isolation, and va3 points to the sr179 notice. Content executed from paths outside the listed classes is openly placed outside the guarantee in df9 and sr211. That is a declared limit on scope, not a hidden overclaim. sr179's own list in parentheses is narrower, but sr211 explicitly refines it.",
+  "quote": "df9: \"A program run able to reach those parts, or a ruled write of content that processes outside the run execute (sr211), breaks isolation from that position for every run whose parts it could reach ... content executed outside sr211's classes is outside the guarantee.\" sr211: \"A ruled write to a path class that processes outside the run execute under the same identity is an effect that can break isolation. The classes are listed per release: version-control hooks, environment loaders, editor auto-run tasks and build hooks. The pre-loss notice (sr179) precedes such a write, and it is listed at hand-over. Scheduled, loop and autoresearch runs refuse it and state the reason.\""
+ },
+ {
+  "round": 20,
+  "id": "K4",
+  "statements": [
+   "tm4"
+  ],
+  "failure": "tm4 says without condition that held-out check content never reaches a provider that may carry it to the worker, yet sr63 sends it to such a provider and only measures non-disclosure, and no dep supports a refusal.",
+  "members": [
+   "FOR089",
+   "MAT074"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "tm4 guaranteed that held-out check content never reaches a provider that could pass it to the worker, while sr63 sends it there and only measures non-disclosure.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "tm4 no longer promises without condition that held-out content never reaches a provider that could pass it to the worker. It now promises only that the content is not sent to the worker itself. When the content goes to a provider the worker also uses and that provider is not declared stateless, tm4 says non-disclosure is only measured. That matches sr63's 'otherwise measured and reported' branch. Derivation step 5 now draws the measured conclusion from undeclared provider state (df6, df8, va5) instead of using that state to support a guarantee, so no refusal dep is needed. The counterexample of a judge check sent to the single shipped-default provider is now allowed and stated honestly. sr80 qualifies the label for 'a verdict unprotected, measured or undeclared' (sr12's 'context isolation undeclared'), and tm4 still says 'its non-disclosure is only measured'. One wording gap does not reopen the defect: sr63 also requires 'no training use', while tm4 says only 'declared stateless'. tm4 claims no guarantee for the stateless case, so it overclaims nothing.",
+  "quote": "A held-out check's content is not sent to the worker; sent to a provider the worker uses not declared stateless, its non-disclosure is only measured (sr63). [derivation 5:] Undeclared provider state may carry content to the worker (df6, df8): non-disclosure is only measured (va5)."
+ },
+ {
+  "round": 20,
+  "id": "K17",
+  "statements": [
+   "tm10",
+   "va6"
+  ],
+  "failure": "tm10 and va6 say a recorded effect launches at most once while allowing a deduplicated relaunch and a late launch by a superseded owner, so 'at most once' holds per start record, not per effect.",
+  "members": [
+   "LOG002",
+   "MAT071"
+  ],
+  "rulings": [
+   "REPAIRED",
+   "REPAIRED"
+  ],
+  "ruling": "REPAIRED",
+  "objection": "tm10 and va6 claim a recorded effect launches at most once, yet allow deduplicated relaunches and late launches by superseded owners, so the bound holds only per start.",
+  "fix": "",
+  "owner_decision": "",
+  "reason": "tm10 and va6 now count launches per start, not per effect. tm10 claims one launch per start. It claims at most one launch per recorded effect only when there is no further start. With a further start allowed under va6, it says outright that the effect may launch more than once and takes hold at most once only relative to the declaration va6 relied on. Both counterexamples fall under that branch: B's keyed relaunch after a takeover, and sr165's transport retry, which counts as a relaunch under va6. A superseded owner's late launch is of a start it wrote before the takeover, so the per-start bound holds. Without a further start there is still only one start, hence at most one launch. The contradiction the objection describes is gone.",
+  "quote": "tm10: \"a launch (one transmission, sr165) follows an acknowledged write of its start by the owner then current, so each start yields at most one launch whatever the timing of crashes, pauses and takeovers; ... A recorded effect gets a further start only as va6 allows: without one it launches at most once; with one it may launch more than once and takes hold at most once only relative to the declaration or answer va6 relied on (df7).\" va6: \"An allowed effect authorises one launch per start. A recorded effect gets a further start, under the same ruling, only when...\""
+ }
+]

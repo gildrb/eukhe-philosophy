@@ -1,4 +1,4 @@
-version: 21
+version: 22
 scope: Eukhe's philosophy as a ledger. Specs follow it; laws follow specs. Design details live in spec rows (spec-rows.md).
 aim: Eukhe gets more valuable as models get more capable; whether more than proportionally is the bet, measured, not derived.
 statements:
@@ -238,12 +238,12 @@ statements:
 - id: df9
   tag: DEFINITION
   text: 'Confinement: a listed mechanism holds a program to what its grants allow it to read, write and send. Isolation: agents and program runs (df2) cannot alter the code, configuration or stored state
-    of the core, the record, the snapshot, the contract and its checks with their environments, the spend ledgers, the principal channel, the credentials or any other trusted-base part on the machine, nor
-    control their execution, beyond the inputs those parts are specified to accept, nor read credentials or held-out content; a real token sr201 names, and a credential helper acting as specified on its
-    own credential, are excepted. A program run able to reach those parts, or a ruled write of content that processes outside the run execute (sr211), breaks isolation from that position for every run whose
-    parts it could reach, running or later, and for later runs on its identity until that identity is reset or attested per sr210; content executed outside sr211''s classes is outside the guarantee. Listed
-    mechanism: one, with version, on the release''s list with its escape classes (sr119, sr161); escape: a disclosed instance. Confinement in force for a program run: it ran under a listed mechanism version
-    with no disclosed, unfixed escape on the list then in force (sr119); isolation is a separate fact; undisclosed escapes are measured, outside the guarantee (sr41).'
+    of the core, the record, the snapshot, the contract and its checks with their environments, the spend ledgers, the principal channel, the credentials or any other trusted-base part, on the machine or
+    reachable through a credential a program run holds, nor control their execution beyond the inputs those parts are specified to accept, nor read credentials or held-out content, except a credential helper
+    acting as specified on its own and a real token (sr201) whose reach the release''s trusted list shows includes none of those parts (sr214). A program run able to reach those parts or holding a credential
+    it may not read, or a ruled write that outside processes execute (sr211), breaks isolation from that position for every run whose parts it could reach and for later runs on its identity until reset
+    or attested (sr210). Listed mechanism: one on the release''s list, with version and escape classes (sr161); escape: a disclosed instance. Confinement in force for a program run: its listed mechanism
+    version had no disclosed, unfixed escape on the list then in force (sr119); isolation is a separate fact; undisclosed escapes are measured, outside the guarantee (sr41).'
   src:
   - v8:def29a
   - v8:def21b
@@ -268,10 +268,13 @@ statements:
   - R19:K22
   - R19:K23
   - R19:budget
+  - R22:K8
+  - R22:budget
   spec_rows:
   - sr210
   - sr211
   - sr212
+  - sr214
 - id: df10
   tag: DEFINITION
   text: 'Law: a statement of what a program must do, checked by a machine proof. Law check: a check whose evidence is a proof of a law about the worker''s product; its closure (checker, axioms and binding,
@@ -739,9 +742,9 @@ statements:
   tag: THEOREM
   text: Limits. A limit fixes before the run the metered spend, valued at the recorded price table, and time the principal puts at risk if the goal, a check or the model is wrong, beside delegates' remaining
     bounds (sr62). Before the first effect every dimension of a run and its account has a limit or a recorded 'unlimited', declared by a person of the principal or left so by the shipped default (va8),
-    as the report states. A limit bounds neither damage, unmetered costs nor invoiced cost departing from the table (relayed, sr147). Before it starts, every metered spend, harness effects included, reserves
-    its declared worst case (sr184) on the run's and the account's spend ledgers by acknowledged writes; one with no declared worst case in a set dimension is refused; the reserved total never exceeds a
-    limit. A hold never released, and spend or end time passing a limit outside rulings, are reported as such or as a possible overrun (sr148, sr131).
+    as the report states. A limit bounds neither damage, unmetered costs nor invoiced cost departing from the table (sr147). Before it starts, every metered spend, harness effects included, reserves its
+    declared worst case (sr184) on the run's and the account's spend ledgers by acknowledged writes; one with no declared worst case in a set dimension is refused; the reserved total never exceeds a limit.
+    A hold never released, and spend or end time passing a limit outside rulings, are reported as such or as a possible overrun (sr148, sr131).
   deps:
   - va1
   - va2
@@ -814,6 +817,7 @@ statements:
   - owner:D1 until finished
   - O18:budget
   - R20:budget
+  - R22:budget
   spec_rows:
   - sr192
 - id: tm3
@@ -837,7 +841,7 @@ statements:
   scaling:
     class: LINEAR
     of: acceptance acts and follow-ups (a1 against a0)
-    argument: Lowers a1; raises M only while da1 < da0/M (tm12 step 4), which no premise derives; upper bound.
+    argument: Lowers a1; raises M only while da1 < da0/M, which no premise derives; upper bound.
   src:
   - v8:th04
   - v8:th17
@@ -864,6 +868,7 @@ statements:
   - R16:budget
   - R19:budget
   - R20:budget
+  - R22:budget
   spec_rows:
   - sr194
 - id: tm4
@@ -964,9 +969,9 @@ statements:
 - id: tm5
   tag: THEOREM
   text: Liveness. A run's waits may depend on its core, its storage and the owner of each spend ledger it reserves on. While each is live, or a supervisor outside it has detected its loss (sr02, sr101,
-    sr168), a run that cannot advance ends or parks with its cause in status; none starves within carved shares, and a wait on an uncarved shared resource parks (sr35, sr71, sr149). Under the same condition
-    every park, stall and mutual wait among agents ends by the run's deadline on the harness clock, finite unless time is unlimited (va8); downtime or an unverified clock may carry an end past it (tm2;
-    sr89, sr131). With time unlimited a park awaiting the principal may last indefinitely (sr04, sr05). Without such a supervisor, the report says 'no liveness bound'.
+    sr168), a run that cannot advance ends or parks with its cause in status; none starves within carved shares, and a wait on an uncarved shared resource parks (sr35, sr149). Under the same condition every
+    park, stall and mutual wait among agents ends by the run's deadline on the harness clock, finite unless time is unlimited (va8); downtime or an unverified clock may carry an end past it (sr89, sr131).
+    With time unlimited a park awaiting the principal may last indefinitely (sr04, sr05). Without such a supervisor, the report says 'no liveness bound'.
   deps:
   - va1
   - va3
@@ -1045,6 +1050,7 @@ statements:
   - O18:budget
   - R19:budget
   - R20:budget
+  - R22:budget
 - id: tm6
   tag: THEOREM
   text: 'Every demand the harness makes of the principal (sr68), and the report''s summary, are bounded in advance, per run and per account, in count and size, by a term set on the principal channel or
@@ -1180,8 +1186,8 @@ statements:
     and until an effect breaks isolation (sr179); (ii) it writes only inside the harness-owned copy of the scope until hand-over (sr73), relative to the trusted base keeping outside processes from it; or
     (iii) its target''s interface declaration makes it read-only (sr64). The report''s first line names the declaration''s setter and any break (sr73, sr100). Effects on the core are not irreversible; limits,
     grants and marks bind them. Neither a limit nor a check undoes an effect, so ruled irreversible effects draw on a count allowance per class, per run and per account; those the core can value also reserve
-    their declared worst case before launch against a cumulative value cap (sr45, sr139, sr195). A program run whose grants reach outside the scope, or that runs unconfined, draws on the count only and
-    reserves no value: what it does is outside the value cap and reported unbounded (sr113, sr208).'
+    their declared worst case before launch against a cumulative value cap (sr139, sr195). A program run whose grants reach outside the scope, or that runs unconfined, draws on the count only and reserves
+    no value: what it does is outside the value cap and reported unbounded (sr208).'
   deps:
   - tm1
   - tm2
@@ -1284,6 +1290,7 @@ statements:
   - R18:budget
   - R19:K11
   - R20:budget
+  - R22:budget
   spec_rows:
   - sr195
 - id: tm9
@@ -1392,8 +1399,8 @@ statements:
   tag: THEOREM
   text: The bounds of limits, allowances, grants, marks and the record hold for a run's tree as for its root. A child's limits and counted allowances are carved from its parent's or drawn uncarved from
     its parent's pool; what it leaves unspent and not held by a launched, unsettled effect returns when it ends or is stopped, so the tree's reserved total never exceeds the root's, and no deadline in the
-    tree is later than the root's. Once an agent has read data marked L, every effect it causes carries at least L, across agents and stores (sr196, sr58). Program runs' sends, in-scope writes and returns
-    carry marks per sr199. Every effect has one record entry under an id unique in the tree. A child's checks never replace the root's contract.
+    tree is later than the root's. Once an agent has read data marked L, every effect it causes carries at least L's level (sr196, sr58, sr199). Every effect has one record entry under an id unique in the
+    tree. A child's checks never replace the root's contract.
   deps:
   - tm1
   - tm2
@@ -1449,6 +1456,7 @@ statements:
   - O18:budget
   - R18:budget
   - R20:budget
+  - R22:K13
   spec_rows:
   - sr196
   - sr199
@@ -1473,8 +1481,8 @@ statements:
   - va5
   symbols: 'q: decisions on competence failures; R: approvals required by rules outside the harness (sr49), in both arms; a0, a1: counted acts to accept the result, follow-ups included, without and with
     the report; S_G: decisions on structural failures of the classes the guarantees bound, counted unbounded, each incident in one class (sr144): pm12''s four, gaming, irreversible effects, leaks, stalls
-    and owner loss not caused by a crash, cross-agent incidents; S_N: decisions on failures they do not bound; rho_k: share of decisions a bounded failure of class k still costs (>= 0); h: decisions the
-    guarantees add; D0 = q + R + a0 + S_G + S_N; D1 = q + R + a1 + h + rho S_G + S_N, rho S_G = sum over k of rho_k S_G,k.'
+    and owner loss, cross-agent incidents; S_N: decisions on failures they do not bound; rho_k: share of decisions a bounded failure of class k still costs (>= 0); h: decisions the guarantees add; D0 =
+    q + R + a0 + S_G + S_N; D1 = q + R + a1 + h + rho S_G + S_N, rho S_G = sum over k of rho_k S_G,k.'
   derivation: '1. Unit: one accepted contract (df11) with delegates'' decisions (df1), at the scope delegated (pm1); W cancels. 2. M = D0/D1. 3. D0 - D1 = (1 - rho) S_G + a0 - h - a1. 4. dM has the sign
     of D1 dD0 - D0 dD1; with h and rho fixed, dS_G,k enters with D1 - rho_k D0, da0 with D1, da1 with -D0, and dq, dR, dS_N with D1 - D0, whence the stated conditions. 5. pm12 bounds incidents, not decisions
     per incident: no sign follows. 6. tm6 bounds demands only (pm5). 7. A held-out or law check (tm4) bounds gaming (pm3) by its measured share (va5, df10). 8. va1 values attention: the gap is published
@@ -1529,6 +1537,7 @@ statements:
   - R15:K36
   - R15:budget
   - O18:budget
+  - R22:budget
 - id: ds1
   tag: DESIGN
   text: Budgets. Limits per tm2 for a run and everything it starts (tm11). Run reserves, the final answer (va1) among them, are held first (sr44, sr56). At exhaustion or the deadline the harness issues
@@ -2172,9 +2181,9 @@ statements:
   - R19:budget
 - id: ds9
   tag: DESIGN
-  text: Data. Data carries its source's sensitivity mark, which follows it per tm11 (sr36, sr50, sr92); other data takes the default mark (va8) unless the principal marks it on the principal channel. Through
-    ruled effects marked data leaves only through a destination granted for that mark, and data marked there above the default mark only under a grant set there (sr181, sr197). Covert channels are outside
-    the guarantee and measured.
+  text: 'Data. Data carries its source''s sensitivity mark, which follows it per tm11 (sr36, sr50, sr92); other data takes the default mark (va8) unless the principal marks it on the principal channel.
+    Through ruled effects marked data leaves only through a destination granted for its level. Origin is not tracked: a level''s grant covers all data at it, principal-marked included, so the shipped interactive
+    provider grant may send such data to that provider, as the report states (sr215). Covert channels are outside the guarantee and measured.'
   deps:
   - va4
   - va5
@@ -2225,12 +2234,12 @@ statements:
   - R16:K1
   - R16:budget
   - R19:budget
+  - R22:K13
   spec_rows:
   - sr36
   - sr50
   - sr92
-  - sr181
-  - sr197
+  - sr215
 - id: ds10
   tag: DESIGN
   text: Confinement and isolation. Every program run (df2) is confined by a listed mechanism (df9) to what its grants allow, check worker code to what tm4 allows; a program that cannot be confined, check
