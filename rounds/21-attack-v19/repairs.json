@@ -1,0 +1,231 @@
+{
+ "edits": [
+  {
+   "op": "replace",
+   "id": "df9",
+   "addresses": [
+    "K19",
+    "K21",
+    "K22",
+    "K23"
+   ],
+   "why": "K19: isolation narrowed to altering code, configuration or stored state, or controlling execution, beyond specified inputs; a credential helper acting as specified on its own credential is excepted. K21: a break now removes isolation for every run whose parts the breaker could reach, already running or started later. K22: later runs on the identity stay unisolated until the identity is reset or attested per sr210, not merely re-attested on persistent parts. K23: ruled writes of content that outside processes execute break isolation (sr211); unlisted executed content is named outside the guarantee.",
+   "paid_by": "Old sentence on same-identity runs since last attestation (sr207) replaced; delegate/judge input sentence, listed-mechanism and confinement-in-force sentences compressed; notice, qualifier, attestation and path-class details moved to sr210 and sr211.",
+   "statement": {
+    "id": "df9",
+    "tag": "DEFINITION",
+    "text": "Confinement: a listed mechanism holds a program to what its grants allow it to read, write and send. Isolation: agents and program runs (df2) cannot alter the code, configuration or stored state of the core, the record and its anchors, the snapshot, the contract and its checks with their environments, the spend ledgers, the principal channel, software delegates, the credentials or any trusted-base part on the machine, nor control their execution, beyond the inputs those parts are specified to accept, nor read credentials or held-out content; a real token sr201 names, and a credential helper acting as specified on its own credential, are excepted. A program run able to reach those parts, or a ruled write of content that processes outside the run execute (sr211), breaks isolation from that position for every run whose parts it could reach, running or later, shared ledgers and anchors included, and for later runs on its identity until that identity is reset or attested per sr210; content executed outside sr211's classes is outside the guarantee. Delegate and judge input is bounded per va2 and sr135, not by isolation. Listed mechanism: one, with version, on the release's list with its escape classes (sr119, sr161); escape: a disclosed instance. Confinement in force for a program run: it ran under a listed mechanism version with no disclosed, unfixed escape on the list then in force (sr119); isolation is a separate fact; undisclosed escapes are measured, outside the guarantee (sr41).",
+    "deps": [],
+    "spec_rows": [
+     "sr210",
+     "sr211"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "df2",
+   "addresses": [
+    "K19"
+   ],
+   "why": "States that a software delegate's execution is not a program run, so the isolation of delegates and their own credentials does not make isolation unsatisfiable.",
+   "paid_by": "Program-run source list compressed ('one an agent starts, worker code a check runs, a program the harness starts ... on its side').",
+   "statement": {
+    "id": "df2",
+    "tag": "DEFINITION",
+    "text": "Agent: a process of a run that acts on a model's outputs; neither the harness nor a delegate is an agent. Run: the tree of agents started from one request of a principal, with everything they start. Effect: an action the core rules on before it happens, submitted by an agent or by the harness (sr154); a harness effect needs no grant, except check worker code (va4(1)), and is bound by limits, marks and the record. Ruling: the core's act allowing or refusing an effect, computed only from the record, the contract, the spend ledgers and the core. Consequence: what follows from an effect outside the core's rulings, including what a started program does. Harness: the software between a principal and a run's agents; core: the part that rules on effects. Program run: one execution of any program other than Eukhe's own processes, its launcher and software delegates (df6, sr200), started by an agent, by a check (worker code) or by the harness (provider CLIs, credential helpers), or tools or code a provider executes for a model request; 'run' alone means the tree.",
+    "deps": []
+   }
+  },
+  {
+   "op": "replace",
+   "id": "tm8",
+   "addresses": [
+    "K11"
+   ],
+   "why": "Narrowed: only ruled irreversible effects the core can value reserve a worst case against the value cap; program runs reaching outside the scope or running unconfined draw on the count only, reserve no value, and what they do is outside the cap and reported unbounded, matching ds8, sr113 and sr208.",
+   "paid_by": "Cut 'after which its reversibility is outside the guarantee' (implied by 'until an effect breaks isolation') and 'standing in for the scope' -> 'of the scope'; derivation steps compressed.",
+   "statement": {
+    "id": "tm8",
+    "tag": "THEOREM",
+    "text": "An effect on a target outside the core is counted as irreversible unless (i) it writes only inside the work scope (sr121) that the principal, or for interactive runs only the shipped default (va8), declares unobserved by processes outside the run until acceptance (sr66), whether or not isolation holds; such a write is reversible from the snapshot (df12) only relative to that declaration (df7) and until an effect breaks isolation (sr179); (ii) it writes only inside the harness-owned copy of the scope until hand-over (sr73), relative to the trusted base keeping outside processes from it; or (iii) its target's interface declaration makes it read-only (sr64). The report's first line names the declaration's setter and any break (sr73, sr100). Effects on the core are not irreversible; limits, grants and marks bind them. Neither a limit nor a check undoes an effect, so ruled irreversible effects draw on a count allowance per class, per run and per account; those the core can value also reserve their declared worst case before launch against a cumulative value cap (sr45, sr139, sr195). A program run whose grants reach outside the scope, or that runs unconfined, draws on the count only and reserves no value: what it does is outside the value cap and reported unbounded (sr113, sr208).",
+    "deps": [
+     "tm1",
+     "tm2",
+     "tm10",
+     "va1",
+     "va2",
+     "va3",
+     "va4",
+     "va5",
+     "va8",
+     "pm7",
+     "df2",
+     "df3",
+     "df5",
+     "df6",
+     "df7",
+     "df9",
+     "df12"
+    ],
+    "derivation": "1. Some effects cannot be undone (pm7, df12); undeclared (df3), an outside effect may be one. 2. A declared-unobserved in-scope write is classed by its declaration (df3), the principal's or va8's, setter reported (va3); the snapshot undoes it relative to that (df7) while isolation keeps it (df9, tm1(b)), past late launches (tm10). 3. A harness-owned copy the trusted base guards (df6) leaves the scope untouched until hand-over. 4. Effects on the core act only through ruled effects (df2, tm1). 5. Limits bound spend, not damage (tm2). 6. The principal sets terms (va1, va2): an allowance (df5) reserved before launch (va4(1)), cumulative per account, defeats a steered output's splitting (va5). 7. What a program run does is a consequence (df2) outside rulings (tm1(a)): only its count is ruled; its value is unbounded and reported (va3).",
+    "scaling_label": "LINEAR",
+    "scaling_of": "ruled irreversible incidents per accepted contract (S_G)",
+    "scaling_argument": "No premise keeps this class from falling; the falling share is ds8's; top-ups count in h (sr60); upper bound.",
+    "spec_rows": [
+     "sr195"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "ds2",
+   "addresses": [
+    "K1"
+   ],
+   "why": "ds2's spec rows contradicted va8: sr169 (and sr160's last clause) forbade the unlimited fill of limits. sr169 is replaced by sr209, which carries va8's exceptions; text unchanged.",
+   "paid_by": "No text added; one spec-row citation swapped (sr169 -> sr209).",
+   "statement": {
+    "id": "ds2",
+    "tag": "DESIGN",
+    "text": "Contract acceptance realises va8 before the first effect, recording each term's source: set on the principal channel (by a delegate within its appointment, sr62), declared unlimited there by a person of the principal, or filled under va8. Unset grants and the irreversible allowance take the shipped default grants for the kind of run, recorded as filled: an interactive run gets what a session does without asking (model requests to the provider configured on the principal channel, reads and writes in the project scope, the tools allowed by default, listed per release), declares the project scope unobserved (tm8) and grants that provider the highest mark, bounded per sr197; other kinds get sr51's narrower grants and neither, unless the principal sets them. The report names every source (sr24, sr59). With no provider configured, the run issues its report saying so.",
+    "deps": [
+     "va8",
+     "va2",
+     "va3",
+     "tm2",
+     "tm6",
+     "ds1"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "h from guarantee-only terms and top-ups of filled values (sr61, sr42)",
+    "scaling_argument": "Saves setting terms; top-ups and guarantee-only amendments from filled values count in h and may rise with scope (pm1, pm16; sr60); upper bound.",
+    "spec": [
+     "B1"
+    ],
+    "spec_rows": [
+     "sr24",
+     "sr42",
+     "sr46",
+     "sr51",
+     "sr59",
+     "sr60",
+     "sr73",
+     "sr100",
+     "sr113",
+     "sr120",
+     "sr124",
+     "sr132",
+     "sr133",
+     "sr153",
+     "sr160",
+     "sr209",
+     "sr176",
+     "sr177",
+     "sr197",
+     "sr198"
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "ds10",
+   "addresses": [
+    "K21",
+    "K22",
+    "K23"
+   ],
+   "why": "ds10 repeated the defective 'later runs on that identity until re-attestation' rule; it now matches the narrowed df9: every reachable run, isolation restored only by a reset or by attestation under sr210, and executed-content writes per sr211.",
+   "paid_by": "Sentence rewritten at equal length; details in sr210 and sr211.",
+   "statement": {
+    "id": "ds10",
+    "tag": "DESIGN",
+    "text": "Confinement and isolation. Every program run (df2) is confined by a listed mechanism (df9) to what its grants allow, check worker code to what tm4 allows; a program that cannot be confined, check worker code included, runs only under an explicit unconfined grant, which the interactive shipped default holds, so the principal's work proceeds labelled and reported unconfined (va8, tm4); a run started without it (confinement asked for) and every scheduled, loop or autoresearch run refuse such a program with the reason (sr200). The parts df9 names are isolated from agents and program runs; a program run able to reach them, or a ruled write of content outside processes execute, makes not isolated every run whose parts it could reach and later runs on its identity until reset or attestation, announced first (sr179, sr210, sr211). Until both hold, the label carries df8's qualifier and the report says so (sr18, sr91).",
+    "deps": [
+     "tm1",
+     "tm4",
+     "tm7",
+     "tm8",
+     "va1",
+     "va3",
+     "va8",
+     "df2",
+     "df8",
+     "df9"
+    ],
+    "scaling_label": "LINEAR",
+    "scaling_of": "out-of-grant consequences per accepted contract (S_G)",
+    "scaling_argument": "Rises with what one program run does (pm16), falls as escapes are found; unordered; upper bound.",
+    "spec": [
+     "C9",
+     "C11",
+     "C15",
+     "C16",
+     "C17",
+     "C18",
+     "C19",
+     "C20",
+     "C21",
+     "C22",
+     "C23",
+     "C24",
+     "C25",
+     "T4",
+     "T8",
+     "T11",
+     "V4",
+     "V5",
+     "V10"
+    ],
+    "spec_rows": [
+     "sr18",
+     "sr41",
+     "sr91",
+     "sr96",
+     "sr98",
+     "sr119",
+     "sr136",
+     "sr161",
+     "sr179",
+     "sr200",
+     "sr201",
+     "sr206",
+     "sr207",
+     "sr210",
+     "sr211"
+    ]
+   }
+  }
+ ],
+ "spec_rows": [
+  {
+   "id": "sr209",
+   "title": "Filled bounds carry va8's exceptions (replaces sr160's last clause and sr169)",
+   "basis": "va8, df5, ds2, tm6",
+   "from": [
+    "va8"
+   ],
+   "text": "A term filled under va8 is never zero by omission, allowances excepted (df5), and never unlimited by omission, limits and the unobserved-commitment allowance excepted: the shipped default leaves those unlimited, recorded and shown as 'until finished, shipped default' (va8, sr198, sr205). sr160's last clause and sr169 read so."
+  },
+  {
+   "id": "sr210",
+   "title": "Exposure of other runs and restoring isolation (refines sr179; replaces sr207's attestation clause)",
+   "basis": "df9, va3, tm1, ds10",
+   "from": [
+    "df9"
+   ],
+   "text": "A break (sr179) makes every run not isolated from the break's position if the breaking program could reach its df9 parts, whether the run was already running or started later and on any identity. Those parts include spend and account ledgers, anchor stores, check environments and standing profiles on the machine. Each such run gets the 'not isolated from position X' notice. Where reach cannot be determined, its label carries 'exposure undetermined'. Later runs on the breaking identity stay not isolated until either the identity is replaced or reset (fresh account, container or VM), or an attestation is made. That attestation covers sr207's persistent parts and the identity's persistence and execution paths listed per release: scheduled jobs, user service units, shell startup files, PATH and preload shims, toolchain directories and cached check images. It must also confirm that no process of the identity survives from the break. A foothold outside the listed paths is outside the guarantee and named in the release notes."
+  },
+  {
+   "id": "sr211",
+   "title": "Ruled writes that outside processes execute (refines sr179)",
+   "basis": "df9, tm1, va3, ds10",
+   "from": [
+    "df9"
+   ],
+   "text": "A ruled write to a path class that processes outside the run execute under the same identity is an effect that can break isolation. The classes are listed per release: version-control hooks, environment loaders, editor auto-run tasks and build hooks. The pre-loss notice (sr179) precedes such a write, and it is listed at hand-over. Scheduled, loop and autoresearch runs refuse it and state the reason. Content executed from paths outside the list is outside the guarantee."
+  }
+ ],
+ "declined": [],
+ "new_values": []
+}
