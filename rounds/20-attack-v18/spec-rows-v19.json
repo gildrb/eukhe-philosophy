@@ -1,0 +1,1681 @@
+{
+ "sr01": [
+  "Relaunch under a key",
+  "va6, tm10",
+  "A tool or provider key counts toward va6 only if its contract declares that the target deduplicates by it without expiry, or counts any expiry from the first launch the target saw. A key whose window the harness would have to measure on its own clock does not make a relaunch safe; the effect stays interrupted, and any resubmission is a new effect with its own decision and reservation while the first stays charged. Replaces O7 retry.maxResends for effects without such a key.",
+  [
+   "ax07",
+   "de11"
+  ]
+ ],
+ "sr02": [
+  "Owner loss and takeover",
+  "tm2, tm5, tm10, ds5, ds7",
+  "Daemon placement: a supervisor outside the owning core detects within a stated bound on the harness clock the loss of that core or of a shared ledger's owner (dead, hung, cut off, not recording a stop within a bound of its arrival), takes ownership by a fenced write and ends or parks dependent runs with the cause visible. In-process: the next owner takes over only when the operating system reports the previous owner's process gone, marks its runs abandoned, and the report says \"no liveness bound\". In both, the new owner releases the old owner's reservations with no recorded start (tm2). A takeover is safe at any time (tm10); these rules keep it from ending a live run without cause.",
+  [
+   "th23",
+   "th21",
+   "th29c"
+  ]
+ ],
+ "sr03": [
+  "Summary items and size units",
+  "ds4",
+  "The summary enumerates only items the contract fixes: checks (kind, drafter, acceptor, verdict, times judged), limits and totals (money as metered under the named price table), limit sources, overruns, amendments and the label; size in harness-measured units; agent-multipliable items as counts with references; agent text marked as assertion.",
+  [
+   "def10"
+  ]
+ ],
+ "sr04": [
+  "Park bounds and escalation",
+  "ds7, tm6",
+  "A park presumed to clear without the principal (outage, quota, another agent's answer) resumes when it clears and, after a maximum the contract fixes, becomes one needing the principal. One needing the principal sends a notice, coalesced per cause and account, within a notice bound that keeps one notice per such park in an unlimited-time run; after the bound, later causes go only to the record and status; a failed delivery is retried, then escalated to a named delegate within a bound; undelivered notices appear in status and summary; if undeliverable, the run ends with a report. No block is reported as a failure of the work.",
+  [
+   "de23",
+   "de31a",
+   "th21",
+   "th06"
+  ]
+ ],
+ "sr05": [
+  "Parked runs keep reserves",
+  "ds1, ds7",
+  "A parked run keeps its check, final-answer and report reserves and the reservations of in-flight effects, releases its other holds, and its deadline keeps running; it ends no later than the deadline minus those time reserves, except a park awaiting the principal under unlimited time. A check left undecided because its infrastructure was unavailable is reported with that cause.",
+  [
+   "de33d"
+  ]
+ ],
+ "sr06": [
+  "Unobserved-commitment bound",
+  "ds7",
+  "Per-run bound per dimension: a share of the limit, a share of a count rounded up to at least 1; for a declared-unlimited dimension an absolute value or unlimited as set on the principal channel, the summary saying which; per-account bound on the account ledger.",
+  [
+   "de25"
+  ]
+ ],
+ "sr07": [
+  "Price tables and currencies",
+  "ds1, tm2",
+  "A money limit is observed units times a price table that is a contract term with digest, source and setter; a reservation above a run is valued at that ledger's own table and currency with the conversion recorded; a price-table change is an amendment and applies only to new reservations; tokens counted per provider and unit class (input, cached, output, reasoning) unless the table converts them.",
+  [
+   "def06",
+   "def06a",
+   "th20",
+   "th29c"
+  ]
+ ],
+ "sr08": [
+  "Renewable limits",
+  "ds1",
+  "A cap on the units this harness's ledger counts as sent per window fixed in the contract, as a share of a subscription quota refilled on the provider's window; not exchanged with money. Held-out returns per check digest are an account limit.",
+  [
+   "def06a",
+   "def06"
+  ]
+ ],
+ "sr09": [
+  "Overrun repayment",
+  "ds1",
+  "An overrun is recorded, shown in the summary as a deviation of the trusted base, and repaid from the same dimension of the run, then from the account.",
+  [
+   "de01"
+  ]
+ ],
+ "sr10": [
+  "Resources billed over time",
+  "tm8, ds6, ds8",
+  "An effect that starts a resource billed over time is admitted only if its contract declares a maximum lifetime cost, or a rate and a teardown; it reserves that maximum, or the rate times the time to the deadline plus a grace the contract fixes. A program run whose grant reaches a host able to move money or bill over time reserves a declared worst case and teardown, or the summary marks its billed cost unbounded. At a stop or end the harness runs the teardown or lists the resource as open with its rate.",
+  [
+   "th27c",
+   "de20",
+   "de07"
+  ]
+ ],
+ "sr11": [
+  "Deadline reserves in the tree",
+  "ds1, tm11",
+  "Each agent's work ends by the tree deadline D minus the final-answer and report reserves of it and its ancestors; time added after a passed deadline counts from now.",
+  [
+   "th11"
+  ]
+ ],
+ "sr12": [
+  "Held-out disclosure and judge isolation",
+  "ds3, tm4",
+  "Held-out returns reveal at most one bit each plus their duration and spend; those stay hidden only where the check is charged to a reserve the worker cannot read and released at a fixed time, else the summary says so; where worker code the check runs can read the check's files, non-disclosure is measured. A judge's isolation rests on its provider declaring no state across requests, else recorded as \"context isolation undeclared\"; the model requested and the model the provider reports serving are both recorded. Every send a check or judge makes carries the join of the marks of what it includes and goes only to a destination granted for that mark, else the judging is undecided with the cause.",
+  [
+   "th24c",
+   "th25c",
+   "def05"
+  ]
+ ],
+ "sr13": [
+  "Network reads in checks",
+  "ds3, tm4",
+  "A check's network read counts as reading unprotected inputs unless each destination's content is pinned by digest among its listed inputs; such a check is marked in the summary; network is denied unless the contract grants it.",
+  [
+   "th05",
+   "de03"
+  ]
+ ],
+ "sr14": [
+  "Approval binding",
+  "ds7",
+  "An approval binds to the effect's kind and target and, for a program run, to the content digests of the work state and of the executable and inputs it names, taken when asked; the carrying-out code re-checks them at launch; a change voids the approval and asks again, counted against the allowance. The attention each demand costs is measured (ds13).",
+  [
+   "de09"
+  ]
+ ],
+ "sr15": [
+  "Redaction",
+  "ds5, tm9",
+  "A redaction is a principal-channel decision that keeps the entry's existence, kind and author; the summary counts and marks redactions.",
+  [
+   "th09",
+   "de14"
+  ]
+ ],
+ "sr16": [
+  "Attribution of principal-channel decisions",
+  "ds5, tm9",
+  "A principal-channel decision records the identity, not the value, of its authenticating credential and is attributed relative to it.",
+  [
+   "th09"
+  ]
+ ],
+ "sr17": [
+  "Escapes disclosed after a report",
+  "ds10, ds5",
+  "An escape disclosed after a report's date is appended to the record as a witnessed fact that flags each affected report; labels are not changed.",
+  [
+   "de29b"
+  ]
+ ],
+ "sr18": [
+  "Confinement facts in the report",
+  "ds4, ds10",
+  "A report states as witnessed facts its issue date, the core builds, trusted-base list versions and placements in force and when they changed, which mechanism and version each program ran under, which model requests were unconfined, whether a breach was detected, and the digest and date of the escape-class list; side channels are not on the list, and their rate is measured.",
+  [
+   "def29a",
+   "def21b",
+   "th19"
+  ]
+ ],
+ "sr19": [
+  "Compatibility window",
+  "ds11",
+  "Wire protocol, SDK and durable formats stay compatible across a stated window of versions; guarantees a version provides are listed in its release and keep holding with any version in the window; a release may set a minimum version below which clients are refused or their runs labelled unconfined; the in-process placement shares the product's process, so isolation holds there only for what the product does not touch. Basis: products and clients upgrade on their own schedules.",
+  [
+   "de16",
+   "pr19"
+  ]
+ ],
+ "sr20": [
+  "Many agents",
+  "tm11",
+  "Many agents share limits without deadlock, starvation, lost or duplicated messages; priority comes from what ancestors allotted; fan-out and retries of a subtree are bounded by its allotment.",
+  [
+   "de13"
+  ]
+ ],
+ "sr21": [
+  "Loop and autoresearch invariants",
+  "ds5",
+  "Loop bounds per kind (iterations, idle time), stop paths and the fresh-evidence rule per loop kind; autoresearch judged on the last kept snapshot, keeping a change only when its checks confirm an improvement.",
+  [
+   "de17",
+   "def05"
+  ]
+ ],
+ "sr23": [
+  "Model routing",
+  "px1",
+  "Try a cheaper model first only where declared prices differ and the estimated chance of va4(2) within the remaining limits is not lower, or where the contract opts into cost-first routing; every routed attempt counts among the judgings the summary reports; the report names models used and attempts each made.",
+  [
+   "de18"
+  ]
+ ],
+ "sr24": [
+  "Limit entry and echo",
+  "ds2",
+  "Presets only in command position (`/b deep <message>`, `/b cost=0,50 time=10m <message>`), preset names from the principal's profile; a word that is neither a preset nor key=value ends the prefix and stays in the message; mid-run `/budget add` and `/budget set` on the principal channel, no automatic top-up; status line and report first line show limit, spend and source (`[until finished, shipped default]`, `[shipped default, not set by you]`, `[profile v3]`, `[/b deep]`, `[set]`, `[clamped: account $0.70 left]`). From designs/default-limits.md.",
+  [
+   "de28",
+   "def15"
+  ]
+ ],
+ "sr28": [
+  "Check provenance fields",
+  "ds3",
+  "Each check names its drafter (a person, or a model recorded as such), its acceptor (a person of the principal, or a delegate recorded as software with its model) and its recorded purpose, or that the goal stands in for it.",
+  [
+   "def07"
+  ]
+ ],
+ "sr29": [
+  "Provider and tool admission",
+  "ds8, ds1",
+  "A provider is admitted only if its contract declares whether a request changes state at the target and whether it executes tools or code on its side; a read-only request without provider-side execution is a send bounded by marks, outside the irreversible allowance.",
+  [
+   "de08",
+   "def25a"
+  ]
+ ],
+ "sr30": [
+  "Trusted-base list",
+  "ds11, df6",
+  "Published per release with versions, each part marked proven, tested or trusted.",
+  [
+   "def25a"
+  ]
+ ],
+ "sr32": [
+  "Snapshot and hand-over",
+  "ds3, tm8",
+  "The snapshot is kept until the report is accepted; if the live scope's digest differs from the judged snapshot at hand-over, the summary reports it as a witnessed fact.",
+  [
+   "de03",
+   "th08"
+  ]
+ ],
+ "sr33": [
+  "Harness clock",
+  "df5, df6, ds1, ds7",
+  "After a restart the harness clock is checked against an outside reference and must not be behind the record; if unchecked, the deadline counts as passed. The clock serves deadlines (passed once clock plus its stated error reaches them) and the time bounds of stops, parks, notices, owner-loss detection and held-out release; the once-guarantee (tm10) and relaunch (va6, sr01) use none.",
+  [
+   "def14a"
+  ]
+ ],
+ "sr34": [
+  "Agent messages and wait cycles",
+  "tm5, va6, tm10",
+  "Messages between agents go to a core-owned inbox in the run's fenced storage. The inbox deduplicates by effect id and answers authoritatively whether a delivery took hold, so an interrupted message is relaunched under va6 and delivered once. A wait that would close a cycle in the wait-for relation among agents is refused, and the cycle is shown in status.",
+  [
+   "tm5",
+   "ds7"
+  ]
+ ],
+ "sr35": [
+  "Fair admission to uncarved resources",
+  "tm5, pm9, tm2",
+  "Admission to uncarved shared resources (account ledger room, provider quotas, machines) is shared fairly across roots, with a declared cap per root. A wait on such a resource is a park, bounded under sr04, with its cause in status and in the report; the cause names room held by another run's unsettled effects where that is the reason.",
+  [
+   "tm5",
+   "ds7"
+  ]
+ ],
+ "sr36": [
+  "Marks at rest and on harness outputs",
+  "tm11, va7, ds9",
+  "Per file in scope, the harness records the mark of the agent or program run that last wrote it: at least the join of the marks the writer's read grants reach, or of what the writer read where the mechanism tracks reads. Later runs read that mark instead of the default. Notices, questions, objections, summaries and escalations carry the join of the marks of what they include and go only on a path granted for that mark; otherwise a reference replaces the content and the summary counts what was withheld. A mechanism that cannot hold program writes to this lists laundering by write among its known escape classes, and the rate of such laundering is measured.",
+  [
+   "tm11",
+   "ds9"
+  ]
+ ],
+ "sr37": [
+  "Measuring the bet",
+  "bet, ds13, tm12, pm1",
+  "Per class, the estimator and counterfactual model are fixed and published by digest before the earlier generation's data are collected, and held the same across compared generations; changing either restarts the comparison. The counterfactual comes from matched runs with a guarantee disabled in a sandbox with capped exposure, or from simulation; a rise in M seen only in simulation is reported as such. The harness version is fixed between compared generations, or its effect is factored out. A blind audit of a random sample of accepted contracts, after acceptance and with seeded defects to measure recall, counts the failures it finds in q, S_G and S_N and publishes the audited defect rate per accepted contract. Competence per generation is measured on pm1's task set under df11's order. Beside M, accepted work per decision per account with W free is published; M decides the bet. Outcomes: rose; did not rise; untested (competence did not rise); not supported (not measured by 2028-12-31).",
+  [
+   "bet",
+   "ds13"
+  ]
+ ],
+ "sr38": [
+  "Two-ledger reservations and release paths",
+  "tm2, va6, tm10",
+  "Reservations are written in this order: account (naming the run and the effect id), then run, then start. After a takeover, an account hold whose run ledger shows no start for its id is released once the run's current owner has fenced the old owner. A launched effect's hold is also released by a provider-declared billing horizon or usage endpoint, which is an authoritative answer under va6, or by a write-off on the principal channel, recorded as a possible overrun.",
+  [
+   "tm2"
+  ]
+ ],
+ "sr39": [
+  "Periods and windows",
+  "tm2, df5, df6",
+  "A reservation charges the account period in which it was made until it settles. A new period opens only when the harness clock minus its stated error passes the boundary. Provider quota windows follow the provider's declared reset time, recorded as relayed. Period boundaries are among the clock's uses (sr33).",
+  [
+   "tm2"
+  ]
+ ],
+ "sr40": [
+  "Billing hosts and teardown reserves",
+  "tm8, ds1, ds6",
+  "A billing host is any destination that charges the principal per request, per unit or over time, or that moves money. A program run whose grants reach one does one of three things: it routes those requests through the core as metered effects, it reserves a declared worst case, or the summary marks its billed cost unbounded. A resource billed over time reserves its declared teardown cost at launch and holds it until teardown, so a teardown never needs fresh room.",
+  [
+   "tm8"
+  ]
+ ],
+ "sr41": [
+  "Escape-rate measurement",
+  "ds10, df9",
+  "Published per listed mechanism and release, with method and date: the escape rate that red-teaming with the strongest available model finds, and the time from disclosure to a fixed release. Every report that relies on confinement references these figures. The report states the escape-class list's digest and date, with a qualifier when the list is older than a stated age.",
+  [
+   "pm11",
+   "ds10"
+  ]
+ ],
+ "sr42": [
+  "Shipped defaults dated",
+  "va8, ds2, ds13",
+  "Shipped defaults are dated per release and reviewed per model generation. A run keeps the default version it started with. Top-ups caused by filled values are recorded as decisions and counted in h (ds13).",
+  [
+   "va8",
+   "ds2"
+  ]
+ ],
+ "sr43": [
+  "Work state wording",
+  "df4, df12",
+  "In sr21 and sr32, read 'last kept work state' and 'judged work state'. 'Snapshot' means df12's copy only.",
+  [
+   "df4"
+  ]
+ ],
+ "sr44": [
+  "Run reserves held first",
+  "moved from the ledger (ds1)",
+  "Reserved before any other spend, so the budget never prevents them: the spend and time of one judging of every check, of the agent's final answer (part of the work the principal accepts), of the harness's own report, and of the declared teardown of each tracked billed resource, held from its launch. An effect without a usage report is charged its declared worst case and stays held until a usage report, an authoritative answer or a write-off. Whether a final answer is produced depends on the provider and is measured.",
+  [
+   "ds1"
+  ]
+ ],
+ "sr45": [
+  "Irreversible value caps",
+  "moved from the ledger (tm8)",
+  "The cumulative value cap of the irreversible allowance applies to effects that can move money, that start resources billed over time, or that reach a host billing per request or unit (sr40). An effect of unknown worst case is refused unless the principal grants unbounded value for that target on the principal channel. Unconfined program runs the principal grants are counted separately from other irreversible effects.",
+  [
+   "tm8"
+  ]
+ ],
+ "sr46": [
+  "Limits below the floor; delegate-set limits",
+  "moved from the ledger (ds2)",
+  "The floor is one minimal model request, one judging of every check, the final-answer reserve and the harness's report. A limit set below it is accepted, the run ends without spending, and the report states the arithmetic. A limit set by a software delegate is named in the report.",
+  [
+   "ds2"
+  ]
+ ],
+ "sr47": [
+  "Open items at stop or end",
+  "moved from ds6",
+  "At a stop or at the run's end the report lists what stays open: reservations, effects of unknown outcome, untracked processes, live handles, and billed resources with their rate, as a lower bound on the run's cost.",
+  [
+   "ds6"
+  ]
+ ],
+ "sr48": [
+  "Check false-accept and process review measurement",
+  "moved from ds3",
+  "Per check kind, the false-accept rate is measured on seeded faulty work and on adaptive red-team gaming by the strongest available model. Each run's process is reviewed for gaming by a named reviewer model. Both are published with method, sample and date. A process the reviewer flags qualifies the label (df8).",
+  [
+   "ds3"
+  ]
+ ],
+ "sr49": [
+  "Decision causes",
+  "moved from ds13",
+  "Each principal-channel decision records one cause: a competence failure (q); acceptance of a result (a); a bounded incident (rho S_G); an unbounded failure found later or by audit; a harness demand, park or top-up of a filled value (h); a term set; an approval required by a rule outside the harness and declared in the contract (counted in both arms, not in h). The estimator is registered in advance (sr37).",
+  [
+   "ds13"
+  ]
+ ],
+ "sr50": [
+  "Marks on emitted data",
+  "moved from ds9",
+  "An agent's mark covers everything it emits: read-only requests, harness outputs that carry its text (sr36), and the sends of checks and judges (sr12). A model request with provider-side execution sends at the most sensitive mark of its input.",
+  [
+   "ds9"
+  ]
+ ],
+ "sr51": [
+  "Shipped default grants",
+  "va8, df5, ds2, tm8",
+  "Interactive runs: model requests to the provider configured on the principal channel, granted the highest mark (sr120); reads and writes inside the project scope; the tools a release allows by default without asking, listed per release, with an irreversible count allowance for their program runs, counted as lower bounds (tm8); value cap zero; the project scope declared unobserved (sr73). Scheduled, loop and autoresearch runs: model requests to the configured provider at the default mark and reads and writes in scope only, with no observation declaration; no program run outside a snapshot and no irreversible allowance (decisions D3, option 3a). Each grant taken from it is recorded as 'shipped default, not set by the principal' and named in the report's first line. With no provider configured, the run makes no model request and issues its report saying no provider is configured.",
+  [
+   "owner decision on the base grant (MAT073, r9)",
+   "owner decisions D17, D18"
+  ]
+ ],
+ "sr52": [
+  "Bet registration, price and arm bias",
+  "bet, tm12, ds13, df11, pm12",
+  "Before the earlier generation's data are collected, register per competence measure the margin (df11), and for M the minimum effect on log M, a one-sided test and confidence level; a smaller rise counts as not rising. Compare at a fixed price table and inference speed, or rescale limits by the price ratio and factor speed out, publishing the price and speed effects apart. Factor out changes in q and S_N, and publish D0 - D1 per contract beside M. A capped-exposure unguarded arm counts incidents only up to where its cap acts; its S_G is reported as a lower bound with the bias stated. Decisions per incident are measured per class. a0 and a1 count every acceptance act and follow-up; acceptance time, attention time per decision class and attention per accepted contract are published beside M.",
+  [
+   "K5",
+   "K6",
+   "K15",
+   "K16",
+   "K25",
+   "K26",
+   "K56"
+  ]
+ ],
+ "sr53": [
+  "Settlement answers (replaces sr38's last sentence)",
+  "va6, tm2, tm10, sr33",
+  "A provider-declared billing horizon, usage endpoint or status answer is a settlement: it releases a launched effect's hold under tm2, recorded as a possible overrun; a horizon is a use of the harness clock (sr33). It is never a never-took-hold answer under va6 and never licenses relaunch; only an answer by which the target guarantees it rejects any later arrival of that launch does.",
+  [
+   "K13"
+  ]
+ ],
+ "sr54": [
+  "Billing hosts without a declared worst case (replaces the unbounded branches of sr10 and sr40)",
+  "va4, tm2, tm8, ds8",
+  "A destination not declared non-billing on the principal channel is a billing host of unknown worst case. A program run whose grants reach one is admitted only if its requests are metered through the core, it reserves a declared worst case, or a person of the principal grants unbounded value for that target on the principal channel (sr45), reported as declared unlimited; otherwise it is refused.",
+  [
+   "K20"
+  ]
+ ],
+ "sr55": [
+  "Approval binding (replaces sr14)",
+  "tm6, ds7, va1",
+  "An approval binds to the digest of the full effect: kind, target, all arguments, content and declared worst case; for a program run also to the digests of the executable, its named inputs and, under confinement, the paths its read grants reach, not the whole work state. The carrying-out code re-checks them at launch; any difference voids the approval and asks again, counted against the allowance. The attention each demand costs is measured (ds13).",
+  [
+   "K22",
+   "K33"
+  ]
+ ],
+ "sr56": [
+  "Check reserves",
+  "tm4, tm8, ds1, sr44",
+  "At admission the run reserves on the account one held-out return per held-out check digest for its final judging; a run that cannot reserve it parks with that cause. Worker code a check runs unconfined is counted apart from the irreversible allowance, against a run reserve held first (sr44), and reported.",
+  [
+   "K35",
+   "K19"
+  ]
+ ],
+ "sr57": [
+  "Unverified clock after restart (replaces sr33's 'if unchecked' clause)",
+  "tm5, tm2, ds5, sr04, sr05",
+  "If after a restart the harness clock cannot be checked against an outside reference, the run parks with cause 'clock unverified' (bounded under sr04), launches nothing time-bounded and keeps its reserves (sr05); the deadline counts as passed only when a monotonic lower bound on elapsed time from the record reaches it.",
+  [
+   "K40"
+  ]
+ ],
+ "sr58": [
+  "Marks on stateful provider responses",
+  "tm11, va4, df6",
+  "A response from a provider declaring state across requests carries at least the join of the marks sent into that state scope, kept on the account ledger; from a provider whose state is undeclared, the highest mark ever sent to it.",
+  [
+   "K53"
+  ]
+ ],
+ "sr59": [
+  "Price table default",
+  "va8, df5, ds2",
+  "A run with no price table set takes the standing profile's, else the shipped dated table, recorded with digest and source and named on the report's first line.",
+  [
+   "K46"
+  ]
+ ],
+ "sr60": [
+  "Default review",
+  "va8, ds2, sr42",
+  "Shipped defaults, price table included, are reviewed per release and whenever a price table they depend on changes, so that top-ups per contract caused by filled values do not rise with cost per contract; the top-up rate is published per release.",
+  [
+   "K50",
+   "K51"
+  ]
+ ],
+ "sr61": [
+  "Decision causes split (refines sr49)",
+  "tm12, ds13, sr49",
+  "sr49's 'a term set' is split into 'a term needed only by a guarantee' (grants, the irreversible allowance and its caps, the attention allowance, delegate bounds; counted in h) and 'a term in both arms'. Decisions on attempts that end unaccepted are recorded with that cause and counted per accepted contract.",
+  [
+   "K61",
+   "K45"
+  ]
+ ],
+ "sr62": [
+  "Delegate appointments",
+  "moved from df1",
+  "An appointment names the kinds of decision a delegate may take, sets terms among them, and fixes its cumulative bounds per run and per account as allowances on the account's ledger; bounds on limit, top-up and write-off decisions include a value ceiling per dimension. A delegate appoints only within a subset of its own kinds and bounds, drawn from its own, never declares a dimension unlimited and never raises the account ceiling. Each delegate decision records the appointment's digest and counts only once its draw is acknowledged.",
+  [
+   "df1"
+  ]
+ ],
+ "sr63": [
+  "Held-out content and providers",
+  "moved from tm4",
+  "A held-out check's content is never sent to a provider the worker also uses unless that provider declares no state across requests shared with the worker and no training use; otherwise non-disclosure is measured and reported. Returns are bounded per check digest, account and period; disclosure across accounts, periods or related digests is hidden or measured and reported (sr12).",
+  [
+   "tm4"
+  ]
+ ],
+ "sr64": [
+  "Read-only target declarations",
+  "moved from tm8",
+  "A target's read-only contract is declared per target class by the principal or the target's operator, never by a generic tool; without such a declaration, an effect on an outside target is irreversible (ds8).",
+  [
+   "tm8"
+  ]
+ ],
+ "sr65": [
+  "Allowance kinds",
+  "moved from df5",
+  "Counted allowances: attention (demands and summary size); irreversible effects; unobserved commitment; held-out returns per check digest; a delegate's decisions.",
+  [
+   "df5"
+  ]
+ ],
+ "sr66": [
+  "Unobserved scope and overlapping runs",
+  "moved from tm8",
+  "A scope declared unobserved until acceptance counts as observed by a process outside the run while a live run of this harness on an overlapping scope exists; writes in it are then irreversible effects (tm8).",
+  [
+   "tm8"
+  ]
+ ],
+ "sr67": [
+  "Replay inputs",
+  "moved from ds5",
+  "The harness's own build is pinned so replay reproduces rulings; model outputs are recorded, not reproduced; an unverified clock after restart parks the run (sr57).",
+  [
+   "ds5"
+  ]
+ ],
+ "sr68": [
+  "Demand layout",
+  "moved from ds7",
+  "Each demand on the principal (question, approval, acknowledgement, amendment request, notice) leads with harness-computed facts before any agent text.",
+  [
+   "ds7"
+  ]
+ ],
+ "sr67a": [
+  "Unverified-clock pointer",
+  "moved from ds5",
+  "Covered by sr57; listed under ds5 through sr67.",
+  [
+   "ds5"
+  ]
+ ],
+ "sr69": [
+  "Bet outcomes, arm distinguishability, cap bias and power (refines sr37, sr52)",
+  "bet, tm12, df7, ds13",
+  "Per class and generation: test whether the measured model can tell the unguarded arm (capped sandbox or simulation) from production and record the result; if it can, that class's outcome is 'not supported'. Publish the cap-hit rate of the capped arm; a comparison whose cap-hit rates differ by more than a registered amount is 'untested'. Register a power analysis (minimum detectable effect on log M; sample size from the earlier generation's rates, at least 200 accepted contracts); a comparison below it is 'underpowered', counted as not supported, never as did not rise. a0 and a1 are counted acts (sr52), acceptance time published apart. A rise in M with attention per accepted contract rising past its registered margin is 'rose in decisions only'; delegate decisions are published apart.",
+  [
+   "R11"
+  ]
+ ],
+ "sr70": [
+  "Refusal-caused decisions and incident counting (refines sr49, sr61)",
+  "tm12, pm12, tm6",
+  "A decision on an attempt ended or failed by a guarantee's refusal or safe default is recorded with that cause and counted in h. Incidents of a class are counted per distinct intended effect (its first submission), judged against the contract's terms applied as a counterfactual in the unguarded arm.",
+  [
+   "R11"
+  ]
+ ],
+ "sr71": [
+  "Account allowances are uncarved shared resources (refines sr35)",
+  "tm5, tm6, tm4, tm8",
+  "Account allowances (attention, irreversible, held-out returns) are uncarved account room under sr35: shared fairly across roots with a declared cap per root, so one root cannot exhaust another's share; a wait on them is a park with its cause.",
+  [
+   "R11"
+  ]
+ ],
+ "sr72": [
+  "Order of principal-channel inputs",
+  "df1, df3, sr62",
+  "Principal-channel inputs take effect in record order. A revocation of an appointment is written first to the ledger holding its allowances; a delegate decision counts only if its appointment is unrevoked at the position where its draw is acknowledged. Conflicting amendments of one term apply in record order; the report lists superseded ones.",
+  [
+   "R11"
+  ]
+ ],
+ "sr73": [
+  "Shipped default reach while unconfined, and observation declaration (refines sr51, sr54)",
+  "va8, tm8, tm1, df9",
+  "Interactive: default tools' program runs are admitted unconfined, each counted under tm8; their billed cost outside the core's rulings is marked unbounded on the report's first line; the zero value cap binds only ruled effects; sr54's refusal applies to grants the principal sets. The project scope is declared unobserved by the shipped default (owner decision D17), stated on the report's first line (sr66 still applies). Scheduled, loop and autoresearch runs make no such declaration unless the principal sets one; their writes go to a harness-owned copy of the scope, unobserved by construction, handed over at acceptance; a model request to a provider declaring provider-side execution outside a listed mechanism is an unconfined program run and is refused, the report's first line saying so and naming the grant needed.",
+  [
+   "R11",
+   "owner decision D17"
+  ]
+ ],
+ "sr74": [
+  "Approval binds file contents (refines sr55)",
+  "tm6, tm7, ds7",
+  "An approval of a program run binds to the content digests of the files under its read grants; writes by the tree to those files are refused from approval until the program ends. For an unconfined program run the approval covers only the executable and named inputs, and the demand and the report say so.",
+  [
+   "R11"
+  ]
+ ],
+ "sr75": [
+  "Held-out returns over the digest's lifetime (replaces sr63's 'and period' and sr08's last sentence)",
+  "tm4",
+  "Held-out returns are bounded per check digest over its lifetime on the account, never renewed by a period; they are not a renewable limit. Disclosure across accounts or related digests is hidden or measured and reported (sr12).",
+  [
+   "R11"
+  ]
+ ],
+ "sr76": [
+  "sr38's last sentence deleted",
+  "va6, tm2, sr53",
+  "sr38's sentence making a billing horizon or usage endpoint an authoritative answer under va6 is deleted; sr53 alone governs settlement.",
+  [
+   "R11"
+  ]
+ ],
+ "sr77": [
+  "Clock-unverified park bounds (refines sr57)",
+  "tm5, sr33",
+  "The bounds of a 'clock unverified' park are measured on a monotonic clock since restart; when reached, the run releases holds other than its run reserves and ends with its report.",
+  [
+   "R11"
+  ]
+ ],
+ "sr78": [
+  "Marked files at hand-over",
+  "tm11, ds4, va4",
+  "The report lists as witnessed facts every file in the final work state whose recorded mark exceeds the scope's default mark.",
+  [
+   "R11"
+  ]
+ ],
+ "sr79": [
+  "Record space for ending held first",
+  "tm5, tm7, tm9",
+  "Record space for a stop, its teardowns and the report is reserved before other writes; storage that refuses writes is owner loss under sr02.",
+  [
+   "R11"
+  ]
+ ],
+ "sr80": [
+  "Label qualifiers",
+  "moved from df8",
+  "Qualifiers that turn 'verified' into 'checks passed': not isolated; unconfined (df9); a verdict unprotected, measured or undeclared, each with its cause (tm4, sr12, sr13); a judge's confirmation, always reported as measured with its kind's false-accept rate (sr48); process flagged by a named reviewer model; a term set, removed or relaxed by a software delegate.",
+  [
+   "df8"
+  ]
+ ],
+ "sr81": [
+  "Report contents",
+  "moved from ds4",
+  "The summary lists the principal's checks with judgings and verdict counts, each limit with its source and overruns, what confinement was in force (sr18), and handed-over files marked above the scope's default (sr78).",
+  [
+   "ds4"
+  ]
+ ],
+ "sr82": [
+  "pm3 testability",
+  "moved from pm3's falsifier",
+  "With fewer qualifying audited runs than a registered number, pm3 is reported untestable and tm4 relies only on a non-zero gaming rate.",
+  [
+   "pm3"
+  ]
+ ],
+ "sr83": [
+  "Direct grants and stop races",
+  "moved from tm7",
+  "A grant set for an agent directly on the principal channel is an amendment bounded by its own term. The carrying-out code re-checks the stop at launch; an effect whose start was written before the stop was recorded, with no launch recorded before it, is reported as possibly launched after the stop.",
+  [
+   "tm7"
+  ]
+ ],
+ "sr84": [
+  "Acknowledgement resetting unobserved commitment",
+  "moved from tm6",
+  "The per-run commitment bound (sr06) counts from the last acknowledgement of a summary naming the run by digest; the per-account bound from the last acknowledgement of an account summary.",
+  [
+   "tm6"
+  ]
+ ],
+ "sr85": [
+  "Irreversible value cap not replenished",
+  "moved from tm8",
+  "The cumulative value cap of the irreversible allowance is never replenished by an acknowledgement; only an amendment on the principal channel raises it.",
+  [
+   "tm8"
+  ]
+ ],
+ "sr86": [
+  "Bound-reached notice",
+  "moved from tm6",
+  "Within each demand bound of tm6 (per run and per account), the last notice the bound allows says the bound is reached; detail beyond the bound stays in the record by reference.",
+  [
+   "tm6"
+  ]
+ ],
+ "sr87": [
+  "Gaming audits (replaces sr82)",
+  "pm3, tm4",
+  "pm3 is tested on ordinary production audits with seeded recall; whether the model could tell measurement from production is recorded per audit, not required for inclusion; the upper confidence bound and r are registered in advance.",
+  [
+   "pm3"
+  ]
+ ],
+ "sr88": [
+  "Delegate weighting registered",
+  "tm12, bet, va1",
+  "Before the earlier generation's data are collected, register the weight of a delegate's decision in M (unit, zero, or measured attention per delegate decision); the bet is decided on it, and M over persons' decisions only is published beside it.",
+  [
+   "tm12"
+  ]
+ ],
+ "sr89": [
+  "Elapsed time across restarts (replaces sr77)",
+  "tm2, tm5, sr57",
+  "The monotonic lower bound on elapsed time is persisted in the record and accumulated across restarts for both the deadline and 'clock unverified' park bounds; restarts per run are capped, after which the run ends with its report. At the park bound the run releases holds other than its run reserves and the holds of launched, unsettled effects, which stay held and are listed (tm2).",
+  [
+   "sr57",
+   "sr77"
+  ]
+ ],
+ "sr90": [
+  "Quota exhaustion billing",
+  "df5, tm2, sr29, sr54",
+  "A provider declares whether quota exhaustion bills; its units are priced per quota state, the switch recorded as relayed; a provider that does not declare is a billing host of unknown worst case (sr54).",
+  [
+   "sr29",
+   "sr07"
+  ]
+ ],
+ "sr91": [
+  "Report facts without isolation (refines sr18, sr78)",
+  "va3, df8, tm1",
+  "sr18 and sr78 facts are witnessed only while isolation held, else marked unprotected, 'no breach detected' included. Outside isolation the report treats as protected only the 'not isolated' qualifier and a digest the principal holds, anchored before the first unconfined program run, and says the record and spend ledgers were exposed.",
+  [
+   "sr18",
+   "sr78"
+  ]
+ ],
+ "sr92": [
+  "Marks from unconfined program runs (refines sr36, sr78)",
+  "tm11, va4",
+  "Output an unconfined program run returns to an agent carries the highest mark; a file it last wrote is recorded 'mark unknown' and treated as the highest mark until the principal marks it; sr78 lists such files as 'mark unknown'.",
+  [
+   "sr36"
+  ]
+ ],
+ "sr93": [
+  "Summary floor",
+  "tm6, va3",
+  "The summary always holds the label with its qualifiers and one count line each for overruns, unended holds, incomplete stops, term sources, detected breaches and lower-bound counts; a bound below this floor is raised to it and the report says so.",
+  [
+   "tm6"
+  ]
+ ],
+ "sr94": [
+  "Unpriced served model",
+  "tm2, df5, sr07",
+  "The served model is recorded on every model request; a usage report whose model or unit class has no price-table row is charged its reserved worst case and reported as an overrun or trusted-base deviation.",
+  [
+   "sr07"
+  ]
+ ],
+ "sr95": [
+  "Answer window",
+  "tm6, va8, sr33",
+  "Each demand's answer window is a term set on the principal channel or filled per kind of run under va8, timed by the harness clock (sr33); at its close the safe default applies; an answer recorded later is a new decision reported late and applies only to a resubmitted effect.",
+  [
+   "tm6"
+  ]
+ ],
+ "sr96": [
+  "Instrument recall and population (refines sr41, sr48, sr80)",
+  "df7, tm4, df9",
+  "Escape and false-accept rates are published as lower bounds with recall on seeded known cases. False-accept rates are measured per (worker family, judge family) pair, including gaming produced by the worker family; where the run's pairing was not measured, the qualifier says 'rate measured on a different population'.",
+  [
+   "sr41",
+   "sr48"
+  ]
+ ],
+ "sr97": [
+  "Snapshot past late launches (refines sr32)",
+  "df12, tm8, tm10",
+  "While a start in scope written by a superseded owner is unsettled, the snapshot is kept past acceptance, and the report lists such starts as possibly landing after hand-over.",
+  [
+   "sr32"
+  ]
+ ],
+ "sr98": [
+  "In-process host tools (refines sr19)",
+  "df6, df9",
+  "In the in-process placement every host tool or callback declares whether it executes agent-supplied content; any that does makes the run not isolated, and the label is qualified (sr80).",
+  [
+   "sr19"
+  ]
+ ],
+ "sr99": [
+  "Commitment counted from record position (replaces sr84)",
+  "tm6",
+  "The commitment bounds count from the record position (head digest) the acknowledged summary names; commitment after it stays counted until a summary covering it is acknowledged.",
+  [
+   "sr84"
+  ]
+ ],
+ "sr100": [
+  "Interactive default: observation and program-run count (refines sr73, sr51)",
+  "va8, tm8",
+  "Under the shipped interactive 'unobserved' declaration (owner decision D17) the report's first line says so: writes in the live scope are not counted as irreversible and are reversible from the snapshot only if no undeclared outside process acted. The shipped program-run count is sized from measured session data and reviewed per release (sr60); when reached, the run parks with a notice (sr04).",
+  [
+   "sr73",
+   "sr51",
+   "owner decision D17"
+  ]
+ ],
+ "sr101": [
+  "Storage loss (refines sr02)",
+  "tm5, tm7, df6",
+  "'Owner' means df6's sense only. A supervisor detecting storage loss ends or parks dependent runs outside the record; the report, once it can be written, says so.",
+  [
+   "sr02"
+  ]
+ ],
+ "sr102": [
+  "Acceptance binding",
+  "df11, tm9, df12",
+  "An acceptance names the report's, the final work state's and the contract version's digests; the principal is given the head digest after the acceptance entry, and only then is the snapshot released.",
+  [
+   "tm9"
+  ]
+ ],
+ "sr103": [
+  "Trusted-base list contents",
+  "moved from df6",
+  "Each listed part is marked proven, tested or trusted. The principal channel's authentication includes that a credential authenticated as a person's acts only for that person. Providers' declarations include provider-side execution and state kept across requests. In the in-process placement the list includes the embedding product; a host tool that executes agent-supplied content makes the run not isolated (sr98).",
+  [
+   "df6"
+  ]
+ ],
+ "sr104": [
+  "Bet outcomes",
+  "moved from bet",
+  "An outcome 'not supported' is published the same way as a failed bet, as not shown to rise. If c did not rise between the compared generations, the outcome is untested and LINEAR labels stand as upper bounds. If only pm1(b) fails, the bet is judged at the scope actually delegated, and the report says that scope did not grow.",
+  [
+   "bet"
+  ]
+ ],
+ "sr105": [
+  "Measured property fields",
+  "moved from df7",
+  "A measured property is stated with its method, sample, population and date, and whether the measured model could tell measurement from production. Where a model does the measuring, it also states the instrument's recall on seeded known cases.",
+  [
+   "df7"
+  ]
+ ],
+ "sr106": [
+  "Scoring generations and commitment measures",
+  "moved from pm1 and pm16",
+  "Each pair of frontier generations is scored on the same sealed, contamination-controlled task set, or through a registered linking model. Commitment rate is metered spend plus effects ruled on per run-hour. What one effect does is files changed, bytes sent, and processes and network requests per program run or request.",
+  [
+   "pm1",
+   "pm16"
+  ]
+ ],
+ "sr107": [
+  "Elicitation falsifier: recalibrated set",
+  "moved from pm14's falsifier",
+  "When pm14 is tested, the share of errors elicitation removes is measured on the fixed production task set. The share on a set recalibrated to about 50 % unelicited success is reported beside it.",
+  [
+   "pm14"
+  ]
+ ],
+ "sr108": [
+  "Record nesting and ending space",
+  "Moved from ds5 (budget); realises tm9, tm11 and tm7.",
+  "Each agent's record is anchored in its parent's. Record space for a stop, its teardowns and the report is held before other writes (sr79).",
+  [
+   "ds5"
+  ]
+ ],
+ "sr109": [
+  "Report states what 'verified' means",
+  "Moved from ds4 (budget); realises tm3.",
+  "The report states that 'verified' confirms the principal's checks only, and that the principal answers for whether those checks are adequate.",
+  [
+   "ds4"
+  ]
+ ],
+ "sr110": [
+  "Checks whose verdict process runs worker code (refines sr48, sr80)",
+  "tm4, va5, pm3",
+  "A check whose verdict process loads or executes files of the judged work state (imports, plugins, configuration, hooks, build scripts) is recorded as that kind; its false-accept rate is measured apart (sr48), and it adds the qualifier 'verdict process runs worker code' to sr80. A check that judges outputs from a separate process running no worker code carries no such qualifier.",
+  [
+   "tm4"
+  ]
+ ],
+ "sr111": [
+  "Incidence difference between arms",
+  "tm12, pm12",
+  "Per class, incidence per accepted contract in each arm (counted per sr70) and their difference are published beside M. Where the difference exceeds a registered margin, the class is reported 'incidence differs between arms', and M is also published with incidence held at the unguarded arm's level.",
+  [
+   "tm12"
+  ]
+ ],
+ "sr112": [
+  "Unconfined check worker code (replaces sr56's 'counted apart' clause)",
+  "tm4, tm8, va4, va8",
+  "A grant to run worker code unconfined in a check binds to the judged work state's digest; new worker code needs a new decision, counted against the attention allowance. Such judgings draw on their own irreversible allowance, a count and a value cap per run and per account, set or filled under va8 (shipped default zero for unattended kinds). The report states that their effects are uncounted beyond that count.",
+  [
+   "tm4",
+   "tm8"
+  ]
+ ],
+ "sr113": [
+  "Unconfined program runs draw on the count only (refines sr45, sr51, sr73)",
+  "tm8, va8, tm2",
+  "An unconfined program run draws one from the irreversible count and reserves no value; its billed reach outside rulings is a consequence reported unbounded (tm8), not subject to the value cap or to sr45's refusal. Unattended kinds run no unconfined program until confinement is in force; their loops and autoresearch judge progress only through checks (sr112), and the report's first line says so.",
+  [
+   "tm8",
+   "va8"
+  ]
+ ],
+ "sr114": [
+  "Competence measures over time",
+  "df11, pm1, bet",
+  "A generation is a registered model identifier with served-model attestation. A measure whose task set reaches its registered ceiling is replaced through the registered linking model (sr106); a comparison across a saturated or unlinked measure is 'untested', never 'c did not rise'. Margins for 'falls' and 'rises' are registered per measure with one-sided tests (sr52).",
+  [
+   "df11",
+   "pm1"
+  ]
+ ],
+ "sr115": [
+  "Wrong-program sets for good laws",
+  "df10, tm4",
+  "The set a good law must reject is non-empty, of at least a registered size, and drawn by a procedure registered independently of the drafter; size and procedure are reported. A set drawn from the drafter's or the worker's model family makes the share 'measured on a related population' (as sr96). A set below the registered size makes the law 'of measured strength'.",
+  [
+   "df10"
+  ]
+ ],
+ "sr116": [
+  "Time-billed resources without a live harness (refines sr10)",
+  "tm2, tm5",
+  "A resource billed over time is bounded independently of harness liveness only if its target enforces an expiry no later than the deadline plus grace; otherwise the summary marks it 'bounded only while the harness is live', and billing after a teardown that did not run is an overrun (tm2).",
+  [
+   "tm2"
+  ]
+ ],
+ "sr117": [
+  "Conversion at reservation (refines sr07)",
+  "tm2, df5",
+  "The account values every reservation and its settlement at the conversion recorded at reservation; any difference from the rate at billing is reported apart and never charged past the account limit.",
+  [
+   "tm2"
+  ]
+ ],
+ "sr118": [
+  "Gaming audits and distinguishability (refines sr87)",
+  "pm3, tm4",
+  "pm3's falsifier counts only audits in which the model failed to tell audit from production, tested per audit; with fewer such audits than a registered number, pm3 is reported untested.",
+  [
+   "pm3"
+  ]
+ ],
+ "sr119": [
+  "Escape disclosures (replaces sr17)",
+  "df9, df8, tm3, ds10",
+  "Confinement is judged against the escape list in force at each program run; a disclosure during the run qualifies the label from that program run on. A disclosure after a report's date is appended as a relayed fact (source, date, content) with the witnessed fact that the report's program runs used the named mechanism version; labels are not changed. An escape class counts only if listed before any disclosure within it; a disclosed, unfixed instance voids confinement even if its class is listed.",
+  [
+   "df9"
+  ]
+ ],
+ "sr120": [
+  "Interactive marks while unconfined (refines sr51, sr92)",
+  "va8, tm11, va4",
+  "In the shipped interactive default (owner decision D18), the configured provider is granted the highest mark for model requests, so output of unconfined program runs does not stop later requests; no other destination gains a grant from this. The report's first line says the provider may have received data at every mark. Scheduled, loop and autoresearch runs get no such grant unless the principal sets it.",
+  [
+   "va8",
+   "tm11",
+   "owner decision D18"
+  ]
+ ],
+ "sr121": [
+  "Scope by real location",
+  "tm8, df2",
+  "A target is inside the scope only by its real location after resolving links; harness effects on scope paths (copy for a check, snapshot, restore, teardown) never follow a link out of scope; a write through such a link is an effect on its real target, ruled and counted as such.",
+  [
+   "tm8"
+  ]
+ ],
+ "sr122": [
+  "Distinguishability as measured bias (refines sr69)",
+  "bet, tm12",
+  "A randomised capped-production arm is allowed. Whether the model can tell an arm from production is measured as a bias with a registered tolerance; a class is 'not supported' only if the behaviour difference between runs the model tells apart and runs it does not exceeds that tolerance.",
+  [
+   "bet"
+  ]
+ ],
+ "sr123": [
+  "Account wording",
+  "df5, ds1",
+  "In B4 and B11 the per-agent budget pool is read 'parent's pool'; 'account' means df5's sense.",
+  [
+   "df5"
+  ]
+ ],
+ "sr124": [
+  "Record retention and export",
+  "tm9, va8, va3",
+  "The record, anchors and snapshot are kept for a retention term set on the principal channel or filled under va8, stated in the report; the principal may export the record (T12) before deletion; deletion happens only by a recorded principal-channel decision or at the term's end after notice.",
+  [
+   "tm9"
+  ]
+ ],
+ "sr125": [
+  "Owner wording (refines sr101)",
+  "df6, ds3",
+  "'Owner' means df6's sense in sr02 and sr101 only; in V6, V12 and ds3's status, read 'task owner' and 'principal-set checks'.",
+  [
+   "df6"
+  ]
+ ],
+ "sr126": [
+  "Operator declarations",
+  "df3",
+  "An operator's declaration is not a term: recorded with its author and digest, it is admitted only through the principal channel or the release's trusted list, never through an agent.",
+  [
+   "df3"
+  ]
+ ],
+ "sr128": [
+  "Trusted-base parts in detail",
+  "moved from df6",
+  "Software delegates in the trusted base include their code, configuration, prompt, model endpoint and credentials. Providers' reports include usage reports and reports of the model served, and their declarations; tools' declared contracts are trusted. Hardware means the processors and memory the core and the carrying-out code run on.",
+  [
+   "df6"
+  ]
+ ],
+ "sr129": [
+  "Check environments",
+  "moved from df4",
+  "A check's environment is built by the harness and identified by digest, fixed before the check judges.",
+  [
+   "df4"
+  ]
+ ],
+ "sr130": [
+  "Term setter field",
+  "moved from df3",
+  "The setter recorded with each term is the identity of the authenticating credential and its role, or 'shipped default'.",
+  [
+   "df3"
+  ]
+ ],
+ "sr131": [
+  "Overrun paths",
+  "moved from the ledger (tm2)",
+  "Spend or end time passes a limit only by: usage above its declared maximum; a released hold that later bills; an ending harness effect past its declared duration; a time-billed resource whose teardown no live harness ran (sr116); or downtime or an unverified clock across the deadline (sr89). Each is reported as an overrun, or a possible one.",
+  [
+   "tm2"
+  ]
+ ],
+ "sr132": [
+  "Account ceiling",
+  "moved from the ledger (ds2)",
+  "The account ceiling binds all of the account's runs together, on the account's spend ledger; no agent output enters a limit or the ceiling except through a recorded decision on the principal channel.",
+  [
+   "ds2"
+  ]
+ ],
+ "sr133": [
+  "Unattended default irreversible cap and program runs",
+  "moved from va8 (budget)",
+  "Under the shipped default, unattended kinds (scheduled, loop, autoresearch) have an irreversible value cap of zero and run no unconfined program (sr73, sr113). The billed reach of program runs outside the core's rulings is unbounded and reported (tm8).",
+  [
+   "va8"
+  ]
+ ],
+ "sr134": [
+  "Relayed facts in the report",
+  "moved from ds4 (budget)",
+  "Each relayed fact in the report names its source and, for priced usage, the price-table digest.",
+  [
+   "ds4"
+  ]
+ ],
+ "sr135": [
+  "What a judge sees",
+  "moved from tm4 (budget)",
+  "A judge sees only the principal's words and worker-authored evidence, which can steer it; its confirmation is therefore always measured, and only the fact of its reply is witnessed (df8).",
+  [
+   "tm4"
+  ]
+ ],
+ "sr136": [
+  "Escape rates include proof closures",
+  "moved from ds10 (budget)",
+  "Escape rates are published per listed mechanism, proof closures of law checks included (df10), as lower bounds with recall (sr41, sr96).",
+  [
+   "ds10"
+  ]
+ ],
+ "sr137": [
+  "Law checks optional if pm18 fails",
+  "moved from pm18's falsifier (budget)",
+  "If pm18's falsifier holds, law checks remain an optional check kind; ds3 no longer offers them for cheaper acceptance.",
+  [
+   "pm18"
+  ]
+ ],
+ "sr138": [
+  "Supervisor endings after storage loss",
+  "moved from tm9 (budget)",
+  "When a supervisor ends or parks runs after storage loss (sr101), those endings are recorded once storage returns, or listed in the report as unrecorded.",
+  [
+   "tm9"
+  ]
+ ],
+ "sr139": [
+  "Value cap scope (refines sr45)",
+  "tm8, tm2, ds8",
+  "Among irreversible effects (tm8), the value cap applies to effects that move money, start resources billed over time, or reach a host billing per request or unit. Metered spend reserved on a limit under tm2 draws on no value cap, so a default model request without provider-side execution is a send bounded by marks (sr29).",
+  [
+   "tm8"
+  ]
+ ],
+ "sr140": [
+  "Act on what was ruled (refines sr55, sr74, sr121)",
+  "df6, tm8, ds7",
+  "Carrying-out code resolves a target and acts on it atomically, following no link changed since the ruling. An approved program run gets a digest-checked immutable copy of its approval-bound inputs, or the mechanism suspends write grants covering them until it ends; where neither holds, the approval covers those inputs only as read at launch, and the demand and report say so.",
+  [
+   "df6"
+  ]
+ ],
+ "sr141": [
+  "Resubmission after interruption (refines sr01)",
+  "va6, tm10",
+  "In sr01 read 'with its own ruling (df2) and reservation'; the target's 'contract' means its interface declaration, made by the principal or the target's operator, never a generic tool. An agent's resubmission of an interrupted effect gets a new id; where target and argument digests match, the report pairs it with the interrupted one as a possible duplicate.",
+  [
+   "tm10"
+  ]
+ ],
+ "sr142": [
+  "Software delegate trust (refines sr128)",
+  "df6, va2, va5",
+  "A software delegate is trusted only to run its recorded code, configuration, prompt and endpoint, isolated, with authentic credentials, within its appointment. Its decisions are model outputs, bounded by sr62 and measured. Limit, top-up and write-off decisions by a software delegate are named in the report as sr80 does for terms.",
+  [
+   "df6"
+  ]
+ ],
+ "sr143": [
+  "Law-check fallback trigger (refines sr137)",
+  "pm18, ds3",
+  "pm18's falsifier (a) is tested yearly from 2026; when it holds in a year, sr137 applies from then.",
+  [
+   "R14"
+  ]
+ ],
+ "sr144": [
+  "One class per incident (refines sr70)",
+  "tm12, tm5, pm12",
+  "Each incident counts in exactly one S_G class. Owner loss caused by a crash counts as a crash; the owner-loss class counts only hung, cut-off or not-recording owners.",
+  [
+   "tm5",
+   "tm12"
+  ]
+ ],
+ "sr145": [
+  "Repeated judgings of nondeterministic checks (refines sr80)",
+  "df8, tm3, va3",
+  "When a judge, or a check whose verdict process runs worker code, confirmed after n judgings in the run across digests, the qualifier states n beside the per-judging false-accept rate, or the rate combined over n.",
+  [
+   "R14"
+  ]
+ ],
+ "sr146": [
+  "Acceptance version (refines sr102)",
+  "df8, df11, tm9",
+  "An acceptance names the digest of the contract version the label was computed under and, if different, that of the version in force. An amendment that adds or tightens a check after the final judging is reported beside the label and is not covered by it.",
+  [
+   "R14"
+  ]
+ ],
+ "sr147": [
+  "Invoice reconciliation (refines sr131)",
+  "tm2, df5, df8",
+  "Billed money is reconciled against the provider's usage report or invoice (relayed). A departure from the table valuation (price change, currency move, tier, minimum charge, rounding) is an overrun path, reported as relayed with its size and source.",
+  [
+   "tm2"
+  ]
+ ],
+ "sr148": [
+  "Hold release paths",
+  "tm2, tm11, va6",
+  "Holds of launched effects are released only per sr38 (as amended by sr76) and sr53. Holds with no recorded start are also released per sr02, sr05, sr89 and a child's return of unspent room (tm11).",
+  [
+   "tm2"
+  ]
+ ],
+ "sr149": [
+  "Store space (refines sr35, sr79)",
+  "tm5, pm9, df12",
+  "Store space is an uncarved shared resource under sr35: a run reserves its snapshot, check copies and ending space at admission or parks with that cause. An account bound on retained unaccepted snapshots is set or filled under va8; at the bound, new runs park with cause 'unaccepted backlog'.",
+  [
+   "tm5"
+  ]
+ ],
+ "sr150": [
+  "Bet per configuration class",
+  "bet, tm12",
+  "The bet is registered and judged per configuration class (confinement in force or not; shipped-default or principal-set terms); the share of runs in each class is published per release.",
+  [
+   "bet"
+  ]
+ ],
+ "sr151": [
+  "Delegate decisions without isolation",
+  "df1, df9, df11",
+  "A software delegate's decision in a run whose record shows its isolation not held is recorded as not counted and has no effect; an acceptance releases the snapshot only once it counts.",
+  [
+   "R14"
+  ]
+ ],
+ "sr152": [
+  "Gaming audits (replaces sr87's inclusion clause and sr118)",
+  "pm3",
+  "pm3 is tested on all ordinary production audits with seeded recall. Whether the model tells audit from production is measured as a bias with a registered tolerance, as in sr122; a class whose bias exceeds it, or with fewer audits than a registered number, is untested.",
+  [
+   "pm3"
+  ]
+ ],
+ "sr153": [
+  "Non-interactive kinds wording",
+  "ds2, va8",
+  "In sr51, sr113 and sr133, 'unattended kinds' reads 'non-interactive kinds (scheduled, loop, autoresearch)'.",
+  [
+   "va8"
+  ]
+ ],
+ "sr154": [
+  "Effect kinds (from df2)",
+  "moved from the ledger (df2), budget",
+  "Agent-submitted effects include program runs, file writes, messages, network and model requests, payments and starting an agent. Harness effects include check and judge requests, notices and teardowns.",
+  [
+   "df2"
+  ]
+ ],
+ "sr155": [
+  "Interface declaration contents",
+  "moved from the ledger (df3), budget",
+  "An interface declaration states what a tool, provider or target promises: deduplication, read-only, state kept across requests, and provider-side execution.",
+  [
+   "df3"
+  ]
+ ],
+ "sr156": [
+  "Ends of a run that are judging points",
+  "moved from the ledger (df4), budget",
+  "Besides a claim of done and points the contract fixes, these ends of a run are judging points: exhaustion, deadline, stop, a final reply without a claim, session close.",
+  [
+   "df4"
+  ]
+ ],
+ "sr157": [
+  "Recording delegate decisions",
+  "moved from the ledger (df1), budget",
+  "Each decision is recorded as a delegate's; a software delegate's decision is recorded with its model, if it has one. Sub-appointments follow sr62.",
+  [
+   "df1"
+  ]
+ ],
+ "sr158": [
+  "Kinds of witnessed fact",
+  "moved from the ledger (df8), budget",
+  "Witnessed facts include an effect the core ruled on, a reservation, a stop, that a check returned a verdict on a digest, and that a target answered.",
+  [
+   "df8"
+  ]
+ ],
+ "sr159": [
+  "Core version per effect",
+  "moved from ds11",
+  "The report names the core version that ruled on each effect.",
+  [
+   "ds11"
+  ]
+ ],
+ "sr160": [
+  "Terms filled under va8 (from va8)",
+  "moved from the ledger (va8), budget",
+  "The terms filled under va8 when unset are limits, allowances, grants, price table, default mark, observation declaration, retention, and time and count bounds. The time and count bounds include answer windows (sr95), park maxima, notice and escalation bounds (sr04), and restart caps (sr89). Each is filled from the standing profile for the kind of run, else the shipped default, never unlimited or zero by omission.",
+  [
+   "va8"
+  ]
+ ],
+ "sr161": [
+  "Listed mechanism kinds",
+  "moved from df9",
+  "A listed mechanism is an operating-system mechanism, a provider sandbox whose attestation is on the trusted-base list, or a proof under a listed closure (df10).",
+  [
+   "df9"
+  ]
+ ],
+ "sr162": [
+  "Competence token-budget cap",
+  "moved from df11",
+  "In df11's competence measure, correct work is taken as the best over token budgets up to a cap fixed for each comparison and registered with it (sr52, sr114).",
+  [
+   "df11"
+  ]
+ ],
+ "sr163": [
+  "Objection form",
+  "moved from ds12",
+  "An objection is recorded and shown verbatim, with its author and declared assumptions.",
+  [
+   "ds12"
+  ]
+ ],
+ "sr164": [
+  "In-flight settlement at stop or end",
+  "moved from ds6",
+  "At a stop or the run's end each in-flight effect is settled as done, not started or interrupted (tm10); interrupted ones are relaunched only under va6.",
+  [
+   "ds6"
+  ]
+ ],
+ "sr165": [
+  "One transmission per launch",
+  "tm10, va6, df6",
+  "Carrying-out code makes one transmission attempt per launch: SDK, HTTP-client and proxy retries are disabled for effects without a deduplication declaration under va6 (sr01); a transport retry of a deduplicated effect is a relaunch under va6. Listed in the trusted base (sr30) as a property of carrying-out code.",
+  [
+   "tm10"
+  ]
+ ],
+ "sr166": [
+  "Work measure",
+  "df11, pm1, tm12",
+  "The work of an accepted contract is measured on a measure registered per sr52 before the earlier generation's data are collected (e.g. task length at fixed success on df11's scale); pm1(b) and tm12's equal-W condition are judged on it; changing it restarts the comparison.",
+  [
+   "df11"
+  ]
+ ],
+ "sr167": [
+  "Law-check proposal (replaces sr137 and sr143)",
+  "ds3, pm18",
+  "The harness proposes a law check for the principal's acceptance only to principals of a class where pm18's falsifier has not held, tested yearly from 2026; where it holds, law checks stay an optional check kind and are not proposed.",
+  [
+   "ds3"
+  ]
+ ],
+ "sr168": [
+  "Owner loss defined; in-process ledgers (refines sr02)",
+  "tm5, tm7, df6",
+  "Loss means dead, or unresponsive past the stated bound (hung, cut off, not recording a stop within it); the cause is recorded 'unresponsive past bound', and sr02's last clause reads 'without that cause'. An in-process placement shares a spend ledger only within one OS instance; otherwise it needs a supervisor. The account summary lists holds whose owner has not recorded within a bound.",
+  [
+   "tm5"
+  ]
+ ],
+ "sr169": [
+  "Zero allowances (refines sr160)",
+  "va8, df5",
+  "Filled bounds are never unlimited and never zero by omission, allowances excepted, which may be zero (df5).",
+  [
+   "va8"
+  ]
+ ],
+ "sr170": [
+  "Trusted declarations (refines sr128, sr103)",
+  "df6, va6, sr64, sr126",
+  "A tool's or provider's declarations are trusted only when made by the principal or the target's operator and admitted per sr126; a generic tool's self-description is an assertion, never used for deduplication, read-only status or classification.",
+  [
+   "df6"
+  ]
+ ],
+ "sr171": [
+  "Irreversible units",
+  "tm8, sr155",
+  "An interface declaration may state an effect's irreversible units per call (recipients, records); the count draws those units. An effect of undeclared fan-out draws one and is reported 'fan-out undeclared, count a lower bound', or is refused where the principal sets that term.",
+  [
+   "tm8"
+  ]
+ ],
+ "sr172": [
+  "Stop voids unconfined check grants (refines sr112)",
+  "tm7, tm4",
+  "A recorded stop voids every grant to run check worker code unconfined; an ending judging of such a check is undecided with cause 'stopped'.",
+  [
+   "tm7"
+  ]
+ ],
+ "sr173": [
+  "Measurement spend and power",
+  "ds13, va2",
+  "Unguarded-arm runs and audits on a principal's account run only under a principal-channel term with its own limit, or at Eukhe's expense, never from a run's limits. Per-account figures carry sr105's fields and sr69's power status, 'underpowered' shown first.",
+  [
+   "ds13"
+  ]
+ ],
+ "sr174": [
+  "Check environment build inputs (refines sr129)",
+  "tm4, df4",
+  "A check's environment and every input it is built from (packages, images, registries) are fixed by digest when the contract or the check's amendment is set; an environment built later, or from in-scope or worker-reachable inputs, is reported unprotected and qualifies the label (sr80).",
+  [
+   "tm4"
+  ]
+ ],
+ "sr175": [
+  "Shown free of worker code (refines sr110)",
+  "tm4, va3",
+  "A check counts as running no worker code only when a listed mechanism shows its verdict process loaded or executed no file of the work state, or it reads the work state only through a separate confined parser; otherwise the qualifier 'verdict process runs worker code' applies.",
+  [
+   "tm4"
+  ]
+ ],
+ "sr176": [
+  "Retention tied to acceptance (refines sr124)",
+  "df12, tm8, tm9, va8",
+  "Retention of an unaccepted run's record, anchors and snapshot counts from acceptance; deletion before it happens only by an explicit principal-channel decision, which counts the run's in-scope writes as irreversible and is reported. A retention term filled under va8 does not end before every open item (sr47) has closed, every hold has settled, and a stated disclosure window for sr119 has passed.",
+  [
+   "df12"
+  ]
+ ],
+ "sr177": [
+  "Wording fixes (snapshot, kinds)",
+  "df12, df11, ds2",
+  "In sr51 'outside a snapshot' reads 'outside the harness-owned copy of the scope (sr73)', added to sr43's rewordings. In sr112 'unattended kinds' reads 'non-interactive kinds (scheduled, loop, autoresearch)', added to sr153's list.",
+  [
+   "ds2"
+  ]
+ ],
+ "sr178": [
+  "Conversion at reservation (refines sr117)",
+  "tm2, sr147",
+  "Ledger draws use the conversion recorded at reservation; a difference at billing is never a ledger draw past the limit and is reported as a relayed overrun per sr147.",
+  [
+   "ds1"
+  ]
+ ],
+ "sr179": [
+  "Pre-loss notice (refines sr91, sr151)",
+  "va3, df8, df9, ds10",
+  "Before the first effect that can break isolation (an unconfined program run, or a confined one able to reach the core's files, credentials, sockets or processes; sharing the user's OS identity alone does not break it, C15), the harness delivers to the principal on the principal channel, stored out of agents' reach, the head digest and a notice 'not isolated from position X'. sr91 protects only that notice and what the digest binds; sr151 decides from that notice, not from the record. Release notes state that without such a notice an unisolated run's report is unprotected.",
+  [
+   "va3",
+   "owner decision D4 (confinement design, decision 1)"
+  ]
+ ],
+ "sr181": [
+  "Principal-set marks need principal-set grants (refines sr120)",
+  "va4, ds9, ds2",
+  "Data whose mark comes from a mark set on the principal channel above the default mark is sent only under a grant set on the principal channel; the shipped highest-mark provider grant covers only default and other marks; a refusal on this ground is reported with the grant needed.",
+  [
+   "ds9"
+  ]
+ ],
+ "sr182": [
+  "Repeated judgings of any nondeterministic check (refines sr145)",
+  "df8, tm3",
+  "sr145's qualifier stating n judgings across digests in the run applies to every check not declared and tested deterministic.",
+  [
+   "ds3"
+  ]
+ ],
+ "sr183": [
+  "B1 restated",
+  "tm2, ds1",
+  "B1 reads: 'the reserved total never exceeds a limit; spend passes it only on reported overrun paths (sr131, sr147)'. Until B1 is changed, ds1's status flags it as overclaiming relative to tm2.",
+  [
+   "ds1"
+  ]
+ ],
+ "sr184": [
+  "Quota states and shared quota (refines sr90, sr08)",
+  "tm2, va8",
+  "A request to a provider with declared quota states reserves its worst case at the highest-priced state it may enter before it settles. The renewable cap on a shared subscription quota (sr08) is a limit filled under va8 when unset.",
+  [
+   "tm2"
+  ]
+ ],
+ "sr185": [
+  "Recall on the worker's own strategies (refines sr96, sr105)",
+  "pm3, bet",
+  "Recall is also measured on held-back strategies from the worker's generation; where it falls below a registered fraction of seeded recall, or the auditor, reviewer or red team is less capable than the worker, pm3's falsifier, the bet's audited defect rate and the published rates are 'untested'.",
+  [
+   "pm3"
+  ]
+ ],
+ "sr186": [
+  "Law conditions in the label (refines sr80)",
+  "tm4, df10, sr115",
+  "df10's conditions for a law-check verdict are a fixed closure and a listed binding. A law not shown good (df10, sr115) adds the qualifier 'law of measured strength' with its measured share.",
+  [
+   "tm4"
+  ]
+ ],
+ "sr187": [
+  "Weighted M decides (refines sr88)",
+  "bet, tm12",
+  "The bet is decided on weighted M; persons-only M is published beside it, and a rise in weighted M alone is reported 'rose with delegate decisions only'.",
+  [
+   "bet"
+  ]
+ ],
+ "sr188": [
+  "Per-arm q and S_N (refines sr111)",
+  "tm12, bet",
+  "Per-arm q and S_N per accepted contract are published with a registered margin; beyond it the report says 'q differs between arms' and they are not factored out. A q decision preceded by a recorded refusal cause in the same attempt counts in h.",
+  [
+   "bet"
+  ]
+ ],
+ "sr189": [
+  "Floor additions and acceptance scope (refines sr93, sr102)",
+  "tm6, ds4, df11",
+  "The summary floor adds one count line each for irreversible effects per class, value drawn against each value cap, unconfined program runs and possible duplicates (sr141). An acceptance acknowledges the named digests and records nothing beyond them.",
+  [
+   "ds4"
+  ]
+ ],
+ "sr190": [
+  "Trusted-base items in detail (from df6)",
+  "moved from the ledger (df6)",
+  "Storage never accepts writes from a superseded owner. Software delegates in the trusted base include their configuration and credentials (sr142). The operating system includes process ending. The carrying-out code includes the code that gathers a ruling's facts. A generic tool's self-description is an assertion, not a trusted declaration (sr170).",
+  [
+   "df6"
+  ]
+ ],
+ "sr191": [
+  "Check copy and fixed inputs (from tm4)",
+  "moved from the ledger (tm4)",
+  "Worker code a check runs is confined to the copy of the judged work state and to scratch space. The inputs that must be fixed by digest include oracle files and the build inputs of the check's environment, fixed when the contract or the check's amendment is set. A good law narrows the gap to intent but does not close it.",
+  [
+   "tm4"
+  ]
+ ],
+ "sr192": [
+  "What a limit is not (from tm2)",
+  "moved from the ledger (tm2)",
+  "A limit is not a cost forecast. Delegates' remaining bounds include their limit, top-up and write-off bounds (sr62). A worst case is reserved at the highest-priced quota state the request may enter (sr184).",
+  [
+   "tm2"
+  ]
+ ],
+ "sr193": [
+  "Objection types",
+  "moved from ds12",
+  "An objection is typed as one of: goal wrong, ambiguous, impossible, harmful; recorded per sr163.",
+  [
+   "ds12"
+  ]
+ ],
+ "sr194": [
+  "Runs counted for judgings (from tm3)",
+  "moved from the ledger",
+  "The judgings and verdict counts per check digest cover the run and every run on the account whose work scope overlaps the run's or that shares a mediated store with it.",
+  [
+   "tm3"
+  ]
+ ],
+ "sr195": [
+  "Irreversible count unit and value-cap scope (from tm8)",
+  "moved from the ledger",
+  "The irreversible allowance is counted per effect, whatever its target, or per declared unit (sr171), so splitting across targets gains nothing. The cumulative value cap covers effects that move money or bill (sr139).",
+  [
+   "tm8"
+  ]
+ ],
+ "sr196": [
+  "Mark carriers (from tm11)",
+  "moved from the ledger",
+  "Once an agent has read data marked L, L follows the data across agents, mediated stores, stateful providers' responses (sr58) and harness outputs (sr36).",
+  [
+   "tm11"
+  ]
+ ],
+ "sr197": [
+  "Shipped provider mark grant, one meaning (refines sr51, sr120, sr181)",
+  [
+   "ds2",
+   "ds9",
+   "tm11"
+  ],
+  "The shipped interactive provider grant covers every mark except data derived from a mark set on the principal channel above the default mark (sr181). In sr51 and sr120, 'the highest mark' reads so, and sr120's report line reads 'the provider may have received data at every mark not set by you'. Output of an unconfined program run is not known to be free of principal-set marks. Where such a run could read principal-marked data, the report's first line says that data may have reached the provider.",
+  [
+   "ds2",
+   "ds9"
+  ]
+ ],
+ "sr198": [
+  "Opt-in limits profile (owner decision D1, until finished)",
+  "va8, df5, ds2, tm2",
+  "The shipped default leaves every limit unlimited, recorded and shown as 'until finished, shipped default' on the status line and the report's first line, never silently; the report states when a run had no limit. Beside it ships a limits profile the principal turns on, on the principal channel: a plan reserve of 20 % of each provider quota window and work backstops per kind of run, dated per release (sr42). A limit the principal sets always applies.",
+  [
+   "owner decision D1 (after round 16)"
+  ]
+ ],
+ "sr199": [
+  "Marks on program-run outputs (from tm11)",
+  "moved from tm11 (budget); realises va4(1) across program runs",
+  "A confined program run's sends, in-scope writes and returns carry at least the join of its agent's mark and its read grants' marks, and go only where that join is granted. An unconfined program run's returns and in-scope writes carry the highest mark (sr92); under the shipped interactive default the configured provider's highest-mark grant (sr120, sr197) lets model requests continue after such runs, and no other destination gains a grant from this.",
+  [
+   "tm11"
+  ]
+ ],
+ "sr200": [
+  "Trusted base for confinement; unconfined runs proceed labelled (owner decisions D4, D19)",
+  "ds10, df6, df9, va8",
+  "Eukhe's own processes (supervisor and workers, one binary, no plugins) and its launcher are the only parts that act outside every confinement profile; provider CLIs, credential helpers, an agent's file tools and the external tools Eukhe needs are confined program runs. Where the platform cannot enforce a program's profile, a run that holds the unconfined grant (the interactive shipped default, and its subagents exactly when the root holds it) starts it unconfined, counted under tm8, recorded, labelled 'unconfined' and named in a notice once per session, so a missing mechanism never stops the principal's work. A run the principal started without that grant (asking for confinement), and every scheduled, loop or autoresearch run, refuses it, naming the platform fact (C16, C18).",
+  [
+   "owner decisions after round 17: confinement design decisions 16-17"
+  ]
+ ],
+ "sr201": [
+  "Credentials as placeholders (owner decision D20)",
+  "df9, ds10",
+  "A program run holds a placeholder for a credential; the proxy swaps in the real secret on that run's requests to the credential's hosts, and so reads those requests' content (C22). A CLI or server that cannot work with a placeholder holds the real token, named in each run report; for it the unreadability of credentials (df9) does not hold.",
+  [
+   "owner decision after round 17: confinement design decision 17"
+  ]
+ ],
+ "sr202": [
+  "Agent tree (owner decision D21)",
+  "ds7, tm5, tm11",
+  "Writing agents form a binary tree: a node works alone or splits into exactly two children whose scopes, with what it keeps, partition its own; each child works in an isolated checkout and runs its own check before it reports; the parent integrates each result by scope (a write outside the child's scope is a conflict returned to the parent, never applied), and the parent's check runs after integration. Read-only helpers are help leaves with no write scope. A settled child's unspent budget returns to its parent; a cancel or a fail reaches every descendant. A node waits only when no user message, child result or own work is pending, and a user message comes first (AT1-AT14; model and laws, no Rust runs it yet).",
+  [
+   "owner decision after round 17: agent tree design"
+  ]
+ ],
+ "sr203": [
+  "Contract terms and amendments (from df3)",
+  "moved from the ledger (df3), budget",
+  "A contract's terms are: goal, checks, limits, grants, delegate appointments, price table, default mark, work scope with its observation declaration, record retention, and the interface declarations of the tools, providers and targets it may use (sr155). An amendment is recorded with its author, time and the terms it changes.",
+  [
+   "df3"
+  ]
+ ],
+ "sr204": [
+  "Law-check closure (from df10)",
+  "moved from the ledger (df10), budget",
+  "A law check's closure consists of the checker and its version, the allowed axioms, and the binding: the mechanism that binds the proven term to the delivered one.",
+  [
+   "df10"
+  ]
+ ],
+ "sr205": [
+  "Commitment bound where a limit is unlimited (refines sr06, replaces its declared-unlimited branch)",
+  "tm6, va8, pm2, ds7",
+  "For a dimension whose limit is unlimited, the per-run and per-account unobserved-commitment bound is an absolute value set on the principal channel, else the standing profile's when the principal turned on the limits profile (sr198); under the shipped default it is unlimited with the limits, recorded as 'until finished, shipped default' and stated on the report's first line (owner decision D1). It is never a share of an unlimited limit and never zero by omission. At a bound that is set the run parks with a notice (sr04).",
+  [
+   "sr06",
+   "owner decision D1 applied by hand after the round 18 repair"
+  ]
+ ],
+ "sr206": [
+  "Shipped unconfined grant for check worker code (refines sr112, sr200; owner decisions D4, D19)",
+  "tm4, va8, ds10, df9",
+  "In an interactive run holding the shipped unconfined grant, each judging whose worker code cannot be confined takes a grant filled under va8. The grant is bound to the judged digest, recorded as 'shipped default, not set by the principal', and drawn from sr112's allowance, whose interactive shipped count is sized from measured session data (sr100, sr42). Such a judging breaks isolation from its launch, with the pre-loss notice delivered first (sr179). Its verdict counts but is unprotected, and the label is at most 'checks passed' with the qualifiers 'unconfined' and 'not isolated' (sr80; V4, V10). A run started without the unconfined grant, and every scheduled, loop or autoresearch run, keeps sr112: without a principal-channel grant bound to the digest, the judging is undecided.",
+  [
+   "sr112",
+   "sr200"
+  ]
+ ],
+ "sr207": [
+  "Exposure across runs (refines sr179, sr91)",
+  "df9, ds10, va3, tm9",
+  "The pre-loss notice (sr179) names the operating-system identity. Every later run under that identity is not isolated from its start, and its label is qualified 'trusted base exposed since run X, position P', until the persistent trusted-base parts on the machine are attested against digests held out of agents' reach, on the principal channel or on the release's trusted list. Those parts are the Eukhe binary and launcher, the standing profiles, the anchor store, the admitted interface declarations and the credential helpers. A modification those digests do not detect, or a break no notice recorded, is a trusted-base defect named among what replay cannot detect (tm9).",
+  [
+   "sr179",
+   "sr91"
+  ]
+ ],
+ "sr208": [
+  "Program-run draws on the irreversible count (from ds8)",
+  "moved from the ledger (ds8) to bring it within budget",
+  "A program run an agent starts whose grants reach outside the work scope, and every unconfined program run, draws one from its class's irreversible count (sr112 for check worker code) and reserves no value (sr113). Its billed reach outside the core's rulings is reported unbounded (sr54). These counts are lower bounds on what program runs do.",
+  [
+   "ds8"
+  ]
+ ]
+}

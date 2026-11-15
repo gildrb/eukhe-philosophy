@@ -1,4 +1,4 @@
-version: 18
+version: 19
 scope: Eukhe's philosophy as a ledger. Specs follow it; laws follow specs. Design details live in spec rows (spec-rows.md).
 aim: Eukhe gets more valuable as models get more capable; whether more than proportionally is the bet, measured, not derived.
 statements:
@@ -29,8 +29,9 @@ statements:
   text: 'Agent: a process of a run that acts on a model''s outputs; neither the harness nor a delegate is an agent. Run: the tree of agents started from one request of a principal, with everything they
     start. Effect: an action the core rules on before it happens, submitted by an agent or by the harness (sr154); a harness effect needs no grant, except check worker code (va4(1)), and is bound by limits,
     marks and the record. Ruling: the core''s act allowing or refusing an effect, computed only from the record, the contract, the spend ledgers and the core. Consequence: what follows from an effect outside
-    the core''s rulings, including what a started program does. Harness: the software between a principal and a run''s agents; core: the part that rules on effects. Program run: one execution of a program
-    an agent starts, of worker code a check runs, or of tools or code a provider executes on its side for a model request; in this ledger ''run'' alone means the tree.'
+    the core''s rulings, including what a started program does. Harness: the software between a principal and a run''s agents; core: the part that rules on effects. Program run: one execution of any program
+    other than Eukhe''s own processes and launcher (df6, sr200): one an agent starts, worker code a check runs, a program the harness starts (provider CLIs, credential helpers), or tools or code a provider
+    executes on its side for a model request; ''run'' alone means the tree.'
   src:
   - v8:def02
   - v8:def03
@@ -52,6 +53,7 @@ statements:
   - R14:K2
   - R14:budget
   - O18:budget
+  - R18:K6
 - id: df3
   tag: DEFINITION
   text: 'Principal channel: an input path the harness authenticates as the principal''s or a delegate''s; its integrity against agents of any run and their programs holds only while isolation holds, else
@@ -138,9 +140,8 @@ statements:
   text: 'Trusted base: the parts a guarantee assumes correct and the harness does not check at run time, listed per release (sr30, sr103, sr190): storage that keeps acknowledged writes and accepts a run''s
     or spend ledger''s writes only from its one current owner (a core instance); the record''s hash function and anchor store; the principal channel''s authentication; software delegates'' code and isolation,
     not their decisions (sr142); the harness clock, within a stated bound, for sr33''s uses; providers'' and tools'' usage and outcome reports, and interface declarations admitted per sr170; the operating
-    system, its confinement and the hardware; Eukhe''s own processes (one binary, no plugins) and its launcher, every other program being a program run (sr200); in the in-process placement, all code sharing
-    the core''s process (sr98); the core''s toolchain and the listed parts of a law check''s closure (df10); the code that carries out rulings, acting on what was ruled, one transmission per launch (sr140,
-    sr165).'
+    system, its confinement and the hardware; Eukhe''s own processes (one binary, no plugins) and its launcher (sr200); in the in-process placement, all code sharing the core''s process (sr98); the core''s
+    toolchain and the listed parts of a law check''s closure (df10); the code carrying out rulings as ruled, one transmission per launch (sr140, sr165).'
   src:
   - v8:def14
   - v8:def14a
@@ -165,6 +166,8 @@ statements:
   - R15:K2
   - R15:K50
   - R15:budget
+  - R18:K6
+  - R18:budget
   spec_rows:
   - sr190
 - id: df7
@@ -230,10 +233,11 @@ statements:
   tag: DEFINITION
   text: 'Confinement: a listed mechanism holds a program to what its grants allow it to read, write and send. Isolation: the core, the record and its anchors, the snapshot, the contract and its checks with
     their environments, the spend ledgers, the principal channel, software delegates, the credentials and every trusted-base part on the machine cannot be modified, nor their execution controlled, by agents
-    or any program they run; credentials (except a real token sr201 names) and held-out content are also unreadable by them. Content passed to a delegate or judge as input is bounded per va2 and sr135,
-    not by isolation. Listed mechanism: a mechanism and version on the release''s list with its escape classes (sr119, sr161). Escape: a disclosed instance. Confinement in force for a program run (check
-    code and provider-side execution included): it ran under a listed mechanism version with no disclosed, unfixed escape on the list in force at that program run (sr119); whether isolation held is a separate
-    fact; undisclosed escapes in listed classes are measured, outside the guarantee (sr41).'
+    or any program run (df2); credentials (except a real token sr201 names) and held-out content are also unreadable by them. A run is not isolated from its start if, under the same operating-system identity,
+    a program run broke isolation after the persistent trusted-base parts were last attested (sr207). Content passed to a delegate or judge as input is bounded per va2 and sr135, not by isolation. Listed
+    mechanism: a mechanism and version on the release''s list with its escape classes (sr119, sr161). Escape: a disclosed instance. Confinement in force for a program run: it ran under a listed mechanism
+    version with no disclosed, unfixed escape on the list in force at that program run (sr119); whether isolation held is a separate fact; undisclosed escapes in listed classes are measured, outside the
+    guarantee (sr41).'
   src:
   - v8:def29a
   - v8:def21b
@@ -251,6 +255,8 @@ statements:
   - R13:budget
   - R14:K37
   - R14:budget
+  - R18:K6
+  - R18:K24
 - id: df10
   tag: DEFINITION
   text: 'Law: a statement of what a program must do, checked by a machine proof. Law check: a check whose evidence is a proof of a law about the worker''s product; its closure (checker, axioms and binding,
@@ -436,8 +442,8 @@ statements:
   tag: AXIOM
   text: 'The principal''s flow comes first: Eukhe never refuses or holds a principal''s message for a missing term and asks nothing before starting. Every term the principal leaves unset (sr160) is filled
     from the principal''s standing profile for that kind of run, else the shipped default (ds2), recorded as ''shipped default, not set by the principal''. The shipped default leaves limits unlimited, shown
-    as ''until finished, shipped default'', and the report says when a run had no limit; limits are opt-in (sr198). No filled limit or time or count bound is zero by omission, and no filled bound other
-    than a limit is unlimited; a filled allowance may be zero (df5). A term with no possible default (the provider) is not filled: the run starts and issues its report saying so, which is not a refusal.'
+    as ''until finished, shipped default'', and the report says when a run had no limit; limits are opt-in (sr198). No filled bound is zero, allowances excepted (df5), nor unlimited, limits and the unobserved-commitment
+    allowance excepted (tm6). A term with no possible default (the provider) is not filled: the run starts and issues its report saying so, which is not a refusal.'
   scaling:
     class: CONSTANT
     of: nothing that grows with competence
@@ -472,6 +478,7 @@ statements:
   - owner:D1 until finished
   - R17:K1
   - O18:budget
+  - R18:budget
 - id: pm1
   tag: PREMISE
   text: Competence keeps rising through 2029 in df11's sense, and the scope (df11) a principal delegates per accepted contract grows with it, widened only so far that competence failures needing the principal's
@@ -842,12 +849,13 @@ statements:
   - sr194
 - id: tm4
   tag: THEOREM
-  text: Checks. Within tm1's scope the worker cannot modify a check's definition, environment or verdict record, except by an amendment of a software delegate whose kinds cover the check; that, and a check
-    not shown to run no code of the judged work state (sr175), qualify the label (sr80, sr110). A check runs on a copy of the judged work state whose writes reach no later work state and nothing the worker
-    reads; an input not fixed by digest when the check is set, or within the worker's write reach, is reported unprotected (sr174, sr191). Worker code a check runs is confined to that copy, or needs a principal-channel
-    grant bound to the judged digest (sr112), else the judging is undecided. A held-out check's content reaches neither the worker nor a provider that may carry it there; each judging returns only confirmed
-    or not, within a lifetime account allowance per check digest (sr12, sr63, sr75). A law check confirms every input in its stated scope only with its closure fixed and its binding listed (df10), else
-    its strength is measured; a law not shown good qualifies the label (sr186).
+  text: 'Checks. Within tm1''s scope the worker cannot modify a check''s definition, environment or verdict record, except by an amendment of a software delegate whose kinds cover the check; that, and a
+    check not shown to run no code of the judged work state (sr175), qualify the label (sr80, sr110). A check runs on a copy of the judged work state whose writes reach no later work state and nothing the
+    worker reads; an input not fixed by digest when the check is set, or within the worker''s write reach, is reported unprotected (sr174, sr191). Worker code a check runs is confined to that copy, or runs
+    under a grant bound to the judged digest (sr112), set on the principal channel or, in an interactive run holding the shipped unconfined grant, filled per judging under va8 (sr206); else the judging
+    is undecided. An unconfined judging breaks isolation (sr179): its verdict is outside the guarantee and qualified ''unconfined'' and ''not isolated''. A held-out check''s content reaches neither the
+    worker nor a provider that may carry it there; each judging returns only confirmed or not, within a lifetime account allowance per check digest (sr12, sr63, sr75). A law check confirms every input in
+    its stated scope only with its closure fixed and its binding listed (df10), else its strength is measured; a law not shown good qualifies the label (sr186).'
   deps:
   - tm1
   - tm2
@@ -865,10 +873,10 @@ statements:
   - df8
   - df9
   - df10
-  derivation: '1. Any output may come (va5); isolation keeps checks from agents (df9); a change relaxes a term, a delegate''s only within its bounds (va2); worker code can steer a verdict (tm1(a)). 2. Only
-    digest-fixed inputs outside worker reach admit only the judged state (df4); others are reported (va3). 3. Check worker code is agent-submitted (df2, va4(1)). 4. Each return leaks a bit across runs (tm3):
-    a lifetime account bound (tm2, df5), filled (va8); provider state may carry content (df6, df8). 5. A proof covers all inputs only with trusted checker and binding (df10, df6); a law can miss intent
-    (pm6).'
+  derivation: '1. Any output may come (va5); isolation keeps checks from agents (df9); a delegate amends only within its bounds (va2); worker code can steer a verdict (tm1(a)). 2. Only digest-fixed inputs
+    outside worker reach admit just the judged state (df4); others are reported (va3). 3. Check worker code is agent-submitted (df2, va4(1)): it needs a grant, set or filled (va8); unconfined, it reaches
+    isolated parts (df9, tm1(b)), so its verdict is unprotected (va3). 4. Each return leaks a bit across runs (tm3): a lifetime account bound (tm2, df5); provider state may carry content (df6, df8). 5.
+    A proof covers all inputs only with trusted checker and binding (df10, df6); a law can miss intent (pm6).'
   scaling:
     class: LINEAR
     of: gaming incidents per accepted contract (S_G)
@@ -925,8 +933,11 @@ statements:
   - R16:budget
   - owner-D1:budget
   - O18:budget
+  - R18:K23
+  - R18:budget
   spec_rows:
   - sr191
+  - sr206
 - id: tm5
   tag: THEOREM
   text: Liveness. A run's waits may depend on its core, its storage and the owner of each spend ledger it reserves on. While each is live, or a supervisor outside it has detected its loss (sr02, sr101,
@@ -1018,8 +1029,8 @@ statements:
   text: 'Every demand the harness makes of the principal (sr68), and the report''s summary, are bounded in advance, per run and per account, in count and size, by a term set on the principal channel or
     filled under va8, recorded with its source; detail stays in the record by reference (sr86, sr93). Each demand has an answer window, likewise a term (sr95); when it closes unanswered the safe default
     applies: refuse and continue, or wait until the deadline if the contract asks; never a yes; a later answer is a new decision, reported late. Spend and irreversible effects committed past the record
-    position the last acknowledged summary covers (sr99) are bounded too by a limit, unless it is unlimited (va8), as the report states; a delegate''s acknowledgements draw on its own bounds (df1). Acceptance
-    reading is not bounded here.'
+    position the last acknowledged summary covers (sr99) are bounded too by an unobserved-commitment allowance when the principal sets one or turns on the limits profile; under the shipped default it is
+    unlimited with the limits (va8), as the report states (sr205); a delegate''s acknowledgements draw on its own bounds (df1). Acceptance reading is not bounded here.'
   deps:
   - va1
   - va2
@@ -1032,9 +1043,9 @@ statements:
   - df3
   - df8
   - df12
-  derivation: '1. Worth is accepted work per attention (va1); hours are bounded (pm5). 2. A steered output can multiply demands without bound (va5): bounded in advance (df3, va8), the rest by reference
-    (df8). 3. A bound hiding what the report must state misleads (va3). 4. A yes from silence, or a late answer reviving a refused effect, would let the run set a term (va2). 5. A run commits unobserved
-    (pm2), irreversibly too (df12). 6. A delegate acknowledges within its bounds (df1).'
+  derivation: '1. Worth is accepted work per attention (va1); hours are bounded (pm5). 2. A steered output can multiply demands (va5): bounded in advance (df3, va8), the rest by reference (df8). 3. A bound
+    hiding what the report must state misleads (va3). 4. A yes from silence, or a late answer reviving a refused effect, lets the run set a term (va2). 5. A run commits unobserved (pm2), irreversibly too
+    (df12): that bound is a term, filled under va8 like a limit. 6. A delegate acknowledges within its bounds (df1).'
   scaling:
     class: LINEAR
     of: flooding and unobserved-commitment decisions removed, against the h added
@@ -1072,14 +1083,18 @@ statements:
   - R15:budget
   - owner:D1 until finished
   - owner-D1:budget
+  - R18:K7
+  - R18:budget
+  spec_rows:
+  - sr205
 - id: tm7
   tag: THEOREM
   text: Grants trace to the principal through the principal channel or to the shipped default (va8), are bounded in scope and time, start at what the contract gives, only narrow when passed to a child (sr83),
     and are revoked by an amendment. Once the core records a stop or a revocation, it acknowledges it on the principal channel and allows no new agent-submitted effect of the subtree; check worker code
     of an ending judging runs only while confinement is in force for it, else that judging is undecided (sr172); harness effects of ending remain (df2). While the subtree's core, storage and spend-ledger
     owners are live, or a supervisor has detected the loss, the core ends the subtree's agents and, under confinement, ends or re-confines every tracked process; any not ended within a stated bound, and
-    all of them otherwise, are listed as an incomplete stop, a lower bound (sr47). A launch that may have raced the stop's record is reported as possibly after it (sr83). Until confinement is in force,
-    grants and stops bound only the effects the core rules on, not what started programs do; the report says so.
+    all of them otherwise, are listed as an incomplete stop, a lower bound (sr47). A launch racing the stop's record is reported as possibly after it (sr83). Until confinement is in force, grants and stops
+    bound only the effects the core rules on, not what started programs do; the report says so.
   deps:
   - tm1
   - tm4
@@ -1135,14 +1150,15 @@ statements:
   - R15:K50
   - R15:budget
   - R15:budget
+  - R18:budget
 - id: tm8
   tag: THEOREM
-  text: An effect on a target outside the core is counted as irreversible unless (i) it writes only inside the work scope (sr121), while isolation holds the scope's snapshot (df12) out of agents' reach,
-    and the principal, or the shipped interactive default (va8), declares the scope unobserved by processes outside the run until acceptance (sr66), relative to that declaration (df7); from an effect that
-    breaks isolation (sr179) on, whether later in-scope writes are reversible is outside the guarantee, as the report's first line says; (ii) it writes only inside the harness-owned copy standing in for
-    the scope until hand-over (sr73), relative to the trusted base keeping outside processes from it; or (iii) its target's interface declaration makes it read-only (sr64). Effects on the core are not irreversible;
-    limits, grants and marks bind them. Neither a limit nor a check undoes an effect, so irreversible effects draw on an allowance per class, per run and per account, with a cumulative value cap, reserving
-    the declared worst case before launch (sr45, sr139, sr195). Other kinds of run have no observation declaration unless the principal sets one; the report's first line names its setter (sr73, sr100).
+  text: An effect on a target outside the core is counted as irreversible unless (i) it writes only inside the work scope (sr121) that the principal, or for interactive runs only the shipped default (va8),
+    declares unobserved by processes outside the run until acceptance (sr66), whether or not isolation holds; such a write is reversible from the snapshot (df12) only relative to that declaration (df7)
+    and until an effect breaks isolation (sr179), after which its reversibility is outside the guarantee; (ii) it writes only inside the harness-owned copy standing in for the scope until hand-over (sr73),
+    relative to the trusted base keeping outside processes from it; or (iii) its target's interface declaration makes it read-only (sr64). The report's first line names the declaration's setter and any
+    break (sr73, sr100). Effects on the core are not irreversible; limits, grants and marks bind them. Neither a limit nor a check undoes an effect, so irreversible effects draw on an allowance per class,
+    per run and per account, with a cumulative value cap, reserving the declared worst case before launch (sr45, sr139, sr195).
   deps:
   - tm1
   - tm2
@@ -1161,10 +1177,10 @@ statements:
   - df7
   - df9
   - df12
-  derivation: '1. Some effects cannot be undone (pm7, df12); without a declaration (df3), an outside effect may be one. 2. A snapshot undoes a write only while isolation keeps it (df9, tm1(b)), it outlives
-    late launches (tm10) and no outsider acted: relative to a declaration (df7), the principal''s or va8''s, its setter reported (va3). 3. A harness-owned copy the trusted base keeps outsiders from (df6)
-    leaves the live scope untouched until hand-over. 4. Effects on the core act only through ruled effects (df2, tm1). 5. Limits bound spend, not damage (tm2). 6. The principal sets terms (va1, va2): an
-    allowance (df5) reserved before launch (va4(1)), cumulative on the account, defeats splitting by a steered output (va5).'
+  derivation: '1. Some effects cannot be undone (pm7, df12); undeclared (df3), an outside effect may be one. 2. A declared-unobserved in-scope write is classed by its declaration (df3), the principal''s
+    or va8''s, setter reported (va3); the snapshot undoes it relative to that (df7) while isolation keeps it (df9, tm1(b)), past late launches (tm10). 3. A harness-owned copy the trusted base guards (df6)
+    leaves the scope untouched until hand-over. 4. Effects on the core act only through ruled effects (df2, tm1). 5. Limits bound spend, not damage (tm2). 6. The principal sets terms (va1, va2): an allowance
+    (df5) reserved before launch (va4(1)), cumulative per account, defeats a steered output''s splitting (va5).'
   scaling:
     class: LINEAR
     of: ruled irreversible incidents per accepted contract (S_G)
@@ -1241,6 +1257,8 @@ statements:
   - R16:budget
   - R17:K8
   - R17:budget
+  - R18:K1
+  - R18:budget
   spec_rows:
   - sr195
 - id: tm9
@@ -1344,8 +1362,8 @@ statements:
   tag: THEOREM
   text: The bounds of limits, allowances, grants, marks and the record hold for a run's tree as for its root. A child's limits and counted allowances are carved from its parent's or drawn uncarved from
     its parent's pool; what it leaves unspent and not held by a launched, unsettled effect returns when it ends or is stopped, so the tree's reserved total never exceeds the root's, and no deadline in the
-    tree is later than the root's. Grants pass only narrowed (tm7). Once an agent has read data marked L, every effect it causes carries at least L, across agents and stores (sr196, sr58). Program runs'
-    sends, in-scope writes and returns carry marks per sr199. Every effect has one record entry under an id unique in the tree. A child's checks never replace the root's contract.
+    tree is later than the root's. Once an agent has read data marked L, every effect it causes carries at least L, across agents and stores (sr196, sr58). Program runs' sends, in-scope writes and returns
+    carry marks per sr199. Every effect has one record entry under an id unique in the tree. A child's checks never replace the root's contract.
   deps:
   - tm1
   - tm2
@@ -1399,6 +1417,7 @@ statements:
   - owner-D1:budget
   - R17:budget
   - O18:budget
+  - R18:budget
   spec_rows:
   - sr196
   - sr199
@@ -1562,7 +1581,7 @@ statements:
     person of the principal, or filled under va8. Unset grants and the irreversible allowance take the shipped default grants for the kind of run, recorded as filled: an interactive run gets what a session
     does without asking (model requests to the provider configured on the principal channel, reads and writes in the project scope, the tools allowed by default, listed per release), declares the project
     scope unobserved (tm8) and grants that provider the highest mark, bounded per sr197; other kinds get sr51''s narrower grants and neither, unless the principal sets them. The report names every source
-    (sr24, sr59). A limit below the floor ends the run without spending (sr46); with no provider configured, the run issues its report saying so.'
+    (sr24, sr59). With no provider configured, the run issues its report saying so.'
   deps:
   - va8
   - va2
@@ -1639,11 +1658,12 @@ statements:
   - R16:K36
   - R16:budget
   - owner:D1 until finished
+  - R18:budget
 - id: ds3
   tag: DESIGN
-  text: Checks and label. Checks fixed in the contract run per tm4 on the final work state; held-out checks are supported; law checks are admitted only with their closure fixed, and the harness proposes
-    one for acceptance where pm18 holds for the principal's class, withdrawn where it fails (sr167). The label follows the verdicts (df8). What is handed over is the judged final work state (df4), with
-    the snapshot (df12) kept until acceptance. False-accept rates and gaming reviews are measured (sr48, sr96).
+  text: Checks and label. Checks fixed in the contract run per tm4 on the final work state; held-out checks are supported; law checks need a fixed closure and are proposed only where pm18 holds for the
+    principal's class (sr167). The label follows the verdicts (df8). What is handed over is the judged final work state (df4), with the snapshot (df12) kept until acceptance. False-accept rates and gaming
+    reviews are measured (sr48, sr96).
   deps:
   - tm3
   - tm4
@@ -1722,23 +1742,29 @@ statements:
   - R15:K30
   - R15:K39
   - R15:budget
+  - R18:budget
 - id: ds4
   tag: DESIGN
-  text: 'Report. A summary of principal-bounded size (floor: sr93, sr189) pointing into the record, witnessed facts apart from relayed ones (sr134) and assertions, effect counts equal to the record''s;
-    multipliable items, objections included, counted with references (sr03); contents per sr81, sr109.'
+  text: 'Report and objections. A summary of principal-bounded size (floor: sr93, sr189) pointing into the record, witnessed facts apart from relayed ones (sr134) and assertions, effect counts equal to
+    the record''s; multipliable items counted with references (sr03); contents per sr81, sr109. An agent''s typed objection (sr193), raised at any time, reaches the principal only so, as an assertion, not
+    a question (tm6, sr163); it amends nothing, its recording is guaranteed (tm9), every bound the principal set still holds (tm2, tm7, tm8), and whether agents notice a wrong goal is measured.'
   deps:
   - tm1
   - tm2
   - tm3
   - tm6
+  - tm7
   - tm8
   - tm9
   - tm11
   - ds2
   - ds11
-  - ds12
   - pm5
+  - pm6
   - df1
+  - va1
+  - va2
+  - va5
   spec:
   - V8
   - T9
@@ -1754,11 +1780,13 @@ statements:
   - sr134
   - sr146
   - sr189
+  - sr163
+  - sr193
   status: partial (verdicts and totals reported; size bound, witnessed/asserted split and counts equal to the record missing)
   scaling:
     class: LINEAR
     of: a1 against a0 as output per contract grows
-    argument: Realises tm3 within tm6; as tm3, upper bound.
+    argument: Realises tm3 within tm6; as tm3, upper bound; recording objections is the same at every level, their use a measured practice (px2).
   src:
   - v8:de04
   - v8:def10
@@ -1777,6 +1805,7 @@ statements:
   - R14:K16
   - R14:budget
   - R15:K43
+  - R18:budget
 - id: ds5
   tag: DESIGN
   text: Record, once and loops. The replayable, tamper-evident, attributed record of every ruling, principal decision and effect (sr67, sr108); an intent journal launching each effect at most once, with
@@ -1877,9 +1906,9 @@ statements:
   - R15:K2
 - id: ds6
   tag: DESIGN
-  text: 'Authority and stop. One policy rules on every effect before it happens. No ambient authority in the core''s rulings: grants and the irreversible allowance start at the contract''s, filled under
-    va8, and narrow and are revoked per tm7; credentials are never in an agent''s context. At a stop or the run''s end the harness ends the subtree per tm7, settles each in-flight effect (sr164), tears
-    down tracked billed resources and lists what stays open (sr47).'
+  text: 'Authority and stop. One policy rules on every effect before it happens. No ambient authority in the core''s rulings: grants and the irreversible allowance start at the contract''s or va8''s and
+    follow tm7; credentials are never in an agent''s context. At a stop or the run''s end the harness ends the subtree per tm7, settles each in-flight effect (sr164), tears down tracked billed resources
+    and lists what stays open (sr47).'
   deps:
   - tm1
   - tm2
@@ -1936,11 +1965,12 @@ statements:
   - R14:budget
   - R15:K13
   - O18:budget
+  - R18:budget
 - id: ds7
   tag: DESIGN
   text: Attention and liveness. An attention allowance per run and per account bounds demands (tm6; sr68, sr71); approvals bind per sr55, sr74 and sr140. An unanswered demand takes the safe default when
     its window closes (refuse and continue; wait until the deadline if the contract asks), never a yes (sr95). Unobserved commitment is bounded per sr06 and sr99; at the bound the run parks. Liveness per
-    tm5; notices per sr04 and sr36. Writing agents split work only into disjoint scopes their parent integrates, and an agent waits only when nothing is pending (sr202).
+    tm5; notices per sr04 and sr36. Writing agents form a binary tree of disjoint scopes whose parent integrates the results; an agent waits only when nothing is pending (sr202).
   deps:
   - tm5
   - tm6
@@ -2051,12 +2081,12 @@ statements:
   - R15:K5
   - R15:K22
   - R15:budget
+  - R18:budget
 - id: ds8
   tag: DESIGN
-  text: Irreversible effects and program-run counts. Irreversible effects draw on tm8's allowance, classified from the effect's kind and target and the contract's interface and observation declarations
-    (df3), never from agent text or a generic tool's claim (sr29, sr139); billing hosts follow sr54. A program run an agent starts whose grants reach outside the work scope, and every unconfined one, draws
-    one from its class's irreversible count (sr112 for check worker code) and reserves no value (sr113); its billed reach outside rulings is reported unbounded (sr54); these counts are lower bounds on what
-    program runs do.
+  text: Irreversible effects and program-run counts. Irreversible effects draw on tm8's allowance, classified from the effect's kind and target and the contract's declarations (df3), never from agent text
+    or a generic tool's claim (sr29, sr139); billing hosts follow sr54. A program run an agent starts whose grants reach outside the work scope, and every unconfined one, draws only on its class's irreversible
+    count, a lower bound on what program runs do (sr112, sr113, sr208).
   deps:
   - tm1
   - tm8
@@ -2077,6 +2107,7 @@ statements:
   - sr139
   - sr170
   - sr171
+  - sr208
   status: gap (no requirement; only a copy-on-write workspace exists)
   scaling:
     class: LINEAR
@@ -2100,6 +2131,7 @@ statements:
   - R15:K27
   - R15:budget
   - R16:budget
+  - R18:budget
 - id: ds9
   tag: DESIGN
   text: Data. Data carries its source's sensitivity mark, which follows it per tm11 (sr36, sr50, sr92); other data takes the default mark (va8) unless the principal marks it on the principal channel. Through
@@ -2162,11 +2194,11 @@ statements:
   - sr197
 - id: ds10
   tag: DESIGN
-  text: Confinement and isolation. Every program an agent runs is confined by a listed mechanism (df9) to what its grants allow, and every check process running worker code to what tm4 allows; a program
-    that cannot be confined runs only under an explicit unconfined grant, which the interactive shipped default holds, so the principal's work proceeds labelled and reported unconfined (va8); a run started
-    without it (confinement asked for) and every unattended run refuse such a program with the reason (sr200). The parts df9 names are isolated from agents and their programs; a program run able to reach
-    them makes the run not isolated from its launch, announced first (sr179). Facts from a part that cannot be isolated are marked unprotected (df8, sr91). Until both hold, the label carries df8's qualifier
-    and the report says so (sr18). Escape rates are published as lower bounds (sr41, sr96, sr136).
+  text: Confinement and isolation. Every program run (df2) is confined by a listed mechanism (df9) to what its grants allow, check worker code to what tm4 allows; a program that cannot be confined, check
+    worker code included, runs only under an explicit unconfined grant, which the interactive shipped default holds, so the principal's work proceeds labelled and reported unconfined (va8, tm4); a run started
+    without it (confinement asked for) and every scheduled, loop or autoresearch run refuse such a program with the reason (sr200). The parts df9 names are isolated from agents and program runs; a program
+    run able to reach them makes its run, and later runs on that identity until re-attestation, not isolated, announced first (sr179, sr207). Until both hold, the label carries df8's qualifier and the report
+    says so (sr18, sr91).
   deps:
   - tm1
   - tm4
@@ -2174,6 +2206,8 @@ statements:
   - tm8
   - va1
   - va3
+  - va8
+  - df2
   - df8
   - df9
   spec:
@@ -2208,6 +2242,8 @@ statements:
   - sr179
   - sr200
   - sr201
+  - sr206
+  - sr207
   status: 'planned (design settled by the owner: C9, C11, C15-C25, to build with a red team; no sandbox yet: programs run with the user''s permissions, labelled ''checks passed, unconfined'': V4, V10; protected
     check files built: V5)'
   scaling:
@@ -2241,11 +2277,15 @@ statements:
   - R15:K25
   - R15:budget
   - R16:budget
+  - R18:K6
+  - R18:K23
+  - R18:K24
+  - R18:budget
 - id: ds11
   tag: DESIGN
   text: Core and laws. Every rule of the core has a spec and good core laws, accepted by Eukhe's maintainers per release and proven where a proof is completed (tm9); rulings are deterministic in recorded
-    inputs on a pinned build (sr67); unproven rules and carrying-out code are listed as tested in the trusted base (sr30) and named in the report; every interface reaches agents only through the one core,
-    within a compatibility window (sr19); the guarantees' overhead is published per release and per run (tm12).
+    inputs on a pinned build (sr67); unproven rules and carrying-out code are listed as tested in the trusted base (sr30) and named in the report; every interface reaches agents only through the one core
+    (sr19); the guarantees' overhead is published per release and per run (tm12).
   deps:
   - tm1
   - tm9
@@ -2311,45 +2351,11 @@ statements:
   - R13:budget
   - R14:K45
   - R14:budget
-- id: ds12
-  tag: DESIGN
-  text: Objections. An agent may raise a typed objection (sr193) at any time. It reaches the principal through the record and summary as an assertion counted with references, not as a question (tm6, sr163);
-    it amends nothing. Whether agents notice a wrong goal is measured. Guaranteed are the recording, that every bound the principal set still holds (tm2, tm7, tm8), and that no label claims more than its
-    checks.
-  deps:
-  - pm6
-  - tm2
-  - tm3
-  - tm6
-  - tm7
-  - tm8
-  - tm9
-  - va1
-  - va2
-  - va5
-  status: gap (no requirement)
-  scaling:
-    class: CONSTANT
-    of: the recording rule
-    argument: Recording is the same at every level; usefulness of objections is a measured practice (px2).
-  src:
-  - v8:de14
-  - v8:th15
-  - R9:DIM156
-  - R9:SCA090
-  - R9:budget
-  - R11:K55
-  - R11:budget
-  - R14:budget
-  - R14:budget
-  - R15:budget
-  spec_rows:
-  - sr163
-  - sr193
+  - R18:budget
 - id: ds13
   tag: DESIGN
   text: Measure the bet. Every decision on the principal channel is recorded with its cause (sr49, sr61) and counted per accepted contract; the unguarded arm and blind audits follow sr37, sr52 and sr173.
-    Each term of M (tm12), pm13's condition and attention per accepted contract are published per account per sr105 and sr173, 'underpowered' first (va3), as the evidence the bet's falsifier needs (va1).
+    Each term of M (tm12), pm13's condition and attention per accepted contract are published per account per sr105 and sr173 (va3), as the evidence the bet's falsifier needs (va1).
   deps:
   - tm12
   - pm13
@@ -2385,6 +2391,7 @@ statements:
   - R15:K41
   - R15:K3
   - R15:budget
+  - R18:budget
   spec_rows:
   - sr37
   - sr42
@@ -2489,7 +2496,7 @@ statements:
 - id: px2
   tag: PRACTICE
   text: 'Practices kept while measured to help: elicitation, tool sets and argument repair per model, provider-interface adaptation, context management for long sessions, retries inside the budget and within
-    va6, model routing (sr23), and agents'' objections (ds12). Their invariants (termination, budget, isolation) are guarantees.'
+    va6, model routing (sr23), and agents'' objections (ds4). Their invariants (termination, budget, isolation) are guarantees.'
   deps:
   - df7
   - tm1
@@ -2497,7 +2504,7 @@ statements:
   - tm5
   - va4
   - va6
-  - ds12
+  - ds4
   spec:
   - H2
   - H5
@@ -2525,3 +2532,4 @@ statements:
   - R14:budget
   - R14:budget
   - R15:K40
+  - R18:budget
