@@ -1,23 +1,69 @@
 # Pillars map
 
-Each pillar of `PHILOSOPHY.md`, traced to the ledger statements behind it (ledger v22, `ledger/`), the Eukhe requirement rows those statements cite (gildrb/eukhe `spec/README.md`), the laws that state each row, and the code that runs the proven model, with the status of each. Eukhe read at `main` c85e51278; the confinement design in `designs/CONFINEMENT.md` (copied unchanged from Eukhe's `design/confinement` 65e575644). The agent tree's rows T1-T15 of Eukhe's `spec/README.md` appear as AT1-AT15 (the record spec owns T1-T12). Status of a row: law (stated by Eukhe's laws in `laws/`, proven in its `PROOF.bend`), test (Rust, gated by a test), planned (spec only), design (owner-approved design, nothing built), retired (the row no longer holds a requirement). Spec rows `srNN` (`spec-rows.md`) are requirements the philosophy moved out; a row is written when `spec/` cites its id.
+Each pillar of `PHILOSOPHY.md`, traced to the ledger statements behind it (ledger v23, `ledger/`), the Eukhe requirement rows those statements cite (gildrb/eukhe `spec/README.md`), the laws that state each row, and the code that runs the proven model, with the status of each. Eukhe read at `main` c85e51278; the confinement design in `designs/CONFINEMENT.md` (copied unchanged from Eukhe's `design/confinement` 65e575644). The agent tree's rows T1-T15 of Eukhe's `spec/README.md` appear as AT1-AT15 (the record spec owns T1-T12). Status of a row: law (stated by Eukhe's laws in `laws/`, proven in its `PROOF.bend`), test (Rust, gated by a test), planned (spec only), design (owner-approved design, nothing built), branch (stated on an Eukhe branch not yet on main), retired (the row no longer holds a requirement). Spec rows `srNN` (`spec-rows.md`) are requirements the philosophy moved out; a row is written when `spec/` cites its id.
 
-Ledger and spec rows read at this repository's 4051214. A pillar's status line is the ledger's; where main differs, the line reads "status on main" and keeps the ledger's text below it.
+Ledger and spec rows read at ledger v23 (owner decision D23). A pillar's status line is the ledger's; where main differs, the line reads "status on main" and keeps the ledger's text below it.
 
 ## Summary
 
-|Pillar|Ledger|Rows|law|test|planned|design|retired|
-|---|---|---|---|---|---|---|---|
-|Scope, confinement and isolation|tm1, ds10|19|3|0|3|13|0|
-|Limits|tm2, ds1, ds2|11|11|0|0|0|0|
-|Sound report and label|tm3, ds4|2|0|1|1|0|0|
-|Checks|tm4, ds3|14|8|3|3|0|0|
-|Liveness and attention|tm5, tm6, ds7|32|17|1|14|0|0|
-|Authority and stops|tm7, ds6|15|3|0|10|1|1|
-|Irreversible effects|tm8, ds8|0|0|0|0|0|0|
-|Record, once and loops|tm9, tm10, ds5|40|26|1|13|0|0|
-|Trees, data marks and the core|tm11, ds9, ds11|34|8|0|26|0|0|
-|The bet|tm12, ds13, bet|0|0|0|0|0|0|
+|Pillar|Ledger|Rows|law|test|planned|design|branch|retired|
+|---|---|---|---|---|---|---|---|---|
+|Attention and liveness|pm19, tm5, tm6, ds7|35|17|1|13|0|3|1|
+|Scope, confinement and isolation|tm1, ds10|19|3|0|3|13|0|0|
+|Limits|tm2, ds1, ds2|11|11|0|0|0|0|0|
+|Sound report and label|tm3, ds4|2|0|1|1|0|0|0|
+|Checks|tm4, ds3|14|8|3|3|0|0|0|
+|Authority and stops|tm7, ds6|15|3|0|10|1|0|1|
+|Irreversible effects|tm8, ds8|0|0|0|0|0|0|0|
+|Record, once and loops|tm9, tm10, ds5|40|26|1|13|0|0|0|
+|Trees, data marks and the core|tm11, ds9, ds11|34|8|0|26|0|0|0|
+|The bet|tm12, ds13, bet|0|0|0|0|0|0|0|
+
+## Attention and liveness
+
+Text: Attention, the first pillar; Liveness; agent tree. Ledger: pm19, tm5, tm6, ds7.
+
+- ds7 status on main: partial (the approval desk asks the first client; headless denies; the phone gateway runs unprotected steps unasked (`approvals_gateway_runs_unprotected`, `laws/approvals/desk.bend`); the crash hold, goal pauses and prompt lines that tell the agent to check in stop runs, against tm6; the agent tree runs as the compiled-core entry `agent_tree` (617b14d03; `crates/eukhe-bend/src/rules/agent_tree.rs`, called by `eukhe-core` children and child workspaces and `eukhe-cli` `headless_children.rs`): AT1-AT14 by laws, AT12 by a test; AT15, a child's hand-back of its items (8470f380d), is cited by no ledger statement; park causes and OR1-OR14 missing)
+  - ledger v23 reads: partial (on main the approval desk, the phone gateway's approval rule, the crash hold, goal pauses and prompt lines that tell the agent to check in still stop runs; branches remove them: no-permissions-spec, -laws, -core, -undo, -surfaces, -acp (I1-I13), self-settle and self-settle-laws (O4, O7, O9, O13), attention-prompts, attention-work-left-continues, attention-goal-never-parks; attention-pillar states N1-N5 with laws over the run machine; the agent tree is specified with laws, AT1-AT14, and no Rust runs it yet)
+- Spec rows to write: sr04, sr05, sr20, sr34, sr35, sr36, sr101, sr149, sr151, sr168, sr202, sr216, sr217, sr218, sr219 (sr06, sr55, sr68, sr71, sr74, sr95, sr99, sr140, sr205 retired or narrowed by D23)
+
+|Row|Requirement|Laws|Code|Status|
+|---|---|---|---|---|
+|I1-I13|Every effect is classified and runs unasked on every surface, no question and no setting that adds one (I2); the kept refusals protect Eukhe's config and credentials, the session record and a check's protected files (I3); irreversible effects that ran are recorded once and listed in one end-of-run message (I4-I8); a snapshot per prompt with `/undo` and `/diff` (I9-I11); an editor that offers its own permission prompt is asked by the editor (I12); the compiled entry (I13).|branch `no-permissions-laws`|branches `no-permissions-*`|branch|
+|N1-N5|No run state waits on a person (N1, laws over the run machine); a run's only message to the principal is its end-of-run report or the failure that ends it (N2); no tool, prompt or skill asks the user to approve an action (N3); a final answer stating work left while a check is unmet continues the run (N4); a crash's unknown steps settle without the principal (N5, cites O4, O13).|branch `attention-pillar`|`bend/run/step.bend`|branch|
+|O13|Crash settlement order: evidence, a repeat only for repeat-safe kinds, else not run; never blocks; each unknown step reported once.|branch `self-settle-laws` (`laws/once.bend`)|`bend/once.bend`|branch|
+|C10|Superseded (D23; `spec/security/SPEC.md` header on branch `no-permissions-spec`): an effect the core does not allow is refused at once; the agent takes another route and the report lists it.|-|-|retired|
+|D4|Every run ends; every wait has an exit: a headless run (`-p`, `--mode json`, `--mode rpc`) stops waiting only when nothing runs, nothing is …|8 (`laws/headless_settle.bend`, `laws/run/model.bend`)|`bend/ffi_headless_settle.bend`, `bend/ffi_run.bend`, `bend/headless_settle.bend`|law|
+|OR1|Admission. A unit starts only when every limit on its path has room: the daemon's, its tree's, its provider's. A unit, or a batch as a …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR2|Slots are conserved. The units that count under a limit never exceed it. A unit that ends, is stopped, or whose process dies stops counting …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR3|Every queue is bounded. Each queue has a declared bound it never passes and a declared mode at the bound. Below the bound an offer that …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR4|No starvation between trees. An eligible unit is passed by at most a bounded number of admissions of its own class from other trees (one …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR5|Interactive first, background still served. While an interactive unit is eligible, a background unit is admitted ahead of it only when it …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR6|Work-conserving. After every step no waiting unit is eligible: room and a unit that could use it never both remain.|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR7|No lost message. An accepted message is delivered to its target exactly once, or returned to its sender with the true reason (the target …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR8|No duplicate, in order. A message redelivered after a crash or a retry is recognised by its id: the target sees each id once. Messages from …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR9|No deadlock. The wait-for relation among agents, loops, workflows and tasks never holds a cycle: a wait that would close one is refused …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR10|Every wait has an exit. A wait is accepted only when something it watches still runs or it has a deadline; a wait on nothing is refused at …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR12|Control is never queued. A status request is answered in the step it arrives, with the true state; a stop takes effect; neither takes a …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR13|A slow reader hurts only itself. What a client receives depends only on the events and on its own reading: a client that reads slowly never …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|OR14|Survives restart, and is visible. After a daemon restart the scheduler's state is rebuilt from durable state: no unit lost, none admitted …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
+|R3|`rlm.query`/`query_batch` (tool-less sub-model calls whose results return as values): budget first, then the concurrency cap, then waves …|7 (`laws/rlm_query.bend`)|`bend/ffi_rlm_query.bend`, `bend/rlm_query.bend`, `crates/eukhe-bend/src/rules/rlm_query.rs`|law|
+|M2|A compactor line fits its budget; interactive requests never wait behind background work.|compactor laws, admission laws|-|law|
+|A3|An agent messages only its parent and its own children, never itself or across trees; an admitted message always reaches the target's …|7 (`laws/kin.bend`)|`bend/ffi_kin.bend`, `bend/kin.bend`, `crates/eukhe-bend/src/rules/kin.rs`|law|
+|AT1|A node splits only from a running leaf into exactly two children, admitted exactly when own, left and right split its scope unit by unit, …|3 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT2|In every tree reachable from a root by any events (a run applies the events one by one, a refused one keeping the tree), the own scopes of …|3 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT3|Integrating a child's patch applies exactly its writes inside the child's scope, over the parent's patch; every write outside is reported …|8 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT4|For two children with disjoint scopes, integrating left then right gives the same files as right then left.|1 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT5|For a tree whose every patch stays in its node's scope and whose splits split their scopes, the files with the root's integrated patch …|1 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT6|A node finishes only while running, a split only once both children settled; in every reachable tree no running node sits under a settled …|3 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT7|After a cancel or a fail of a node no node of its subtree runs and nothing outside it changes; a cancel, and a fail below the failed node, …|13 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT8|A spend is admitted exactly when its node runs and the amount fits its room (limit - own spend - each child's hold: a running child's …|15 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT9|Every reachable tree has depth <= `max_depth` and, with `max_nodes` >= 1, at most `max_nodes` nodes; a split the configured bounds allow is …|9 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT10|A node's next action is to wait exactly when no user message, no arrived child result and no own work is there; a user message comes first, …|4 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT11|A redo restarts a failed or cancelled leaf under a running parent as a running leaf with its scope, spend, deadline and partial patch, its …|1 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT12|The TUI shows the tree live, one row per node: status, scope, elapsed, cost. Rust, so the gate is a test.|test `a_split_tree_renders_one_row_per_node` (`crates/eukhe-tui/src/agents_panel/tests.rs`)|-|test|
+|AT13|The compiled core answers every request Rust spells with the model's decision, and refuses every other input with one error.|5 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
+|AT14|Writers form the binary tree; a running node may ask a read-only helper (help): an extra leaf with no write scope (integrating its patch …|15 (`laws/agent_crown.bend`)|`bend/agent_crown.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
 
 ## Scope, confinement and isolation
 
@@ -108,55 +154,12 @@ Text: Checks. Ledger: tm4, ds3.
 |V14|Planned (next branch, not built): faithfulness review. "Done" reached unfaithfully is not done: an independent judge (a model request that …|planned: laws on the review's place in the label and the return; tests with scripted gaming sessions; real runs|-|planned|
 |V15|Planned (next branch, not built): the label verifies the process, not only the outcome. `verified` exactly when every outcome check is …|1 (`laws/verify.bend`)|`bend/ffi_verify.bend`, `bend/verify.bend`, `crates/eukhe-bend/src/rules/verify.rs`|planned|
 
-## Liveness and attention
-
-Text: Liveness; Attention; agent tree. Ledger: tm5, tm6, ds7.
-
-- ds7 status on main: partial (questions to the first client, headless denial built; the phone gateway runs unprotected steps unasked (`approvals_gateway_runs_unprotected`, `laws/approvals/desk.bend`), against tm6; the agent tree runs as the compiled-core entry `agent_tree` (617b14d03; `crates/eukhe-bend/src/rules/agent_tree.rs`, called by `eukhe-core` children and child workspaces and `eukhe-cli` `headless_children.rs`): AT1-AT14 by laws, AT12 by a test; AT15, a child's hand-back of its items (8470f380d), is cited by no ledger statement; bounds, commitment bound, park causes, notices and OR1-OR14 missing)
-  - ledger v22 reads: partial (questions to the first client, headless denial built; the phone gateway answers yes to unprotected steps, against tm6; bounds, commitment bound, park causes, notices and orchestration rules missing; the agent tree is specified with laws, AT1-AT14, and no Rust runs it yet)
-- Spec rows to write: sr205, sr04, sr05, sr06, sr20, sr34, sr35, sr36, sr55, sr68, sr71, sr74, sr95, sr99, sr101, sr140, sr149, sr151, sr168, sr202
-
-|Row|Requirement|Laws|Code|Status|
-|---|---|---|---|---|
-|C10|Asking. An effect that is not allowed and is grantable asks a user while a client can answer: the question goes up the agent chain to the …|planned (spec only; proposed laws in `spec/security/SPEC.md`)|-|planned|
-|D4|Every run ends; every wait has an exit: a headless run (`-p`, `--mode json`, `--mode rpc`) stops waiting only when nothing runs, nothing is …|8 (`laws/headless_settle.bend`, `laws/run/model.bend`)|`bend/ffi_headless_settle.bend`, `bend/ffi_run.bend`, `bend/headless_settle.bend`|law|
-|OR1|Admission. A unit starts only when every limit on its path has room: the daemon's, its tree's, its provider's. A unit, or a batch as a …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR2|Slots are conserved. The units that count under a limit never exceed it. A unit that ends, is stopped, or whose process dies stops counting …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR3|Every queue is bounded. Each queue has a declared bound it never passes and a declared mode at the bound. Below the bound an offer that …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR4|No starvation between trees. An eligible unit is passed by at most a bounded number of admissions of its own class from other trees (one …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR5|Interactive first, background still served. While an interactive unit is eligible, a background unit is admitted ahead of it only when it …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR6|Work-conserving. After every step no waiting unit is eligible: room and a unit that could use it never both remain.|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR7|No lost message. An accepted message is delivered to its target exactly once, or returned to its sender with the true reason (the target …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR8|No duplicate, in order. A message redelivered after a crash or a retry is recognised by its id: the target sees each id once. Messages from …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR9|No deadlock. The wait-for relation among agents, loops, workflows and tasks never holds a cycle: a wait that would close one is refused …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR10|Every wait has an exit. A wait is accepted only when something it watches still runs or it has a deadline; a wait on nothing is refused at …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR12|Control is never queued. A status request is answered in the step it arrives, with the true state; a stop takes effect; neither takes a …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR13|A slow reader hurts only itself. What a client receives depends only on the events and on its own reading: a client that reads slowly never …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|OR14|Survives restart, and is visible. After a daemon restart the scheduler's state is rebuilt from durable state: no unit lost, none admitted …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
-|R3|`rlm.query`/`query_batch` (tool-less sub-model calls whose results return as values): budget first, then the concurrency cap, then waves …|7 (`laws/rlm_query.bend`)|`bend/ffi_rlm_query.bend`, `bend/rlm_query.bend`, `crates/eukhe-bend/src/rules/rlm_query.rs`|law|
-|M2|A compactor line fits its budget; interactive requests never wait behind background work.|compactor laws, admission laws|-|law|
-|A3|An agent messages only its parent and its own children, never itself or across trees; an admitted message always reaches the target's …|7 (`laws/kin.bend`)|`bend/ffi_kin.bend`, `bend/kin.bend`, `crates/eukhe-bend/src/rules/kin.rs`|law|
-|AT1|A node splits only from a running leaf into exactly two children, admitted exactly when own, left and right split its scope unit by unit, …|3 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT2|In every tree reachable from a root by any events (a run applies the events one by one, a refused one keeping the tree), the own scopes of …|3 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT3|Integrating a child's patch applies exactly its writes inside the child's scope, over the parent's patch; every write outside is reported …|8 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT4|For two children with disjoint scopes, integrating left then right gives the same files as right then left.|1 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT5|For a tree whose every patch stays in its node's scope and whose splits split their scopes, the files with the root's integrated patch …|1 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT6|A node finishes only while running, a split only once both children settled; in every reachable tree no running node sits under a settled …|3 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT7|After a cancel or a fail of a node no node of its subtree runs and nothing outside it changes; a cancel, and a fail below the failed node, …|13 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT8|A spend is admitted exactly when its node runs and the amount fits its room (limit - own spend - each child's hold: a running child's …|15 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT9|Every reachable tree has depth <= `max_depth` and, with `max_nodes` >= 1, at most `max_nodes` nodes; a split the configured bounds allow is …|9 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT10|A node's next action is to wait exactly when no user message, no arrived child result and no own work is there; a user message comes first, …|4 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT11|A redo restarts a failed or cancelled leaf under a running parent as a running leaf with its scope, spend, deadline and partial patch, its …|1 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT12|The TUI shows the tree live, one row per node: status, scope, elapsed, cost. Rust, so the gate is a test.|test `a_split_tree_renders_one_row_per_node` (`crates/eukhe-tui/src/agents_panel/tests.rs`)|-|test|
-|AT13|The compiled core answers every request Rust spells with the model's decision, and refuses every other input with one error.|5 (`laws/agent_tree.bend`)|`bend/agent_tree.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-|AT14|Writers form the binary tree; a running node may ask a read-only helper (help): an extra leaf with no write scope (integrating its patch …|15 (`laws/agent_crown.bend`)|`bend/agent_crown.bend`, `bend/ffi_agent_tree.bend`, `crates/eukhe-bend/src/rules/agent_tree.rs`|law|
-
 ## Authority and stops
 
 Text: Authority. Ledger: tm7, ds6.
 
 - ds6 status on main: partial (approval gate, path classes, credential-free children built; R1's spawn admission retired: the agent tree admits every spawn and bounds its splits, AT1, AT9; one policy, empty default, revocation, subtree stop and teardown planned)
-  - ledger v22 reads: partial (approval gate, path classes, spawn admission, credential-free children built; one policy, empty default, revocation, subtree stop and teardown planned)
+  - ledger v23 reads: partial (path classes, spawn admission, credential-free children built; the approval gate is removed per tm6 (branches no-permissions-*, I1-I3); one policy, empty default, revocation, subtree stop and teardown planned)
 - Spec rows to write: sr10, sr40, sr47, sr164, sr172
 
 |Row|Requirement|Laws|Code|Status|
@@ -171,11 +174,11 @@ Text: Authority. Ledger: tm7, ds6.
 |C12|Safe on doubt. A target that cannot be judged (links that loop, a URL that does not parse, an effect of an unknown kind, a program that …|planned (spec only; proposed laws in `spec/security/SPEC.md`)|-|planned|
 |C14|Visible. A client can read every agent's set and denials with each capability's origin; every decision reaches the clients once, naming the …|planned (spec only; proposed laws in `spec/security/SPEC.md`)|-|planned|
 |R1|retired: the agent tree (T1-T14) admits every spawn|—|-|retired|
-|A2|Every runner goes through the approval gate.|1 (`laws/runners.bend`)|`bend/ffi_runners.bend`, `bend/runners.bend`, `crates/eukhe-bend/src/rules/runners.rs`|law|
+|A2|Every runner goes through the approval gate (main). Rewritten on branch `no-permissions-spec`: every effect is classified; no gate asks (I1-I3).|1 (`laws/runners.bend`)|`bend/ffi_runners.bend`, `bend/runners.bend`, `crates/eukhe-bend/src/rules/runners.rs`|law|
 |OR11|Stopping scales. Stopping an agent ends exactly the units of its subtree, within a bound that grows with the subtree's size. Outside the …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
 |OR12|Control is never queued. A status request is answered in the step it arrives, with the true state; a stop takes effect; neither takes a …|planned (spec only; proposed laws in `spec/orchestration/SPEC.md`)|-|planned|
 |L5|A loop is always stoppable. After the user's interrupt (Esc, an abort) no turn and no check starts until the user sends a prompt or …|7 (`laws/loop/history.bend`, `laws/loop/model.bend`)|`bend/ffi_loop.bend`, `bend/loop.bend`|law|
-|O4|A started effect with no end on record, about which the world says nothing, is reported interrupted at the restart: never launched again, …|3 (`laws/once.bend`)|`bend/ffi_once.bend`, `bend/once.bend`, `crates/eukhe-bend/src/rules/once.rs`|law|
+|O4|A started effect with no end on record, about which the world says nothing, is reported interrupted at the restart (main). Rewritten on branch `self-settle`: settled from evidence, repeated when repeat-safe, else treated as not run and listed once in the end-of-run message; nothing waits on a person (O13).|3 (`laws/once.bend`)|`bend/ffi_once.bend`, `bend/once.bend`, `crates/eukhe-bend/src/rules/once.rs`|law|
 
 ## Irreversible effects
 

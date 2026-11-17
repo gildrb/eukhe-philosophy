@@ -96,11 +96,11 @@ def cut(s, n=140):
 
 
 PILLARS = [
+    ('Attention and liveness', ['pm19', 'tm5', 'tm6', 'ds7'], 'Attention, the first pillar; Liveness; agent tree'),
     ('Scope, confinement and isolation', ['tm1', 'ds10'], 'Guarantees and what Eukhe does: Scope'),
     ('Limits', ['tm2', 'ds1', 'ds2'], 'Limits'),
     ('Sound report and label', ['tm3', 'ds4'], 'Sound report'),
     ('Checks', ['tm4', 'ds3'], 'Checks'),
-    ('Liveness and attention', ['tm5', 'tm6', 'ds7'], 'Liveness; Attention; agent tree'),
     ('Authority and stops', ['tm7', 'ds6'], 'Authority'),
     ('Irreversible effects', ['tm8', 'ds8'], 'Irreversible effects'),
     ('Record, once and loops', ['tm9', 'tm10', 'ds5'], 'Record and once'),
