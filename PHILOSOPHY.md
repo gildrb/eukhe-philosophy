@@ -1,5 +1,31 @@
 # Philosophy
 
+## Core statement
+
+The owner's statement, approved verbatim on 2026-11-17. It rules every section below; where a section conflicts with it, this statement wins.
+
+Your attention is the one scarce input. Eukhe should turn a goal into done work without anyone watching it. Every time it stops to ask, it hands work back to a person and loses its point.
+
+So trust has to come from mechanism, not supervision:
+
+- Checks you set, which the agent can't touch, decide "done". Eukhe proves they bite by breaking the code on purpose and attacking it, so you can trust the result without reading the code.
+- Limits bound cost and time, so you don't have to watch spending.
+- Crash recovery and memory let long work continue without babysitting.
+- What happened is reported, not asked: one end-of-run message lists the irreversible effects that ran, and every prompt is snapshotted so /undo can take it back.
+- The only refusals left protect the truth of the result, not your attention: Eukhe's own config and credentials, the session record, and a check's protected files.
+
+It should act like an ambitious senior: decide, act, and report. Never ask for help to get the job done.
+
+One place in today's code breaks this: crash recovery. After a crash, a tool step whose outcome is unknown is held until the user runs /effects ran <id> or /effects not-run <id>. That's handholding.
+
+The way out, in line with the philosophy:
+
+1. Check first: Eukhe settles the step itself by checking the evidence, such as the file state, the git ref or the job's output.
+2. Retry when that's safe: if the step is safe to repeat, it re-runs it.
+3. Otherwise move on: it treats the step as not run, says so in the end-of-run report, and keeps going.
+
+---
+
 Eukhe is a harness: the software between a principal and the AI agents that work for that principal. Below: what it guarantees, what it only measures, and the assumptions both rest on.
 
 ## Terms
